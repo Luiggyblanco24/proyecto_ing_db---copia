@@ -193,10 +193,10 @@ const navLinks = isHome ? [
   .nav-link {
     white-space: nowrap;
   }
-  #chat-movil:empty, .home-header .acceso-menu { display: none; }
+  #chat-movil:empty { display: none; }
+  .home-header .acceso-menu { background: #14602b; color: white; }
   @media (max-width: 36rem) {
     .home-header:has(#chat-movil:not(:empty)) .mobile-access { display: none; }
-    .home-header:has(#chat-movil:not(:empty)) .acceso-menu { display: flex; }
   }
 </style>
 
