@@ -3335,7 +3335,7 @@ td select {
 }
 
 @media (prefers-color-scheme: dark) {
-  .auth-container {
+  .auth-container:not(.acceso-publico) {
     --ui-bg: #0a1410;
     --ui-surface: #101d17;
     --ui-text: #eaf5ee;
@@ -3347,28 +3347,92 @@ td select {
       #091c13;
   }
 
-  .auth-container .card {
+  .auth-container:not(.acceso-publico) .card {
     border-color: #294034;
     background: #101d17;
   }
 
-  .auth-container label,
-  .auth-container .consentimiento {
+  .auth-container:not(.acceso-publico) label,
+  .auth-container:not(.acceso-publico) .consentimiento {
     color: #d8e6dc;
   }
 
-  .auth-container input:not([type="checkbox"]) {
+  .auth-container:not(.acceso-publico) input:not([type="checkbox"]) {
     border-color: #355344;
     background: #0c1711;
     color: #eaf5ee;
   }
 
-  .auth-container .formulario-seccion + .formulario-seccion {
+  .auth-container:not(.acceso-publico) .formulario-seccion + .formulario-seccion {
     border-color: #294034;
   }
 
-  .auth-container .consentimiento {
+  .auth-container:not(.acceso-publico) .consentimiento {
     border-color: #355344;
     background: #16261e;
   }
+}
+
+/* Paleta de la portada pública para el ingreso y la afiliación. */
+.acceso-publico {
+  --ui-text: #1e293b;
+  --ui-muted: #455d50;
+  --ui-border: #cddfcb;
+  --ui-verde-900: #173d28;
+  --ui-verde-600: #1b7a38;
+  background:
+    radial-gradient(ellipse at 12% 24%, #c3e6ba, transparent 54%),
+    radial-gradient(ellipse at 88% 78%, #fff1c3, transparent 48%),
+    linear-gradient(145deg, #e4f3df, #f8f6f0);
+}
+
+.acceso-publico .auth-brand {
+  border-color: #a6c9a4;
+  background: linear-gradient(145deg, #eaf5ec, #c3e6ba 65%, #f7f5d9);
+}
+
+.acceso-publico .auth-brand h2,
+.acceso-publico .card h1,
+.acceso-publico label {
+  color: var(--ui-verde-900);
+}
+
+.acceso-publico .auth-sobrelinea,
+.acceso-publico .link a {
+  color: #14602b;
+}
+
+.acceso-publico .auth-brand > p:last-child,
+.acceso-publico .link {
+  color: var(--ui-muted);
+}
+
+.acceso-publico input:not([type="checkbox"]) {
+  border-color: #849c88;
+}
+
+.acceso-publico input:not([type="checkbox"]):hover {
+  border-color: #5b7e62;
+}
+
+.acceso-publico input:not([type="checkbox"]):focus-visible {
+  border-color: var(--verde-institucional);
+  outline-color: var(--verde-institucional);
+}
+
+.acceso-publico .consentimiento {
+  background: #eaf5ec;
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+
+.acceso-publico .btn-primario {
+  background: #f59e0b;
+  color: var(--ui-text);
+  box-shadow: 0 5px 14px rgb(151 94 8 / 18%);
+}
+
+.acceso-publico .btn-primario:hover {
+  background: #ffb632;
+  box-shadow: 0 8px 18px rgb(151 94 8 / 22%);
 }

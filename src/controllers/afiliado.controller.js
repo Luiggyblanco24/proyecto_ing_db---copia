@@ -5,7 +5,7 @@ import { normalizarNombre } from '../utils/nombre.js';
 import { textoAvisoDatos, versionAvisoDatos } from '../services/consentimiento.service.js';
 
 // Lista de afiliados (con filtro opcional por estado). Solo Administrador.
-export async function consultarAfiliados(req, subdirectivasPermitidas = null, idsAfiliados = null) {
+export async function consultarAfiliados(req, subdirectivasPermitidas = null, idsAfiliados = null, paginacion = null) {
   const params = [];
   const condiciones = [];
   const condicionesAsignacion = [];
@@ -59,6 +59,20 @@ export async function consultarAfiliados(req, subdirectivasPermitidas = null, id
   if (['activo', 'inactivo'].includes(estadoSindical)) {
     params.push(estadoSindical);
     condiciones.push(`a.estado_sindical = $${params.length}`);
+  }
+
+  let clausulaPaginacion = '';
+  if (paginacion) {
+    const limiteSolicitado = Number(req.query.limit);
+    const offsetSolicitado = Number(req.query.offset);
+    const limite = Number.isInteger(limiteSolicitado)
+      ? Math.min(Math.max(limiteSolicitado, 1), paginacion.maximo)
+      : paginacion.predeterminado;
+    const offset = Number.isInteger(offsetSolicitado) && offsetSolicitado >= 0
+      ? offsetSolicitado
+      : 0;
+    params.push(limite, offset);
+    clausulaPaginacion = `\n     LIMIT $${params.length - 1} OFFSET $${params.length}`;
   }
 
   const { rows } = await query(
@@ -134,7 +148,7 @@ export async function consultarAfiliados(req, subdirectivasPermitidas = null, id
        p.apellido2,
        p.nombre1,
        p.nombre2,
-       a.fecha_solicitud DESC`,
+       a.fecha_solicitud DESC${clausulaPaginacion}`,
     params
   );
 
@@ -151,7 +165,7 @@ export function validarFiltroSubdirectiva(req, res) {
 
 export async function listarAfiliados(req, res) {
   if (!validarFiltroSubdirectiva(req, res)) return;
-  const rows = await consultarAfiliados(req);
+  const rows = await consultarAfiliados(req, null, null, { predeterminado: 200, maximo: 500 });
   return res.json(rows);
 }
 

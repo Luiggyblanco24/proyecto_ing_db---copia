@@ -3,25 +3,25 @@ import Galeria from "../ComponentesNosotros/Galeria.astro";
 ---
 
 <!-- Hero institucional Comunicaciones -->
-<header class="relative isolate overflow-hidden bg-gradient-to-b from-[#0a2715] via-[#103d22] to-[#15803d] pb-16 pt-32 text-white sm:pb-20 sm:pt-40">
+<section data-nombre-seccion="Comunicaciones" class="hero cabecera-interior">
   <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true"></div>
 
   <div class="relative z-10 mx-auto max-w-6xl px-4 text-center sm:px-6">
-    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-4 shadow-sm">
+    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-brand-900 mb-4 shadow-sm">
       <span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>
       Información institucional
     </span>
 
     <h1 class="text-3xl font-extrabold sm:text-4xl md:text-5xl lg:text-6xl text-balance">
-      Comunicaciones <span class="text-amber-300">SUTENS</span>
+      Comunicaciones <span class="text-brand-900">SUTENS</span>
     </h1>
 
-    <p class="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg text-balance">
+    <p class="mx-auto mt-4 max-w-2xl text-base text-muted sm:text-lg text-balance">
       Documentos de la biblioteca sindical publicados por la Directiva Departamental para consulta y descarga de los afiliados.
     </p>
   </div>
-</header>
+</section>
 
 <section class="bg-cream px-4 py-12 sm:py-16" aria-labelledby="documentos-publicos-titulo">
     <div class="mx-auto max-w-6xl">
@@ -46,7 +46,7 @@ import Galeria from "../ComponentesNosotros/Galeria.astro";
     </div>
 </section>
 
-<section class="bg-white px-4 py-14 sm:py-16" aria-labelledby="galeria-comunicaciones-titulo">
+<section id="galeria" data-nombre-seccion="Galería" class="landing-mint px-4 py-14 sm:py-16" aria-labelledby="galeria-comunicaciones-titulo">
     <div class="mx-auto max-w-6xl">
         <header class="mb-8 text-center">
             <span class="inline-block rounded-full bg-verde-suave px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-3">Registro de actividades</span>

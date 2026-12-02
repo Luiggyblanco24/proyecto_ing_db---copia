@@ -4,12 +4,12 @@ import { datosContacto } from '../../data/contacto.js';
 ---
 
 <!-- Hero institucional Afíliate -->
-<header class="relative isolate overflow-hidden bg-gradient-to-b from-[#0a2715] via-[#103d22] to-[#15803d] pb-16 pt-32 text-white sm:pb-20 sm:pt-40">
+<section data-nombre-seccion="Afiliación" class="hero cabecera-interior">
   <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true"></div>
 
   <div class="relative z-10 mx-auto max-w-6xl px-4 text-center sm:px-6">
-    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-4 shadow-sm">
+    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-brand-900 mb-4 shadow-sm">
       <span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>
       Proceso de afiliación
     </span>
@@ -18,31 +18,31 @@ import { datosContacto } from '../../data/contacto.js';
       ¡Afíliate a SUTENS!
     </h1>
 
-    <p class="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg text-balance">
+    <p class="mx-auto mt-4 max-w-2xl text-base text-muted sm:text-lg text-balance">
       Forma parte de la organización sindical que defiende los derechos laborales de los trabajadores de la educación de Norte de Santander.
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
       <a
         href="/register.html"
-        class="btn btn-primary px-7 py-3"
+        class="btn btn-accent px-7 py-3"
       >
         Afiliarme en línea
       </a>
       <a
         href="/Formatodeafiliacionsutens.pdf"
         download
-        class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3 font-extrabold text-white backdrop-blur-sm transition hover:bg-white/20 hover:scale-105"
+        class="btn btn-outline px-7 py-3"
       >
         <Icono name="download" class="h-4 w-4" />
         Descargar formulario
       </a>
     </div>
   </div>
-</header>
+</section>
 
 <!-- Contenido principal -->
-<main class="bg-cream px-4 py-16 sm:py-20">
+<section class="bg-cream px-4 py-16 sm:py-20">
   <div class="mx-auto max-w-6xl">
 
     <!-- Banner de acceso rápido -->
@@ -52,7 +52,7 @@ import { datosContacto } from '../../data/contacto.js';
         <p class="mt-1 text-sm text-muted">Puedes completar el registro en línea o descargar el formulario oficial e imprimirlo.</p>
       </div>
       <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-        <a href="/register.html" class="btn btn-primary text-center">Afiliarme en línea</a>
+        <a href="/register.html" class="btn btn-accent text-center">Afiliarme en línea</a>
         <a href="/Formatodeafiliacionsutens.pdf" download class="btn btn-outline text-center">Descargar formulario</a>
       </div>
     </div>
@@ -61,7 +61,7 @@ import { datosContacto } from '../../data/contacto.js';
     <div class="flex flex-col lg:flex-row gap-8">
 
       <!-- Pasos del proceso -->
-      <div class="lg:w-2/3 rounded-3xl border border-line bg-white p-6 shadow-sm md:p-10">
+      <div data-ubicacion data-nombre-seccion="Proceso de afiliación" class="lg:w-2/3 rounded-3xl border border-line bg-white p-6 shadow-sm md:p-10">
         <span class="inline-block rounded-full bg-verde-suave px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-4">Paso a paso</span>
         <h2 class="text-2xl font-extrabold text-ink mb-8">Proceso de afiliación</h2>
 
@@ -181,16 +181,16 @@ import { datosContacto } from '../../data/contacto.js';
     </div>
 
     <!-- Banner CTA final -->
-    <div class="mt-12 rounded-3xl bg-gradient-to-br from-[#0a2715] via-[#103d22] to-[#1b7a3e] p-8 text-white text-center shadow-lg sm:p-12">
+    <div data-ubicacion data-nombre-seccion="Afíliate a SUTENS" class="mt-12 rounded-3xl landing-warm p-8 text-ink text-center bg-verde-suave shadow-lg sm:p-12">
       <h2 class="text-3xl font-extrabold mb-4 text-balance">¡Únete a SUTENS hoy!</h2>
-      <p class="text-white/80 mb-8 max-w-xl mx-auto text-lg">
+      <p class="text-muted mb-8 max-w-xl mx-auto text-lg">
         Fortalezcamos la defensa de la educación y los derechos laborales con la participación de más trabajadores.
       </p>
       <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <a href="/register.html" class="btn btn-primary">
+        <a href="/register.html" class="btn btn-accent">
           Afiliarme en línea
         </a>
-        <a href="/Formatodeafiliacionsutens.pdf" download class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3 font-extrabold text-white backdrop-blur-sm transition hover:bg-white/20 hover:scale-105">
+        <a href="/Formatodeafiliacionsutens.pdf" download class="btn btn-outline px-7 py-3">
           <Icono name="download" class="h-4 w-4" />
           Descargar formulario PDF
         </a>
@@ -198,4 +198,4 @@ import { datosContacto } from '../../data/contacto.js';
     </div>
 
   </div>
-</main>
+</section>

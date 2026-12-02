@@ -1,5 +1,5 @@
 <script>
-  const portada = document.querySelector<HTMLElement>('.sutens-home');
+  const portada = document.querySelector<HTMLElement>('.landing-publica');
   const pie = document.querySelector('footer');
   const columnas = pie?.querySelectorAll('[data-footer-column]');
   columnas?.forEach((columna) => columna.classList.add('reveal'));
@@ -34,51 +34,5 @@
         }
       }).observe(documentos, { childList: true });
     }
-  }
-
-  const punteroPreciso = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  portada?.addEventListener('pointermove', (evento: PointerEvent) => {
-    if (!punteroPreciso.matches || !(evento.target instanceof Element)) return;
-    const tarjeta = evento.target.closest('article');
-    if (!tarjeta) return;
-    const limites = tarjeta.getBoundingClientRect();
-    tarjeta.style.setProperty('--halo-x', (evento.clientX - limites.left) + 'px');
-    tarjeta.style.setProperty('--halo-y', (evento.clientY - limites.top) + 'px');
-  }, { passive: true });
-
-  const enlacesNav = Array.from(document.querySelectorAll('[data-nav-section]'));
-  if (enlacesNav.length > 0) {
-    const secciones = enlacesNav
-      .map((enlace) => document.getElementById(enlace.dataset.navSection))
-      .filter(Boolean);
-
-    let pendiente = false;
-
-    function actualizarNav() {
-      pendiente = false;
-      const limite = window.scrollY + 150;
-      let actual = '';
-
-      for (const seccion of secciones) {
-        if (seccion.offsetTop <= limite) actual = seccion.id;
-      }
-
-      enlacesNav.forEach((enlace) => {
-        const activo = enlace.dataset.navSection === actual;
-        enlace.classList.toggle('is-active', activo);
-        if (activo) enlace.setAttribute('aria-current', 'location');
-        else enlace.removeAttribute('aria-current');
-      });
-    }
-
-    function alDesplazar() {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(actualizarNav);
-    }
-
-    actualizarNav();
-    window.addEventListener('scroll', alDesplazar, { passive: true });
-    window.addEventListener('resize', alDesplazar, { passive: true });
   }
 </script>

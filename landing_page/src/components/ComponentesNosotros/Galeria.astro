@@ -129,7 +129,10 @@
     imagen.decoding = 'async';
     imagen.width = 640;
     imagen.height = 256;
-    tarjeta.append(imagen);
+    const marco = document.createElement('div');
+    marco.className = 'foto-galeria';
+    marco.append(imagen);
+    tarjeta.append(marco);
 
     const contenido = document.createElement('div');
     contenido.className = 'p-4';

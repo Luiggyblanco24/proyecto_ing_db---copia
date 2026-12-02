@@ -11,6 +11,17 @@ import { exigirChatbotHabilitado, manejarCuerpoInvalidoChatbot } from './config/
 
 dotenv.config();
 
+const esProduccion = process.env.NODE_ENV === 'production';
+if (esProduccion) {
+  const secretoJwt = process.env.JWT_SECRET?.trim();
+  if (!secretoJwt || secretoJwt.length < 32 || /^cambia[_-]?este[_-]?secreto$/i.test(secretoJwt)) {
+    throw new Error('JWT_SECRET debe configurarse con al menos 32 caracteres en producción');
+  }
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL es obligatoria en producción');
+  }
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const saltosProxyConfiables = Number(process.env.TRUST_PROXY_HOPS || 0);
@@ -26,7 +37,20 @@ const origenesPermitidos = (process.env.CORS_ORIGINS || 'http://localhost:3000')
   .filter(Boolean);
 
 app.use(helmet({
-  contentSecurityPolicy: false,
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      baseUri: ["'self'"],
+      objectSrc: ["'none'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'data:', 'https:'],
+      fontSrc: ["'self'", 'data:', 'https:'],
+      connectSrc: ["'self'"],
+      frameAncestors: ["'none'"],
+      upgradeInsecureRequests: esProduccion ? [] : null,
+    },
+  },
   crossOriginResourcePolicy: false,
   hsts: process.env.NODE_ENV === 'production' ? undefined : false,
 }));

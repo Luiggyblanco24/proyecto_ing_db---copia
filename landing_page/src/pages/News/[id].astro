@@ -12,6 +12,7 @@ const fecha = new Date(item.publishedAt).toLocaleDateString('es-CO', { dateStyle
 ---
 
 <Layout title={item.title + ' | SUTENS'} description={item.description}>
+  <section data-nombre-seccion="Noticia" class="hero cabecera-noticia">
   <article class="mx-auto max-w-3xl px-6 py-16 text-ink">
     <a class="font-bold text-brand-700 underline" href="/News/">Volver a noticias</a>
     <h1 class="display my-6 text-4xl">{item.title}</h1>
@@ -19,4 +20,5 @@ const fecha = new Date(item.publishedAt).toLocaleDateString('es-CO', { dateStyle
     <Image src={item.imageUrl} alt="" width={900} class="my-6 w-full rounded-2xl" />
     <p class="text-lg leading-relaxed">{item.description}</p>
   </article>
+  </section>
 </Layout>

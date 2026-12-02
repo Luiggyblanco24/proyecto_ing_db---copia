@@ -1,4 +1,7 @@
-<aside class="ayuda" aria-label="Ayuda para visitantes">
+---
+const invitacion = 'Pregúntale a SUTENS';
+---
+<aside class="ayuda ayuda-inicio" aria-label="Ayuda para visitantes">
   <section id="chat-visitante" aria-labelledby="titulo-chat-visitante" hidden>
     <header>
       <h2 id="titulo-chat-visitante">Asistente SUTENS</h2>
@@ -16,7 +19,7 @@
     </form>
   </section>
   <div class="accesos">
-    <button hidden type="button" data-abrir aria-label="Abrir asistente SUTENS" title="Abrir asistente SUTENS" aria-controls="chat-visitante" aria-expanded="false">
+    <button hidden type="button" data-abrir data-invitacion={invitacion} aria-label={invitacion} title={invitacion} aria-controls="chat-visitante" aria-expanded="false">
       <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true" focusable="false">
         <path d="M24 13V8" stroke="#ffdb72" stroke-width="3" />
         <circle cx="24" cy="6" r="3" fill="#ffdb72" />
@@ -25,6 +28,7 @@
         <g fill="#ffdb72"><circle cx="17" cy="24" r="2.6"/><circle cx="31" cy="24" r="2.6"/></g>
         <path d="M21 33q3 2.2 6 0" stroke="#104931" stroke-width="2" stroke-linecap="round" />
       </svg>
+      <span data-etiqueta>{invitacion}</span>
     </button>
   </div>
 </aside>
@@ -38,13 +42,36 @@
   const botonesEnvio = panel.querySelectorAll<HTMLButtonElement>('[data-pregunta], button[type="submit"]');
   const turnos: { role: 'user' | 'assistant'; content: string }[] = [];
   let esperando = false;
+  const ayuda = abrir.closest('aside')!;
+  const espacioMovil = document.getElementById('chat-movil');
+  if (espacioMovil && ayuda.parentNode) {
+    const posicionOriginal = document.createComment('Asistente SUTENS');
+    ayuda.before(posicionOriginal);
+    const movil = window.matchMedia('(max-width: 36rem)');
+    function ubicarAsistente() {
+      if (movil.matches) espacioMovil!.append(ayuda);
+      else posicionOriginal.after(ayuda);
+      alternar(false, false);
+    }
+    ubicarAsistente();
+    movil.addEventListener('change', ubicarAsistente);
+    document.getElementById('menu-btn')?.addEventListener('click', () => {
+      if (!panel.hidden) alternar(false, false);
+    });
+  }
   abrir.hidden = false;
-  function alternar(visible: boolean) {
+  function alternar(visible: boolean, enfocar = true) {
     panel.hidden = !visible;
     abrir.setAttribute('aria-expanded', String(visible));
-    abrir.title = visible ? 'Cerrar asistente SUTENS' : 'Abrir asistente SUTENS';
+    abrir.title = visible ? 'Cerrar asistente SUTENS' : abrir.dataset.invitacion!;
     abrir.setAttribute('aria-label', abrir.title);
-    (visible ? campo : abrir).focus();
+    const etiqueta = abrir.querySelector('[data-etiqueta]');
+    if (etiqueta) {
+      const compacto = ayuda.parentElement === espacioMovil;
+      etiqueta.textContent = visible ? (compacto ? 'Cerrar' : 'Cerrar asistente') : (compacto ? 'Preguntar' : abrir.title);
+      if (compacto && !visible) abrir.setAttribute('aria-label', 'Preguntar al asistente SUTENS');
+    }
+    if (enfocar) (visible ? campo : abrir).focus();
   }
   async function preguntar(texto: string) {
     if (!texto.trim() || esperando) return;
@@ -128,9 +155,43 @@
   form button { background: #125936; color: white; font-weight: 700; border-radius: 2rem; padding: .7rem 1rem; }
   [data-abrir] { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid #fffcef; background: linear-gradient(145deg, #228354, #0b422b); box-shadow: 0 0 0 2px #e4b94f, 0 5px 16px #10372455; }
   [data-abrir]:focus-visible { outline: 3px solid #102d22; outline-offset: 5px; }
+  .ayuda-inicio [data-abrir] {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    min-height: 3.35rem;
+    gap: .55rem;
+    padding: .35rem 1.05rem .35rem .35rem;
+    border: 2px solid #fff6d8;
+    border-radius: 999px;
+    background: #14602b;
+    color: white;
+    box-shadow: 0 0 0 1px #739b71, 0 5px 18px #28553740;
+    font-size: .94rem;
+    font-weight: 700;
+  }
+  .ayuda-inicio [data-abrir] svg {
+    width: 2.4rem; height: 2.4rem; padding: .2rem;
+    background: #1b7a38; border: 2px solid #f6bb48; border-radius: 50%;
+  }
+  @media (max-width: 36rem) {
+    .ayuda-inicio { position: static; }
+    .ayuda-inicio section {
+      position: absolute; top: calc(100% + .35rem); right: .5rem;
+      width: min(25rem, calc(100vw - 1rem)); max-height: calc(100dvh - 5rem);
+    }
+    .ayuda-inicio [data-abrir] { min-height: 2.75rem; padding: .2rem .75rem .2rem .2rem; font-size: .82rem; }
+    .ayuda-inicio [data-abrir] svg { width: 2rem; height: 2rem; }
+  }
+  @media (max-width: 22rem) {
+    .ayuda-inicio [data-abrir] { gap: .2rem; padding-right: .45rem; font-size: .78rem; }
+    .ayuda-inicio [data-abrir] svg { width: 1.65rem; height: 1.65rem; }
+  }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     [data-abrir] { transition: transform .18s ease; }
     [data-abrir]:hover { transform: translateY(-2px) rotate(-4deg); }
+    .ayuda-inicio [data-abrir]:hover { transform: translateY(-2px); background: #1b7034; }
   }
   section { width: min(25rem, calc(100vw - 2rem)); max-height: min(35rem, calc(100dvh - 6rem)); margin-bottom: .65rem; display: flex; flex-direction: column; background: white; border: 1px solid #ccdcd2; border-radius: 1.15rem; overflow: hidden; box-shadow: 0 10px 45px #163d2c38; }
   [hidden] { display: none !important; }

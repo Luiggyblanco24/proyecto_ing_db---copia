@@ -1,0 +1,176 @@
+.sitio-publico {
+  --menta-portada: #e4f3df;
+  --paper: #f7f7ee;
+  --gold: #f59e0b;
+  --forest: #173d28;
+  background: var(--paper);
+}
+.landing-publica {
+  --color-ink: #1e293b;
+  --color-muted: #455d50;
+  --color-line: #cddfcb;
+  --color-brand-700: #1b7a38;
+  --color-brand-600: #2e7d32;
+  --color-brand-900: #14602b;
+  --color-verde-suave: #eaf5ec;
+  --color-cream: #f8f6f0;
+  --color-accent: var(--gold);
+  color: var(--color-ink);
+  background: var(--paper);
+  font-family: 'Open Sans', Roboto, Arial, sans-serif;
+}
+
+.landing-publica :is(h1, h2) { font-family: Montserrat, Inter, Arial, sans-serif; font-weight: 700; }
+.landing-publica :is(h3, .btn, .hero-about) { font-family: Inter, Roboto, Arial, sans-serif; font-weight: 650; }
+.landing-publica > section { padding-inline: clamp(1.25rem, 4vw, 4rem); }
+.landing-publica > section[id] { padding-block: clamp(3rem, 6vw, 5.5rem); }
+
+.landing-publica .hero {
+  background:
+    linear-gradient(to bottom, var(--menta-portada), transparent 22%, transparent 72%, var(--paper)),
+    radial-gradient(ellipse at 90% 42%, #c3e6ba, transparent 52%),
+    radial-gradient(ellipse at 18% 75%, #fff1c3, transparent 50%),
+    #eff6e6;
+}
+.cabecera-interior {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  overflow: clip;
+  color: var(--forest);
+}
+.cabecera-interior .filtro-btn {
+  min-height: 2.75rem;
+  border: 1px solid #96b99a;
+  border-radius: 999px;
+  padding: .5rem 1rem;
+  background: #f4faf1;
+  color: #14602b;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cabecera-interior .filtro-btn.activo { background: #14602b; color: white; }
+.foto-galeria { overflow: hidden; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .foto-galeria img { transition: transform 420ms ease-out; }
+  .foto-galeria:hover img { transform: scale(1.03); }
+}
+.landing-publica > section:not(.hero) {
+  --tinte: #f8f6f0;
+  background: linear-gradient(to bottom, var(--paper), var(--tinte) 22%, var(--tinte) 78%, var(--paper));
+}
+.landing-publica > :is(section.landing-mint, #estructura, #faq) { --tinte: #eaf5e7; }
+.landing-publica > :is(section.landing-warm, #beneficios, #contacto) { --tinte: #fbf3df; }
+.landing-publica > section#actividades { --tinte: #dff1de; }
+.landing-publica .display {
+  color: var(--forest);
+  font-size: clamp(1.9rem, 3.5vw, 3.3rem);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.landing-publica .eyebrow { color: #31663d; }
+.landing-publica #faq summary { min-height: 2.75rem; }
+.landing-publica #faq details[open] { background: #edf6ea; border-radius: 1rem; }
+.landing-publica #cta-final-titulo span { color: #1b7a38; }
+.landing-publica [aria-labelledby="cta-final-titulo"] > div > div {
+  background: linear-gradient(120deg, #fff1c5, #f7f5d9 58%, #def0d9);
+}
+
+.landing-publica .btn {
+  min-height: 3rem;
+  border-radius: 999px;
+  transition: transform 180ms ease-out, box-shadow 180ms, background-color 180ms;
+}
+.landing-publica .btn::after { content: none; }
+.landing-publica :is(.hero-join, .btn-accent) {
+  background: var(--gold);
+  color: #1e293b;
+  border: 1px solid #bf7606;
+  box-shadow: 0 3px 0 #aa6705, 0 8px 17px rgb(151 94 8 / 16%);
+  font-weight: 750;
+}
+.landing-publica section .btn-outline {
+  color: #14602b;
+  border-color: #87ad88;
+  background: #f4faf1;
+}
+@media (hover: hover) {
+  .landing-publica :is(.hero-join, .btn-accent):hover { background: #ffb632; }
+  .landing-publica .btn-outline:hover { background: #deeed9; }
+}
+.landing-publica :focus-visible, .home-footer :focus-visible {
+  outline: 3px solid #14602b;
+  outline-offset: 3px;
+}
+
+.home-footer {
+  color: var(--forest);
+  background: linear-gradient(var(--paper), #e3f1dd 30%, #d5ead2);
+  padding-bottom: 5.5rem;
+}
+.home-footer [data-footer-column] :is(p, a) { color: #30583d; }
+.home-footer [data-footer-column] :is(h2, h3, a:hover) { color: #14602b; }
+.home-footer [data-footer-column] a[aria-label] { background: transparent; }
+.home-footer [data-footer-column] a[aria-label] svg { color: #14602b; }
+.home-footer [data-footer-column].border-t { border-color: #b6d4b5; }
+.home-footer .footer-accent { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-publica .btn:hover { transform: translateY(-2px); }
+  .landing-publica .btn svg { transition: transform 180ms ease-out; }
+  .landing-publica .btn:hover svg:last-child { transform: translateX(3px); }
+  .landing-publica :is(.carousel-frame, .btn-abrir-lightbox) img { transition: scale 420ms ease-out; }
+  .landing-publica :is(.carousel-frame:hover, .btn-abrir-lightbox:hover, .btn-abrir-lightbox:focus-visible) img { scale: 1.03; }
+
+  .home-footer li a {
+    display: inline-block;
+    transition: transform 250ms ease-out, color 250ms;
+  }
+  .home-footer li a:hover { transform: translateX(4px); color: #14602b; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-publica .btn:active { transform: scale(.98); }
+
+  .landing-publica :is(.hero-join, .btn-accent),
+  .home-header :where(#acciones-publicas) .btn-primary,
+  .ayuda-inicio [data-abrir][aria-expanded="false"] {
+    animation: latido-accion 4.5s ease-out infinite;
+  }
+  .ayuda-inicio [data-abrir][aria-expanded="false"] { animation-delay: 1.6s; }
+  .sitio-publico :is(.btn, [data-abrir]):is(:hover, :focus-visible, :active) {
+    animation: none;
+  }
+  @keyframes latido-accion {
+    0%, 16%, 32%, 100% { translate: 0 0; scale: 1; }
+    8% { translate: 0 -4px; scale: 1.045; }
+    23% { translate: 0 -2px; scale: 1.025; }
+  }
+
+  .landing-publica > section {
+    position: relative;
+    isolation: isolate;
+  }
+  .landing-publica > section::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 4% auto 4% 0;
+    width: 75%;
+    background:
+      radial-gradient(ellipse 38% 47% at 35% 50%, rgb(159 210 147 / 45%), transparent),
+      radial-gradient(ellipse 32% 42% at 68% 54%, rgb(255 216 132 / 48%), transparent);
+    animation: desplazar-tonos 22s ease-in-out -6s infinite alternate;
+  }
+  .landing-publica > section:nth-of-type(even)::before { animation-direction: alternate-reverse; }
+  @keyframes desplazar-tonos {
+    from { transform: translateX(0); }
+    to { transform: translateX(33%); }
+  }
+}
+
+@media (forced-colors: active) {
+  .landing-publica .hero-title span:last-child { color: CanvasText; }
+}

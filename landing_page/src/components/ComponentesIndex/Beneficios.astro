@@ -15,82 +15,106 @@ const imagenesPorKey: Record<string, any> = {
   representacion: imagenRepresentacion,
   formacion: imagenFormacion,
 };
+const beneficiosOrdenados = [
+  ...beneficios.filter((beneficio) => beneficio.id === 'asesoria'),
+  ...beneficios.filter((beneficio) => beneficio.id !== 'asesoria'),
+];
 ---
 
-<section id="beneficios" class="relative overflow-hidden landing-warm px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="beneficios-titulo">
-  <!-- Orbs de fondo -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute -top-20 right-0 h-96 w-96 rounded-full bg-brand-700/[0.06] blur-[120px]"></div>
-    <div class="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-emerald-400/[0.05] blur-[100px]"></div>
-  </div>
-
-  <div class="max-w-6xl mx-auto relative">
-    
-    <header class="max-w-3xl mb-12 reveal">
-      <p class="eyebrow text-brand-700">Respaldo y garantías</p>
-      <h2 id="beneficios-titulo" class="display mt-3 text-3xl text-ink sm:text-4xl lg:text-5xl">
-        Beneficios para los trabajadores de la educación
-      </h2>
-      <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-        Al afiliarte a SUTENS cuentas con el respaldo institucional de un equipo comprometido con la dignidad docente y el acompañamiento constante en el territorio.
-      </p>
+<section id="beneficios" aria-labelledby="beneficios-titulo">
+  <div class="panel-beneficios mx-auto max-w-6xl">
+    <header class="max-w-3xl reveal">
+      <h2 id="beneficios-titulo">Beneficios de afiliarte a SUTENS</h2>
+      <p class="mt-3">Conoce el respaldo que puedes recibir en tu trabajo y en tu municipio.</p>
     </header>
 
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {beneficios.map((beneficio, index) => {
-        const imagen = imagenesPorKey[beneficio.imagenKey] ?? imagenDerechos;
+    <div class="lista-beneficios">
+      {beneficiosOrdenados.map((beneficio) => {
+        const destacada = beneficio.id === 'asesoria';
         return (
-          <article class="beneficio-card group flex flex-col p-6 rounded-2xl border border-slate-200 bg-white shadow-md reveal" style={`--reveal-delay: ${index * 50}ms`}>
-            <div class="relative aspect-[16/10] overflow-hidden rounded-xl">
+          <article class:list={['beneficio reveal', { destacada }]}>
+            <div class="foto-beneficio">
               <Picture
                 data-imagen-portada={`beneficios-${beneficio.imagenKey}`}
-                src={imagen}
+                src={imagenesPorKey[beneficio.imagenKey]}
                 alt={beneficio.title}
                 formats={['avif', 'webp']}
                 fallbackFormat="jpg"
-                widths={[400, 600]}
-                sizes="(min-width: 768px) 33vw, 90vw"
+                widths={[160, 400, 720]}
+                sizes={destacada ? '(min-width: 1024px) 440px, (min-width: 640px) 35vw, 85vw' : '80px'}
                 loading="lazy"
                 decoding="async"
-                quality={82}
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                class="block h-full w-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-transparent to-transparent" aria-hidden="true"></div>
-              <span class="absolute bottom-3 left-3 grid h-9 w-9 place-items-center rounded-xl bg-white/90 text-brand-700 backdrop-blur-sm shadow-sm transition-transform duration-300 group-hover:scale-110">
-                <Icono name={beneficio.icon} class="h-5 w-5" />
-              </span>
             </div>
-            
-            <div class="mt-5 flex flex-1 flex-col">
-              <h3 class="text-xl font-extrabold tracking-tight text-ink">{beneficio.title}</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">{beneficio.description}</p>
-              
-              <div class="mt-auto pt-5">
-                <a
-                  href="/Afiliate/"
-                  class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-700 transition-all hover:gap-2.5 hover:underline"
-                >
-                  Afíliate para acceder
-                  <Icono name="arrow-right" class="h-3.5 w-3.5" />
-                </a>
-              </div>
+            <div class="texto-beneficio">
+              <h3>{beneficio.title}</h3>
+              {destacada && <p class="pregunta">¿Necesitas orientación sobre una situación laboral?</p>}
+              <p>{beneficio.description}</p>
             </div>
           </article>
         );
       })}
     </div>
-
-    <!-- CTA corto al final de Beneficios -->
-    <div class="mt-12 rounded-2xl border-l-4 border-l-brand-700 border border-line bg-white p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 reveal" style="--reveal-delay: 100ms">
-      <div>
-        <h4 class="text-base font-extrabold text-ink sm:text-lg">¿Quieres contar con este respaldo sindical?</h4>
-        <p class="mt-0.5 text-xs text-muted sm:text-sm">Únete a SUTENS y fortalece la defensa de tus derechos laborales en Norte de Santander.</p>
-      </div>
-      <a href="/Afiliate/" class="btn btn-accent shrink-0 flex items-center gap-2">
-        Afíliate ahora
-        <Icono name="arrow-right" class="h-4 w-4" />
-      </a>
-    </div>
-
+    <a href="/Afiliate/" class="btn btn-accent mt-7">
+      Afíliate a SUTENS
+      <Icono name="arrow-right" class="h-4 w-4" />
+    </a>
   </div>
 </section>
+
+<style>
+  .panel-beneficios {
+
+
+    color: #1e293b;
+
+    line-height: 1.55;
+  }
+
+  h2 {
+    color: #1b7a38;
+    font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+
+  .lista-beneficios { display: grid; gap: .875rem; margin-top: 1.75rem; }
+  .beneficio {
+    display: grid;
+    grid-template-columns: clamp(3.25rem, 12vw, 5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    padding: clamp(.875rem, 1.6vw, 1.25rem);
+    background: white;
+    border: 1px solid #e5e1d6;
+    border-radius: .75rem;
+  }
+  .foto-beneficio { aspect-ratio: 1; overflow: hidden; border-radius: .5rem; }
+  .foto-beneficio :global(picture) { display: block; height: 100%; }
+  h3 { color: #14602b; font-size: 1.125rem; line-height: 1.25; font-weight: 700; }
+  .texto-beneficio p { margin-top: .5rem; }
+  .destacada {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-inline-start: 4px solid #1b7a38;
+    overflow: hidden;
+    padding: 0;
+  }
+  .destacada .foto-beneficio { aspect-ratio: 16 / 9; border-radius: 0; }
+  .destacada .texto-beneficio { padding: clamp(1rem, 2vw, 1.6rem); }
+  .destacada h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  .pregunta { font-weight: 600; }
+  .panel-beneficios .btn:focus-visible { outline-color: #14602b; }
+
+  @media (min-width: 44rem) {
+    .lista-beneficios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .destacada { grid-column: 1 / -1; grid-template-columns: 36% minmax(0, 1fr); align-items: center; }
+    .destacada .foto-beneficio { height: 100%; min-height: 12rem; aspect-ratio: auto; }
+  }
+  @media (min-width: 64rem) {
+    .lista-beneficios { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    .destacada { grid-column: 1; grid-row: span 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(12rem, 1fr) auto; }
+  }
+</style>

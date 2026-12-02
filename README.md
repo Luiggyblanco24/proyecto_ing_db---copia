@@ -172,7 +172,7 @@ Al abrir `http://localhost:3000` verás el sitio público de SUTENS:
 | POST | `/api/afiliados/:id/contrasena-temporal` | Administrador | Genera una contraseña temporal de un solo uso para el próximo ingreso |
 | PATCH | `/api/afiliados/:id/estado` | Administrador o Secretario General | Aprobar/rechazar solicitud |
 | PATCH | `/api/afiliados/:id/roles` | Administrador | Reemplazar roles de un usuario (`{"roles":["Afiliado"]}`) |
-| GET | `/api/membresia/afiliados?q=texto&cargo=Vicepresidente&rol=Profesor&id_subdirectiva=1` | Administrador o dirigente aprobado | Admin/directiva principal consulta el padrón completo; dirigentes locales consultan su subdirectiva asignada |
+| GET | `/api/membresia/afiliados?q=texto&cargo=Vicepresidente&rol=Profesor&id_subdirectiva=1&limit=200&offset=0` | Administrador o dirigente aprobado | Admin/directiva principal consulta el padrón completo; dirigentes locales consultan su subdirectiva asignada. El límite máximo es 500 |
 | GET | `/api/membresia/exportar?formato=pdf` | Administrador o dirigente aprobado | Descarga el padrón visible con los filtros activos; `formato=excel` genera XLSX |
 | GET | `/api/subdirectivas` | Autenticado | Lista la jerarquía de subdirectivas, instituciones educativas y sedes |
 | POST | `/api/subdirectivas/:id/instituciones` | Administrador o Directiva Principal | Crea una institución educativa dentro de una subdirectiva |
