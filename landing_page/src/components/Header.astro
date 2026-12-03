@@ -201,6 +201,7 @@ const navLinks = isHome ? [
 </style>
 
 <script>
+  import { salir } from '../../../public/js/salida.js';
   const header = document.getElementById('site-header');
   const button = document.getElementById('menu-btn');
   const menu = document.getElementById('menu');
@@ -306,6 +307,7 @@ const navLinks = isHome ? [
     if (!token) return;
     try {
       const response = await fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } });
+      if (localStorage.getItem('token') !== token) return;
       if (response.status === 401 || response.status === 403) { localStorage.removeItem('token'); return; }
       if (!response.ok) throw new Error('No se pudo verificar la sesión');
       const perfil = await response.json();
@@ -316,8 +318,13 @@ const navLinks = isHome ? [
     }
   }
 
-  function cerrarSesionPublica() { localStorage.removeItem('token'); window.location.reload(); }
-  document.getElementById('cerrar-sesion')?.addEventListener('click', cerrarSesionPublica);
-  document.getElementById('cerrar-sesion-movil')?.addEventListener('click', cerrarSesionPublica);
+  window.addEventListener('pageshow', (evento) => {
+    if (evento.persisted && localStorage.getItem('token') !== token) window.location.reload();
+  });
+  window.addEventListener('storage', (evento) => {
+    if ((evento.key === 'token' || evento.key === null) && localStorage.getItem('token') !== token) window.location.reload();
+  });
+  document.getElementById('cerrar-sesion')?.addEventListener('click', salir);
+  document.getElementById('cerrar-sesion-movil')?.addEventListener('click', salir);
   cargarSesion();
 </script>

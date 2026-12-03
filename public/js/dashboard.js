@@ -2596,4 +2596,5 @@ async function inicializarPanel() {
   await mostrarVista('vista-inicio');
 }
 
+document.getElementById('cerrar-sesion-panel').addEventListener('click', cerrarSesion);
 inicializarPanel();

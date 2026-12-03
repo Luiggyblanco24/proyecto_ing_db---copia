@@ -9,16 +9,17 @@ function setToken(token) {
 }
 
 function cerrarSesion() {
-  const token = getToken();
-  if (token) {
-    fetch('/api/auth/logout', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-      keepalive: true,
-    }).catch(() => {});
+  return import('./salida.js').then(({ salir }) => salir());
+}
+
+if (['/dashboard.html', '/change-password.html'].includes(location.pathname)) {
+  function comprobarSesion() {
+    if (!getToken()) location.replace('/login.html');
   }
-  localStorage.removeItem('token');
-  window.location.href = '/';
+  window.addEventListener('pageshow', comprobarSesion);
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'token' || event.key === null) comprobarSesion();
+  });
 }
 
 async function apiFetch(url, options = {}) {
