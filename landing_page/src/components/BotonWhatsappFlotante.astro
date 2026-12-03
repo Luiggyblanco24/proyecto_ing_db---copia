@@ -35,6 +35,8 @@ const invitacion = 'Pregúntale a SUTENS';
 
 <script>
   import { responderVisitante } from '../data/asistente-visitante.js';
+  import { presentarRespuesta } from '../../../public/js/chatbot-presentacion.js';
+  import '../../../public/css/chatbot-respuesta.css';
   const panel = document.querySelector<HTMLElement>('#chat-visitante')!;
   const abrir = document.querySelector<HTMLButtonElement>('[data-abrir]')!;
   const historial = panel.querySelector<HTMLElement>('[data-mensajes]')!;
@@ -78,7 +80,8 @@ const invitacion = 'Pregúntale a SUTENS';
     const pregunta = document.createElement('p');
     pregunta.className = 'visitante';
     pregunta.textContent = texto;
-    const mensaje = document.createElement('p');
+    const mensaje = document.createElement('div');
+    mensaje.className = 'burbuja-respuesta';
     historial.append(pregunta, mensaje);
     campo.value = '';
     campo.focus();
@@ -116,7 +119,7 @@ const invitacion = 'Pregúntale a SUTENS';
         historial.scrollTop = historial.scrollHeight;
       }
     }
-    mensaje.textContent = respuesta.texto;
+    presentarRespuesta(mensaje, respuesta.texto);
     turnos.push({ role: 'user', content: texto }, { role: 'assistant', content: respuesta.texto.slice(0, 1200) });
     if (turnos.length > 6) turnos.splice(0, 2);
     const enlaces = document.createElement('div');
@@ -199,7 +202,7 @@ const invitacion = 'Pregúntale a SUTENS';
   h2 { font-weight: 750; font-size: 1.08rem; }
   header button { width: 2.75rem; height: 2.75rem; font-size: 1.65rem; }
   [data-mensajes] { background: #f4f8f4; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; }
-  [data-mensajes] :global(p) { background: white; border-radius: .8rem; padding: .75rem; margin-bottom: .55rem; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; font-size: .94rem; }
+  [data-mensajes] > :global(p), [data-mensajes] > :global(.burbuja-respuesta) { background: white; border-radius: .8rem; padding: .75rem; margin-bottom: .55rem; overflow-wrap: anywhere; line-height: 1.5; font-size: .94rem; }
   [data-mensajes] :global(.visitante) { margin-left: 2rem; background: #d9efde; }
   [data-mensajes] :global(.opciones) { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .5rem; }
   [data-mensajes] :global(.opciones > *) { color: #125936; background: white; border: 1px solid #a8c8b5; border-radius: 1rem; padding: .45rem .75rem; font-weight: 650; font-size: .85rem; }

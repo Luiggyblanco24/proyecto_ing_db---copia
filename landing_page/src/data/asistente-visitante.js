@@ -1,4 +1,5 @@
 import { calcularCuotaConsultada, guiaTramiteAfiliacion, informacionAfiliacion, solicitaGuiaAfiliacion } from '../../../public/js/datos-afiliacion.js';
+import { orientarEleccion } from '../../../public/js/chatbot-recomendacion.js';
 import { beneficios } from './beneficios.js';
 import { datosContacto } from './contacto.js';
 import { buscarConsultaPublica } from './consultas-publicas.js';
@@ -20,6 +21,8 @@ const cuota = 'El formulario oficial establece una cuota mensual del ' + porcent
 // Solo interceptamos preguntas completas. Las dudas más específicas pasan al diálogo con contexto.
 /** @param {string} texto @param {{role: string, content: string}[]} historial */
 export function responderVisitante(texto, historial = []) {
+  const orientacion = orientarEleccion(texto, historial);
+  if (orientacion) return { texto: orientacion, enlaces: [] };
   const q = normalizar(texto);
   if (/^(hola|buenas|buen[oa]s (dias|tardes|noches)|buen dia|saludos)( asistente| sutens)?$/.test(q)) {
     return { texto: '¡Hola! ¿Qué te gustaría saber sobre SUTENS?', enlaces: [] };

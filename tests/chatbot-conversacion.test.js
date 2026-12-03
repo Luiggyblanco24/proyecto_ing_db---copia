@@ -93,6 +93,13 @@ test('el chat orienta por rol, conserva el contexto y descarta turnos borrados',
       await campo.fill(texto);
       await campo.press('Enter');
     };
+    await preguntar('Que me ofrece y otros sindicatos no');
+    const recomendacion = page.locator('.chatbot-bot').last();
+    assert.match(await recomendacion.locator('h3').innerText(), /Qué te ofrece SUTENS/);
+    assert.equal(await recomendacion.locator('li strong').count(), 2);
+    assert.doesNotMatch(await recomendacion.innerText(), /\*/);
+    await preguntar('Trabajo en construcción, ¿qué sindicato me recomiendas?');
+    assert.match(await page.locator('.chatbot-bot').last().innerText(), /tu rama de actividad/);
     await preguntar('como puedo afiliar a un amigo docente');
     await page.getByRole('link', { name: /formulario oficial de afiliación/ }).waitFor({ timeout: 3000 });
     assert.match(await page.locator('.chatbot-bot').last().innerText(), /firmar/);

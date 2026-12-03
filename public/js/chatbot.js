@@ -1,4 +1,6 @@
 import { CANAL_SOPORTE, CATALOGO_AYUDA_CHATBOT } from './chatbot-help-catalog.js';
+import { presentarRespuesta } from './chatbot-presentacion.js';
+import { orientarEleccion } from './chatbot-recomendacion.js';
 import { buscarConsultaPanel } from './chatbot-guia-panel.js';
 import { calcularCuotaConsultada, guiaTramiteAfiliacion, informacionAfiliacion, solicitaGuiaAfiliacion } from './datos-afiliacion.js';
 import {
@@ -246,8 +248,9 @@ function agregarMensaje(texto, autor) {
   const etiqueta = document.createElement('span');
   etiqueta.className = 'chatbot-autor';
   etiqueta.textContent = autor === 'usuario' ? 'Tú' : 'Asistente SUTENS';
-  const parrafo = document.createElement('p');
-  parrafo.textContent = texto;
+  const parrafo = document.createElement(autor === 'bot' ? 'div' : 'p');
+  if (autor === 'bot') presentarRespuesta(parrafo, texto);
+  else parrafo.textContent = texto;
   burbuja.append(etiqueta, parrafo);
   mensajes.append(burbuja);
   contenido.scrollTop = contenido.scrollHeight;
@@ -821,6 +824,14 @@ async function responder(texto) {
     return;
   }
   agregarMensaje(texto, 'usuario');
+  const orientacion = orientarEleccion(texto, historialModelo);
+  if (orientacion) {
+    ultimaActividad = null;
+    ultimaBusqueda = null;
+    agregarMensaje(orientacion, 'bot');
+    recordarTurno(texto, orientacion);
+    return;
+  }
   const actividadAnterior = ultimaActividad;
   if (ultimaActividad && /^(y )?(donde( es| sera| queda| se realiza)?|cuando( es| sera| se realiza)?|a que hora( es| empieza| comienza)?|en que lugar|quienes confirmaron( asistencia)?|cuantos confirmaron|ya confirme|confirme mi asistencia)$/.test(pregunta)) {
     mostrarActividad(ultimaActividad, pregunta);
