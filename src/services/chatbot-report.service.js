@@ -3,7 +3,7 @@ import { politicaDescargas } from '../middleware/chatbot-download-policy.js';
 const INFORMES = Object.freeze({
   afiliados_por_estado: {
     titulo: 'Afiliados por estado',
-    filtros: ['estado_sindical'],
+    filtros: ['estado', 'estado_sindical'],
     agrupaciones: ['estado'],
   },
   afiliados_por_subdirectiva: {
@@ -253,7 +253,9 @@ export async function ejecutarInformeAgregado(client, solicitud, { incluirGrupos
   const filasVisibles = rows.filter((fila) => !gruposSuprimidos.has(fila));
   const filas = filasVisibles.map(({ grupo, cantidad }) => ({ grupo, cantidad }));
   const filtrosAplicados = { ...solicitud.filtros };
-  const avisos = [];
+  const avisos = [
+    'Estos resultados agregados no son anónimos: filtros solapados pueden permitir inferir grupos pequeños.',
+  ];
   if (gruposSuprimidos.size) {
     avisos.push(
       `Se omiten grupos menores de ${configuracionInformes.umbralPrivacidad} y se pueden omitir grupos adicionales para evitar inferencias por resta.`

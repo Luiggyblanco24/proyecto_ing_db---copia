@@ -23,6 +23,11 @@ educativa, cargo sindical, sede, rol laboral, estado de solicitud y estado sindi
 correos contiene direcciones, sin otras columnas personales. Cada archivo contiene el aviso de
 datos de uso restringido.
 
+El informe individual del chatbot está limitado a esos mismos perfiles autorizados. La cédula se
+ingresa en un campo protegido separado del texto de conversación, se envía al endpoint autenticado
+de gestión y se muestra enmascarada; no se incluye en el historial conversacional ni se envía a
+Cloudflare AI.
+
 La aplicación genera el archivo en memoria y lo entrega con `Cache-Control: no-store`; no lo guarda
 deliberadamente en el servidor. No controla las copias guardadas por el destinatario, navegador,
 sistema operativo, infraestructura o herramientas externas. La política y el plazo de conservación
@@ -49,6 +54,8 @@ mismo corte, devuelve 39 activas, la resta revela una inactiva aunque el grupo d
 suprima. El acceso global de la Directiva Departamental es intencional y corresponde a un grupo
 con acceso autorizado a la gestión del padrón; los informes no deben presentarse como anónimos.
 Afiliados y demás roles no reciben acceso a informes o exportaciones de terceros.
+El asistente muestra también una advertencia junto a cada informe agregado: los resultados no son
+anónimos y filtros solapados pueden permitir inferir grupos pequeños.
 
 La subprueba `LIMITACIÓN CONOCIDA` de
 [`chatbot-reports.integration.test.js`](../tests/chatbot-reports.integration.test.js) reproduce

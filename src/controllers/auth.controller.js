@@ -307,6 +307,7 @@ export async function me(req, res) {
     viewReports: esAdmin || esDirectivo,
     resetUserPassword: esAdmin,
     rejectAffiliates: esAdmin || (esDirectivo && perfil.cargo_departamental === 'Secretario General'),
+    administerUsers: esAdmin,
   };
   try {
     return res.json({

@@ -4,6 +4,7 @@ import test from 'node:test';
 import express from 'express';
 import { chromium } from 'playwright';
 import { conversarConChatbot } from '../src/controllers/chatbot-conversation.controller.js';
+import { responderConChatbotIa } from '../src/services/chatbot-ai.service.js';
 
 test('un segundo turno acepta una respuesta anterior de 1200 caracteres', async (t) => {
   let respuesta = () => Response.json({ choices: [{ message: { content: 'Respuesta de prueba' } }] });
@@ -18,6 +19,19 @@ test('un segundo turno acepta una respuesta anterior de 1200 caracteres', async 
     const instrucciones = JSON.parse(globalThis.fetch.mock.calls[0].arguments[1].body).messages[0].content;
     assert.match(instrucciones, /porcentajeSalarioBasico":1\b/);
     assert.match(instrucciones, /cumplir y respetar los estatutos/);
+    assert.match(instrucciones, /"administerUsers":true/);
+    await responderConChatbotIa({
+      mensaje: 'Cómo registro un usuario desde administración',
+      rol: 'Directiva Departamental',
+      capacidades: {
+        manageAffiliates: true, viewReports: true, resetUserPassword: false,
+        rejectAffiliates: false, administerUsers: false,
+      },
+    });
+    const instruccionesDirectiva = JSON.parse(globalThis.fetch.mock.calls.at(-1).arguments[1].body).messages[0].content;
+    assert.match(instruccionesDirectiva, /Esta opción solo está disponible para Administración SUTENS/);
+    assert.doesNotMatch(instruccionesDirectiva, /En Administración, pulsa \+ Registrar usuario/);
+    assert.match(globalThis.fetch.mock.calls.at(-1).arguments[0], /api\.cloudflare\.com\/client\/v4\/accounts\/prueba\/ai\//);
     respuesta = () => Response.json({ success: true, result: { response: 'Respuesta nativa' } });
     assert.equal((await conversarConChatbot(req, res)).respuesta, 'Respuesta nativa');
     const avisos = [];
@@ -93,6 +107,11 @@ test('el chat orienta por rol, conserva el contexto y descarta turnos borrados',
       await campo.fill(texto);
       await campo.press('Enter');
     };
+    await preguntar('Necesito ayuda con el sistema');
+    const soporte = page.getByRole('link', { name: 'Abrir WhatsApp institucional' });
+    assert.equal(await soporte.getAttribute('href'), 'https://wa.me/573185218787');
+    assert.equal(await soporte.getAttribute('target'), '_blank');
+    await page.getByText('Borrar conversación', { exact: true }).click();
     await preguntar('Que me ofrece y otros sindicatos no');
     const recomendacion = page.locator('.chatbot-bot').last();
     assert.match(await recomendacion.locator('h3').innerText(), /Qué te ofrece SUTENS/);

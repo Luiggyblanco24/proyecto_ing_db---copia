@@ -121,7 +121,45 @@ const mensajeInforme = document.createElement('p');
 mensajeInforme.className = 'chatbot-informes-mensaje';
 mensajeInforme.setAttribute('role', 'status');
 mensajeInforme.setAttribute('aria-live', 'polite');
-panelInformes.append(tituloInformes, formularioInforme, mensajeInforme);
+const formularioInformeIndividual = document.createElement('form');
+formularioInformeIndividual.className = 'chatbot-informes-form chatbot-informe-individual';
+formularioInformeIndividual.hidden = true;
+const tituloInformeIndividual = document.createElement('h4');
+tituloInformeIndividual.className = 'chatbot-informe-individual-titulo';
+tituloInformeIndividual.textContent = 'Informe individual';
+const ayudaInformeIndividual = document.createElement('p');
+ayudaInformeIndividual.className = 'chatbot-informes-ayuda';
+ayudaInformeIndividual.textContent = 'Escribe la cédula aquí, no en el chat. La consulta requiere un perfil autorizado y la identificación se mostrará enmascarada.';
+const filtroCedulaIndividual = document.createElement('div');
+filtroCedulaIndividual.className = 'chatbot-filtro';
+const etiquetaCedulaIndividual = document.createElement('label');
+etiquetaCedulaIndividual.htmlFor = 'chatbot-cedula-individual';
+etiquetaCedulaIndividual.textContent = 'Cédula del afiliado';
+const campoCedulaIndividual = document.createElement('input');
+campoCedulaIndividual.id = 'chatbot-cedula-individual';
+campoCedulaIndividual.type = 'password';
+campoCedulaIndividual.inputMode = 'numeric';
+campoCedulaIndividual.autocomplete = 'off';
+campoCedulaIndividual.maxLength = 20;
+campoCedulaIndividual.pattern = '[0-9]{5,20}';
+campoCedulaIndividual.required = true;
+filtroCedulaIndividual.append(etiquetaCedulaIndividual, campoCedulaIndividual);
+const botonInformeIndividual = document.createElement('button');
+botonInformeIndividual.type = 'submit';
+botonInformeIndividual.className = 'btn btn-secundario';
+botonInformeIndividual.textContent = 'Generar informe individual';
+const mensajeInformeIndividual = document.createElement('p');
+mensajeInformeIndividual.className = 'chatbot-informes-mensaje';
+mensajeInformeIndividual.setAttribute('role', 'status');
+mensajeInformeIndividual.setAttribute('aria-live', 'polite');
+formularioInformeIndividual.append(
+  tituloInformeIndividual,
+  ayudaInformeIndividual,
+  filtroCedulaIndividual,
+  botonInformeIndividual,
+  mensajeInformeIndividual
+);
+panelInformes.append(tituloInformes, formularioInforme, mensajeInforme, formularioInformeIndividual);
 
 function crearControlInforme(id, etiquetaTexto, tipo = 'select') {
   const contenedor = document.createElement('div');
@@ -484,18 +522,67 @@ function esSaludo(texto) {
   return /^(hola|buenos dias|buenas tardes|buenas noches|buenas|saludos|que tal|hey)[.!?\s]*$/.test(normalizado);
 }
 
+function solicitaInformeIndividual(texto) {
+  const pregunta = normalizarPregunta(texto);
+  return /\b(informe|reporte)\b/.test(pregunta) &&
+    /\b(individual|una persona|una sola persona|un afiliado|un solo afiliado|persona especifica|afiliado especifico|por cedula)\b/.test(pregunta);
+}
+
+function presentarInformeIndividual(afiliado) {
+  const burbuja = agregarMensaje('Informe individual de afiliación:', 'bot');
+  const tabla = document.createElement('table');
+  tabla.className = 'chatbot-tabla';
+  const caption = document.createElement('caption');
+  caption.textContent = 'Datos disponibles para tu perfil';
+  tabla.append(caption);
+  const cuerpo = document.createElement('tbody');
+  const campos = [
+    ['Nombre', afiliado.nombre],
+    ['Cédula (enmascarada)', afiliado.cedula_mascarada],
+    ['Estado de afiliación', afiliado.estado],
+    ['Estado sindical', afiliado.estado_sindical],
+    ['Subdirectiva', afiliado.subdirectiva],
+    ['Sede', afiliado.sede],
+    ['Cargo sindical', afiliado.cargo_sindical],
+    ['Rol laboral', afiliado.rol_laboral],
+  ];
+  campos.filter(([, valor]) => typeof valor === 'string' && valor.trim()).forEach(([etiqueta, valor]) => {
+    const fila = document.createElement('tr');
+    const nombreCampo = document.createElement('th');
+    nombreCampo.scope = 'row';
+    nombreCampo.textContent = etiqueta;
+    const dato = document.createElement('td');
+    dato.textContent = valor;
+    fila.append(nombreCampo, dato);
+    cuerpo.append(fila);
+  });
+  tabla.append(cuerpo);
+  burbuja.lastElementChild.append(tabla);
+}
+
 function mostrarCanalSoporte(prefijo) {
   const canal = CANAL_SOPORTE.trim();
   const mensaje = canal
-    ? `${prefijo} Canal de soporte: ${canal}.`
+    ? `${prefijo} Canal de soporte institucional: WhatsApp.`
     : `${prefijo} El canal de soporte aún no está configurado. Contacta al equipo administrador de SUTENS.`;
-  agregarMensaje(mensaje, 'bot');
+  const burbuja = agregarMensaje(mensaje, 'bot');
+  if (canal) {
+    const enlace = document.createElement('a');
+    enlace.className = 'chatbot-enlace';
+    enlace.href = canal;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener noreferrer';
+    enlace.textContent = 'Abrir WhatsApp institucional';
+    burbuja.lastElementChild.append(enlace);
+  }
 }
 
 function actualizarVisibilidadInformes() {
   // La visibilidad es solo una ayuda de interfaz; el servidor aplica la autorización real.
-  consultarInformes.hidden = !capacidadesVisibles().viewReports;
-  gestionarAfiliados.hidden = !capacidadesVisibles().manageAffiliates;
+  const capacidades = capacidadesVisibles();
+  consultarInformes.hidden = !capacidades.viewReports;
+  gestionarAfiliados.hidden = !capacidades.manageAffiliates;
+  formularioInformeIndividual.hidden = !(capacidades.viewReports && capacidades.manageAffiliates);
 }
 
 function actualizarDisponibilidadChatbot() {
@@ -511,6 +598,7 @@ function actualizarDisponibilidadChatbot() {
 function actualizarFiltrosInforme() {
   const informe = informeSelect.value;
   estadoSelect.closest('.chatbot-filtro').hidden = ![
+    'afiliados_por_estado',
     'afiliados_por_subdirectiva',
     'afiliados_por_institucion_sede',
   ].includes(informe);
@@ -772,6 +860,10 @@ function presentarInforme(resultado, solicitud) {
 
 function orientar(id) {
   const entrada = CATALOGO_AYUDA_CHATBOT.find((item) => item.id === id);
+  if (id === 'canal-soporte') {
+    mostrarCanalSoporte('Puedes contactar al equipo SUTENS.');
+    return;
+  }
   agregarMensaje(entrada.respuesta, 'bot');
   agregarAccionDestino(entrada);
 }
@@ -821,6 +913,24 @@ async function responder(texto) {
   if (/\b(?:mi |la )?(?:clave|contrasena|password)\s*(?:es|:|=)\s*\S+/i.test(texto.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) {
     agregarMensaje('Escribe tus credenciales únicamente en Mi cuenta. Desde allí puedes cambiar tu contraseña.', 'bot');
     agregarAccionDestino({ destino: { tipo: 'vista', id: 'mi-cuenta' } });
+    return;
+  }
+  const informeIndividual = solicitaInformeIndividual(texto);
+  if (informeIndividual) {
+    const incluyeNumero = /\d/.test(texto);
+    agregarMensaje(incluyeNumero ? 'Solicitar informe individual (identificación omitida)' : texto, 'usuario');
+    if (!capacidades.viewReports || !capacidades.manageAffiliates) {
+      agregarMensaje('Solo perfiles autorizados de Administración SUTENS o Directiva Departamental pueden consultar informes individuales.', 'bot');
+      return;
+    }
+    agregarMensaje(
+      incluyeNumero
+        ? 'Por privacidad, no escribas identificaciones en el chat. Usa el campo seguro del panel Informes para consultar el registro.'
+        : 'Usa el campo seguro del panel Informes para ingresar la cédula. La identificación no se incluye en el chat ni se envía al proveedor de IA.',
+      'bot'
+    );
+    if (panelInformes.hidden) consultarInformes.click();
+    campoCedulaIndividual.focus();
     return;
   }
   agregarMensaje(texto, 'usuario');
@@ -879,16 +989,20 @@ async function responder(texto) {
   }
   if ((/\b(informes?|reportes?)\b/.test(pregunta) || /\b(cuantos|total de|cantidad de) afiliados\b/.test(pregunta)) && !/\b(documento|biblioteca)\b/.test(pregunta)) {
     if (capacidades.viewReports) {
-      if (/subdirectivas?/.test(pregunta)) informeSelect.value = 'afiliados_por_subdirectiva';
+      if (/\b(subdirectivas?|municipios?)\b/.test(pregunta)) informeSelect.value = 'afiliados_por_subdirectiva';
       else if (/institucion|sede/.test(pregunta)) {
         informeSelect.value = 'afiliados_por_institucion_sede';
         agrupacionSelect.value = /sede/.test(pregunta) ? 'sede' : 'institucion';
       } else if (/aprobaciones.*mes/.test(pregunta)) informeSelect.value = 'aprobaciones_por_mes';
       else if (/estado|cuantos|cantidad|total/.test(pregunta)) informeSelect.value = 'afiliados_por_estado';
       actualizarFiltrosInforme();
-      const estadoPedido = pregunta.match(/\b(pendiente|aprobado|rechazado|retirado)s?\b/);
-      if (estadoPedido && !estadoSelect.closest('.chatbot-filtro').hidden) estadoSelect.value = estadoPedido[1];
-      agregarMensaje('Elige el informe y sus filtros para consultar las cifras del padrón.', 'bot');
+      const estadoPedido = pregunta.match(/\b(pendiente|aprobad[oa]|rechazad[oa]|retirad[oa])s?\b/)?.[1];
+      if (estadoPedido && !estadoSelect.closest('.chatbot-filtro').hidden) {
+        estadoSelect.value = estadoPedido.replace(/a$/, 'o');
+      }
+      agregarMensaje(informeSelect.value === 'afiliados_por_subdirectiva'
+        ? 'Elige una subdirectiva en el filtro para consultar su informe. Los grupos menores de 5 afiliados seguirán ocultos por privacidad.'
+        : 'Elige el informe y sus filtros para consultar las cifras del padrón.', 'bot');
       if (panelInformes.hidden) consultarInformes.click();
     } else agregarMensaje('Los informes del padrón requieren un perfil autorizado.', 'bot');
     return;
@@ -997,7 +1111,9 @@ async function responderTemaPanel(tema, texto, pregunta, capacidades, actividad,
       if (capacidades.manageAffiliates) funciones.push('gestionar afiliaciones');
       if (capacidades.viewReports) funciones.push('generar informes');
       if (capacidades.resetUserPassword) funciones.push('restablecer contraseñas de otras cuentas');
-      agregarMensaje('Con tu perfil puedes ' + funciones.join(', ') + '.', 'bot');
+      if (capacidades.rejectAffiliates) funciones.push('rechazar solicitudes pendientes');
+      if (capacidades.administerUsers) funciones.push('registrar usuarios, actualizar roles y eliminar cuentas');
+      agregarMensaje('En el asistente, tu perfil permite ' + funciones.join(', ') + '. Esta lista resume las funciones del chatbot; no es un inventario completo del panel.', 'bot');
       break;
     }
     case 'agenda':
@@ -1030,6 +1146,7 @@ async function responderTemaPanel(tema, texto, pregunta, capacidades, actividad,
         agregarMensaje('Los informes del padrón requieren un perfil autorizado.', 'bot');
         break;
       }
+      if (!/\b(subdirectivas?|municipios?)\b/.test(pregunta)) return false;
       if (!/\baprobad[oa]s?\b/.test(pregunta) || /\b(pendientes?|rechazad[oa]s?|retirad[oa]s?)\b/.test(pregunta)) return false;
       const solicitud = { informe: 'afiliados_por_subdirectiva', filtros: { estado: 'aprobado' } };
       const resultado = await apiFetch('/api/chatbot/informes', { method: 'POST', body: JSON.stringify(solicitud), signal });
@@ -1142,6 +1259,9 @@ function limpiarConversacion() {
   ultimaActividad = null;
   ultimaBusqueda = null;
   mensajeInforme.textContent = '';
+  campoCedulaIndividual.value = '';
+  mensajeInformeIndividual.textContent = '';
+  botonInformeIndividual.disabled = false;
   panelInformes.hidden = true;
   consultarInformes.setAttribute('aria-expanded', 'false');
   agregarMensaje('Hola, soy el asistente virtual de SUTENS. Puedo orientarte sobre el sistema y la organización sindical. Escribe una pregunta o elige una opción.', 'bot');
@@ -1190,6 +1310,48 @@ restablecerFiltros.addEventListener('click', () => {
 subdirectivaSelect.addEventListener('change', actualizarInstituciones);
 institucionSelect.addEventListener('change', actualizarSedes);
 formularioInforme.addEventListener('submit', enviarInforme);
+formularioInformeIndividual.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const capacidades = capacidadesVisibles();
+  if (!capacidades.viewReports || !capacidades.manageAffiliates) {
+    mensajeInformeIndividual.textContent = 'No tienes permiso para consultar informes individuales.';
+    return;
+  }
+
+  const cedula = campoCedulaIndividual.value;
+  if (!/^\d{5,20}$/.test(cedula)) {
+    mensajeInformeIndividual.textContent = 'Ingresa una cédula numérica válida.';
+    return;
+  }
+  campoCedulaIndividual.value = '';
+  botonInformeIndividual.disabled = true;
+  mensajeInformeIndividual.textContent = 'Consultando el informe individual…';
+  const { signal } = conversacion;
+  try {
+    const resultado = await apiFetch('/api/chatbot/afiliados/previsualizar', {
+      method: 'POST',
+      signal,
+      body: JSON.stringify({ cedulas: [cedula] }),
+    });
+    if (signal.aborted) return;
+    if (!Array.isArray(resultado?.afiliados) || resultado.afiliados.length !== 1) {
+      throw new Error('La respuesta del informe individual no es válida.');
+    }
+    const afiliado = resultado.afiliados[0];
+    mensajeInformeIndividual.textContent = '';
+    if (!afiliado?.id_afiliado) {
+      mensajeInformeIndividual.textContent = 'No se encontró un afiliado con esa cédula.';
+      return;
+    }
+    presentarInformeIndividual(afiliado);
+  } catch (error) {
+    if (!signal.aborted) {
+      mensajeInformeIndividual.textContent = error.message || 'No se pudo consultar el informe individual.';
+    }
+  } finally {
+    if (!signal.aborted) botonInformeIndividual.disabled = false;
+  }
+});
 document.addEventListener('sutens:perfil-cargado', actualizarVisibilidadInformes);
 document.addEventListener('sutens:perfil-cargado', actualizarDisponibilidadChatbot);
 formulario.addEventListener('submit', (evento) => {

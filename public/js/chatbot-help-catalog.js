@@ -1,6 +1,7 @@
 import { contenidoSindical } from './chatbot-contenido-sindical.js';
+import { informacionAfiliacion } from './datos-afiliacion.js';
 
-export const CANAL_SOPORTE = '';
+export const CANAL_SOPORTE = informacionAfiliacion.whatsappUrl;
 
 export const CATALOGO_AYUDA_CHATBOT = [
   {
@@ -135,7 +136,7 @@ export const CATALOGO_AYUDA_CHATBOT = [
     preguntas: ['¿Cómo contacto soporte?', 'Necesito ayuda con el sistema'],
     sinonimos: ['hablar con soporte', 'reportar un problema'],
     palabrasClave: ['soporte', 'contactar', 'ayuda', 'problema', 'asistencia técnica'],
-    respuesta: 'PENDIENTE DE REVISIÓN',
-    contentVerified: false,
+    respuesta: 'Contacta a SUTENS por WhatsApp institucional para recibir ayuda con el sistema.',
+    contentVerified: true,
   },
 ];

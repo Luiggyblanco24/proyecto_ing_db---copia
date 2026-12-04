@@ -1117,6 +1117,19 @@ input:focus, select:focus {
   gap: 0 12px;
 }
 
+.chatbot-informe-individual {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.chatbot-informe-individual-titulo {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ui-text);
+  font-size: 14px;
+}
+
 .chatbot-filtro label {
   margin-bottom: 5px;
   color: #334c3c;

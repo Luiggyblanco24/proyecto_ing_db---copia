@@ -46,7 +46,11 @@ test('valida solo los informes y filtros del catálogo cerrado', () => {
   assert.equal(validarSolicitudInforme({
     informe: 'afiliados_por_estado',
     filtros: { estado: 'aprobado' },
-  }).error !== undefined, true);
+  }).error, undefined);
+  assert.notEqual(validarSolicitudInforme({
+    informe: 'afiliados_por_estado',
+    filtros: { estado: 'activo' },
+  }).error, undefined);
   assert.equal(validarSolicitudInforme({
     informe: 'afiliados_por_estado',
     filtros: { estado_sindical: "activo' OR 1=1 --" },
@@ -85,9 +89,28 @@ test('las consultas usan parámetros y solo devuelven conteos agregados', async 
   assert.equal(llamada.valores.at(-1), configuracionInformes.maxFilas + 1);
   assert.deepEqual(resultado.filas, [{ grupo: 'rechazado', cantidad: 9 }]);
   assert.equal(resultado.privacidad.hubo_supresion, true);
+  assert.ok(resultado.avisos.some((aviso) => /no son anónimos/.test(aviso)));
   assert.equal(JSON.stringify(resultado).includes('cedula'), false);
   assert.equal(JSON.stringify(resultado).includes('correo'), false);
   assert.equal(JSON.stringify(resultado).includes('celular'), false);
+});
+
+test('el filtro de estado limita el informe por estado con parámetros SQL', async () => {
+  let llamada;
+  const solicitud = validarSolicitudInforme({
+    informe: 'afiliados_por_estado',
+    filtros: { estado: 'aprobado' },
+  });
+  const resultado = await ejecutarInformeAgregado({
+    async query(sql, valores) {
+      llamada = { sql, valores };
+      return { rows: [{ grupo: 'aprobado', cantidad: 8 }] };
+    },
+  }, solicitud);
+
+  assert.match(llamada.sql, /a\.estado = \$1/);
+  assert.equal(llamada.valores[0], 'aprobado');
+  assert.deepEqual(resultado.filas, [{ grupo: 'aprobado', cantidad: 8 }]);
 });
 
 test('el Excel de resumen contiene cantidades sin consultar registros personales', async () => {
@@ -108,6 +131,7 @@ test('el Excel de resumen contiene cantidades sin consultar registros personales
   const libro = new ExcelJS.Workbook();
   await libro.xlsx.load(res.body);
   assert.deepEqual(libro.worksheets.map((hoja) => hoja.name), ['Resumen']);
+  assert.match(libro.worksheets[0].getCell('A6').value, /no son anónimos/);
   assert.deepEqual(libro.worksheets[0].lastRow.values.slice(1), ['aprobado', 25]);
 });
 

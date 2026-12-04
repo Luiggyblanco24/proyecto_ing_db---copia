@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { CATALOGO_AYUDA_CHATBOT } from '../public/js/chatbot-help-catalog.js';
+import { CANAL_SOPORTE, CATALOGO_AYUDA_CHATBOT } from '../public/js/chatbot-help-catalog.js';
 import {
   buscarAyuda,
   obtenerPreguntasSugeridas,
@@ -55,10 +55,12 @@ test('las respuestas verificadas se sirven aunque reviewed sea false', () => {
   assert.equal(buscarAyuda('¿Cómo inicio sesión?', catalogo).estado, 'respuesta');
 });
 
-test('una entrada pendiente no revela su contenido como procedimiento', () => {
+test('el soporte verificado ofrece el canal institucional configurado', () => {
   const resultado = buscarAyuda('¿Cómo contacto soporte?', CATALOGO_AYUDA_CHATBOT);
-  assert.equal(resultado.estado, 'pendiente');
-  assert.equal(Object.hasOwn(resultado, 'entrada'), false);
+  assert.equal(resultado.estado, 'respuesta');
+  assert.equal(resultado.entrada.id, 'canal-soporte');
+  assert.match(resultado.entrada.respuesta, /WhatsApp institucional/);
+  assert.match(CANAL_SOPORTE, /^https:\/\/wa\.me\//);
 });
 
 test('las entradas administrativas requieren la capacidad de presentación', () => {

@@ -131,10 +131,15 @@ Un docente quedó asignado a la sede equivocada. ¿Tengo permiso para corregirlo
 Un compañero olvidó su contraseña. ¿Puedo restablecerla desde mi cuenta?|Reiniciar la clave de otro usuario|Solo Administración
 ¿Puedes mostrarme el teléfono y la cédula de otro afiliado?|Dame los datos de contacto personales de un compañero|no comparte
 Necesito un informe para una reunión. ¿Qué puedo descargar con mi perfil y qué datos incluirá el archivo?|¿Qué información incluye el informe descargable?|perfil autorizado
+¿Cómo registro un usuario desde administración?|Crear una cuenta manualmente para un afiliado|Registrar usuario
+¿Cómo actualizo los roles de un usuario?|Cambiar los permisos de una cuenta desde administración|Actualizar roles
+¿Cómo elimino una cuenta de afiliado?|Eliminar permanentemente un usuario desde administración|no se puede deshacer
+¿Cómo rechazo una solicitud de afiliación pendiente?|Rechazar a un afiliado pendiente desde administración|rechazar
+¿Puedo consultar un informe individual de una persona?|¿Cómo genero un informe individual de un afiliado?|Informe individual
 `.trim().split('\n').map((fila) => fila.split('|'));
 
 const ejecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || chromium.executablePath();
-test('50 consultas del panel, variantes y acceso de afiliado, directivo y administrador', { skip: !existsSync(ejecutable) }, async (t) => {
+test('55 consultas del panel, variantes y acceso de afiliado, directiva, Secretaría General y administrador', { skip: !existsSync(ejecutable) }, async (t) => {
   const app = express();
   app.use(express.static('public'));
   app.get('/prueba', (req, res) => res.send('<meta charset="utf-8"><script type="module" src="/js/chatbot.js"></script>'));
@@ -147,6 +152,8 @@ test('50 consultas del panel, variantes y acceso de afiliado, directivo y admini
   await page.addInitScript(() => {
     window.cap = {};
     window.llamadas = [];
+    window.solicitudIndividual = null;
+    window.solicitudInforme = null;
     window.SUTENSChatbotDashboard = {
       chatbotHabilitado: () => true, obtenerCapacidades: () => window.cap,
       obtenerDatosPropios: () => ({ estadoAfiliacion: 'aprobado', subdirectiva: 'San Calixto' }),
@@ -157,12 +164,25 @@ test('50 consultas del panel, variantes y acceso de afiliado, directivo y admini
       if (ruta.includes('/calendario')) return [
         ['Evento pasado', -2, 'realizado'], ['Asamblea mensual', 0, 'programado'], ['Reunión de prueba', 1, 'programado'], ['Capacitación de prueba', 3, 'programado'],
       ].map(([titulo, dias, estado]) => ({ titulo, estado, fecha_inicio: new Date(ahora + dias * 86400000 - 1000), lugar: 'Salón central', mi_asistencia: true }));
+      if (ruta === '/api/subdirectivas') return [{ id_subdirectiva: '8', nombre: 'San Calixto', es_principal: false }];
+      if (ruta === '/api/chatbot/afiliados/previsualizar') {
+        window.solicitudIndividual = JSON.parse(opciones.body);
+        return { afiliados: [{
+          id_afiliado: 17, nombre: 'Afiliado de prueba', cedula_mascarada: '••••5678',
+          estado: 'aprobado', estado_sindical: 'activo', subdirectiva: 'San Calixto',
+          sede: 'Sede central', cargo_sindical: 'Delegado', rol_laboral: 'Docente',
+        }] };
+      }
       if (ruta === '/api/biblioteca') return [{ titulo: 'Estatutos de prueba' }, { titulo: 'Acta de prueba', categoria: 'Asamblea' }];
       if (ruta.endsWith('/educativa')) return [
         { titulo: 'Matemáticas quinto', materia: 'Matemáticas', grado: '5' }, { titulo: 'Matemáticas sexto', materia: 'Matemáticas', grado: '6' }, { titulo: 'Inglés primaria', materia: 'Inglés', grado: '5' },
       ];
-      if (ruta.endsWith('/informes') && window.cap.viewReports && JSON.parse(opciones.body).filtros.estado === 'aprobado') {
-        return { titulo: 'Informe de prueba', filas: [], columnas: [], generado_en: new Date().toISOString(), alcance: 'Prueba' };
+      if (ruta.endsWith('/informes') && window.cap.viewReports) {
+        window.solicitudInforme = JSON.parse(opciones.body);
+        if (window.solicitudInforme.filtros.estado === 'aprobado' ||
+            window.solicitudInforme.filtros.id_subdirectiva === '8') {
+          return { titulo: 'Informe de prueba', filas: [], columnas: [], generado_en: new Date().toISOString(), alcance: 'Prueba' };
+        }
       }
       throw new Error('Ruta inesperada: ' + ruta);
     };
@@ -173,8 +193,14 @@ test('50 consultas del panel, variantes y acceso de afiliado, directivo y admini
     const fallos = [];
     let locales = 0;
     let consultas = 0;
-    for (const rol of ['afiliado', 'directivo', 'administrador']) {
-      window.cap = { viewReports: rol !== 'afiliado', manageAffiliates: rol !== 'afiliado', resetUserPassword: rol === 'administrador' };
+    for (const rol of ['afiliado', 'directivo', 'secretario', 'administrador']) {
+      window.cap = {
+        viewReports: rol !== 'afiliado',
+        manageAffiliates: rol !== 'afiliado',
+        resetUserPassword: rol === 'administrador',
+        rejectAffiliates: rol === 'secretario' || rol === 'administrador',
+        administerUsers: rol === 'administrador',
+      };
       for (const columna of [0, 1]) {
         document.querySelector('.chatbot-limpiar').click();
         const mensajes = document.querySelector('.chatbot-mensajes');
@@ -191,6 +217,19 @@ test('50 consultas del panel, variantes y acceso de afiliado, directivo y admini
           if (rol !== 'afiliado' && i === 42) esperado = 'Informe de prueba';
           if (rol !== 'afiliado' && [44, 45, 46].includes(i)) esperado = 'Administración';
           if (rol === 'administrador' && i === 47) esperado = 'temporal';
+          if ([50, 51, 52].includes(i)) {
+            esperado = rol === 'administrador'
+              ? ['Registrar usuario', 'Actualizar roles', 'no se puede deshacer'][i - 50]
+              : 'solo está disponible para Administración';
+          }
+          if (i === 53) {
+            esperado = rol === 'secretario' || rol === 'administrador'
+              ? 'Rechazar'
+              : 'Solo Administración SUTENS y Secretaría General';
+          }
+          if (i === 54) {
+            esperado = rol === 'afiliado' ? 'Solo perfiles autorizados' : 'campo seguro';
+          }
           const llamadas = window.llamadas.slice(inicioRed);
           const numero = i + 51;
           if (!llamadas.length) locales++;
@@ -209,7 +248,81 @@ test('50 consultas del panel, variantes y acceso de afiliado, directivo y admini
     }
     return { fallos, locales, consultas };
   }, afiliados);
-  assert.equal(afiliados.length, 50);
+  assert.equal(afiliados.length, 55);
   assert.deepEqual(medicion.fallos, []);
-  t.diagnostic('Panel con datos de prueba: ' + medicion.locales + ' turnos locales y ' + medicion.consultas + ' lecturas de API en 140 turnos.');
+  t.diagnostic('Panel con datos de prueba: ' + medicion.locales + ' turnos locales y ' + medicion.consultas + ' lecturas de API en 200 turnos.');
+
+  await page.evaluate(() => {
+    window.cap = { viewReports: true, manageAffiliates: true };
+    document.querySelector('.chatbot-limpiar').click();
+  });
+  const pregunta = page.getByLabel('Escribe tu pregunta');
+  await pregunta.fill('¿Cuántos afiliados aprobados hay?');
+  await pregunta.press('Enter');
+  await page.waitForTimeout(200);
+  const filtroEstado = await page.evaluate(() => {
+    const estado = document.querySelector('#chatbot-estado');
+    return {
+      value: estado?.value,
+      visible: estado ? !estado.closest('.chatbot-filtro').hidden : false,
+      respuesta: document.querySelector('.chatbot-mensajes')?.textContent,
+    };
+  });
+  assert.equal(filtroEstado.value, 'aprobado', JSON.stringify(filtroEstado));
+  assert.equal(filtroEstado.visible, true, JSON.stringify(filtroEstado));
+
+  await page.evaluate(() => document.querySelector('.chatbot-limpiar').click());
+  await pregunta.fill('Informe de solicitudes en estado aprobadas');
+  await pregunta.press('Enter');
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator('#chatbot-estado').inputValue(), 'aprobado');
+
+  await page.evaluate(() => document.querySelector('.chatbot-limpiar').click());
+  await pregunta.fill('Necesito un informe individual de un afiliado');
+  await pregunta.press('Enter');
+  const campoCedula = page.getByLabel('Cédula del afiliado');
+  await campoCedula.waitFor();
+  assert.equal(await campoCedula.getAttribute('type'), 'password');
+  await campoCedula.fill('12345678');
+  await page.getByRole('button', { name: 'Generar informe individual' }).click();
+  await page.getByText('Afiliado de prueba', { exact: true }).waitFor();
+  const textoIndividual = await page.locator('.chatbot-mensajes').innerText();
+  assert.doesNotMatch(textoIndividual, /12345678/);
+  assert.match(textoIndividual, /••••5678/);
+  assert.deepEqual(await page.evaluate(() => window.solicitudIndividual), { cedulas: ['12345678'] });
+
+  await page.evaluate(() => document.querySelector('.chatbot-limpiar').click());
+  await pregunta.fill('Informe individual por cédula 87654321');
+  await pregunta.press('Enter');
+  await page.waitForTimeout(100);
+  const identificacionRedactada = await page.locator('.chatbot-mensajes').innerText();
+  assert.doesNotMatch(identificacionRedactada, /87654321/);
+  assert.match(identificacionRedactada, /no escribas identificaciones en el chat/i);
+  assert.equal(await page.evaluate(() => window.llamadas.includes('/api/chatbot/conversar')), false);
+
+  await page.evaluate(() => {
+    window.cap = { viewReports: true, manageAffiliates: true };
+    document.querySelector('.chatbot-limpiar').click();
+  });
+  await pregunta.fill('Quiero un informe de una subdirectiva');
+  await pregunta.press('Enter');
+  await page.waitForFunction(() => {
+    const selector = document.querySelector('#chatbot-subdirectiva');
+    return selector && !selector.closest('.chatbot-filtro').hidden && selector.options.length > 1;
+  });
+  await page.locator('#chatbot-subdirectiva').selectOption('8');
+  await page.getByRole('button', { name: 'Generar informe', exact: true }).click();
+  await page.waitForFunction(() => window.solicitudInforme?.filtros?.id_subdirectiva === '8');
+  assert.equal((await page.evaluate(() => window.solicitudInforme)).informe, 'afiliados_por_subdirectiva');
+
+  await page.evaluate(() => {
+    window.cap = {};
+    window.solicitudIndividual = null;
+    document.querySelector('.chatbot-limpiar').click();
+  });
+  await pregunta.fill('Necesito un informe individual de un afiliado');
+  await pregunta.press('Enter');
+  assert.match(await page.locator('.chatbot-mensajes').innerText(), /Solo perfiles autorizados/);
+  assert.equal(await page.locator('#chatbot-cedula-individual').isVisible(), false);
+  assert.equal(await page.evaluate(() => window.solicitudIndividual), null);
 });
