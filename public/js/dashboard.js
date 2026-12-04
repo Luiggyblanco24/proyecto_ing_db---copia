@@ -55,8 +55,8 @@ function badgeRoles(roles) {
 function controlEstadoSindical(afiliado) {
   const estado = afiliado.estado_sindical || 'activo';
   const tieneAsignacion = Boolean(afiliado.id_subdirectiva);
-  return `<select aria-label="Estado sindical" ${afiliado.estado === 'aprobado' ? '' : 'disabled'}
-      onchange="cambiarEstadoSindical(${Number(afiliado.id_afiliado)}, this.value)">
+  return `<select aria-label="Estado sindical" data-accion-afiliado="estado-sindical"
+      data-id-afiliado="${Number(afiliado.id_afiliado)}" ${afiliado.estado === 'aprobado' ? '' : 'disabled'}>
     <option value="activo" ${estado === 'activo' ? 'selected' : ''} ${tieneAsignacion ? '' : 'disabled'}>Activo</option>
     <option value="inactivo" ${estado === 'inactivo' ? 'selected' : ''}>Inactivo</option>
   </select>`;
@@ -110,7 +110,7 @@ function actualizarSeleccion(scope) {
   const contador = document.getElementById(`contador-${scope}`);
   if (!toolbar || !contador) return;
   const cantidad = [...afiliadosSeleccionados.values()].filter((seleccion) => seleccion.scope === scope).length;
-  toolbar.hidden = false;
+  toolbar.hidden = cantidad === 0;
   contador.textContent = cantidad
     ? `${cantidad} seleccionados · Se exportarán solo los elegidos`
     : 'Sin selección · Se exportarán todos los resultados filtrados';
@@ -1517,12 +1517,12 @@ async function cargarUsuarios() {
       const puedeRechazar = esAdmin || esSecretarioGeneral;
       const acciones = puedeGestionarAfiliados
         ? `<div class="acciones">
-         ${a.estado === 'aprobado' ? `<button class="btn btn-secundario btn-sm" onclick="abrirModalAsignacion(${Number(a.id_afiliado)})">Asignación</button>` : ''}
-         ${esAdmin && a.usuario ? `<button class="btn btn-secundario btn-sm" onclick="abrirModalRoles(${Number(a.id_afiliado)})">Actualizar roles</button>` : ''}
-         ${esAdmin && a.usuario && String(a.id_afiliado) !== String(perfilActual?.id_afiliado) ? `<button class="btn btn-secundario btn-sm" onclick="restablecerContrasenaTemporal(${Number(a.id_afiliado)})">Restablecer contraseña</button>` : ''}
-         ${esAdmin && String(a.id_afiliado) !== String(perfilActual?.id_afiliado) ? `<button class="btn-icono peligro-suave" type="button" onclick="eliminarAfiliado(${Number(a.id_afiliado)})" aria-label="Eliminar a ${escapeHTML(nombreCompleto(a))}" title="Eliminar">${UI.svg(UI.iconos.papelera, 18)}</button>` : ''}
-         ${a.estado === 'pendiente' && puedeRechazar ? `<button class="btn btn-rojo btn-sm" onclick="cambiarEstado(${Number(a.id_afiliado)}, 'rechazado')">Rechazar</button>` : ''}
-         ${a.estado === 'pendiente' && puedeAprobar ? `<button class="btn btn-primario btn-sm" onclick="cambiarEstado(${Number(a.id_afiliado)}, 'aprobado')">Aprobar</button>` : ''}
+         ${a.estado === 'aprobado' ? `<button type="button" class="btn btn-secundario btn-sm" data-accion-afiliado="asignacion" data-id-afiliado="${Number(a.id_afiliado)}">Asignación</button>` : ''}
+         ${esAdmin && a.usuario ? `<button type="button" class="btn btn-secundario btn-sm" data-accion-afiliado="roles" data-id-afiliado="${Number(a.id_afiliado)}">Actualizar roles</button>` : ''}
+         ${esAdmin && a.usuario && String(a.id_afiliado) !== String(perfilActual?.id_afiliado) ? `<button type="button" class="btn btn-secundario btn-sm" data-accion-afiliado="restablecer-contrasena" data-id-afiliado="${Number(a.id_afiliado)}">Restablecer contraseña</button>` : ''}
+         ${esAdmin && String(a.id_afiliado) !== String(perfilActual?.id_afiliado) ? `<button class="btn-icono peligro-suave" type="button" data-accion-afiliado="eliminar" data-id-afiliado="${Number(a.id_afiliado)}" aria-label="Eliminar a ${escapeHTML(nombreCompleto(a))}" title="Eliminar">${UI.svg(UI.iconos.papelera, 18)}</button>` : ''}
+         ${a.estado === 'pendiente' && puedeRechazar ? `<button type="button" class="btn btn-rojo btn-sm" data-accion-afiliado="estado" data-id-afiliado="${Number(a.id_afiliado)}" data-estado="rechazado">Rechazar</button>` : ''}
+         ${a.estado === 'pendiente' && puedeAprobar ? `<button type="button" class="btn btn-primario btn-sm" data-accion-afiliado="estado" data-id-afiliado="${Number(a.id_afiliado)}" data-estado="aprobado">Aprobar</button>` : ''}
            </div>`
         : '—';
 
@@ -1549,6 +1549,37 @@ async function cargarUsuarios() {
     tbody.innerHTML = `<tr><td colspan="14" style="text-align:center; color:#991b1b;">${escapeHTML(err.message)}</td></tr>`;
   }
 }
+
+document.getElementById('cuerpo-tabla').addEventListener('click', (event) => {
+  const boton = event.target.closest('[data-accion-afiliado]');
+  if (!boton) return;
+
+  const idAfiliado = Number(boton.dataset.idAfiliado);
+  switch (boton.dataset.accionAfiliado) {
+    case 'asignacion':
+      abrirModalAsignacion(idAfiliado);
+      break;
+    case 'roles':
+      abrirModalRoles(idAfiliado);
+      break;
+    case 'restablecer-contrasena':
+      void restablecerContrasenaTemporal(idAfiliado);
+      break;
+    case 'eliminar':
+      void eliminarAfiliado(idAfiliado);
+      break;
+    case 'estado':
+      void cambiarEstado(idAfiliado, boton.dataset.estado);
+      break;
+  }
+});
+
+document.getElementById('cuerpo-tabla').addEventListener('change', (event) => {
+  const control = event.target;
+  if (control.matches('[data-accion-afiliado="estado-sindical"]')) {
+    void cambiarEstadoSindical(Number(control.dataset.idAfiliado), control.value);
+  }
+});
 
 document.addEventListener('sutens:afiliados-actualizados', () => { void cargarUsuarios(); });
 
@@ -1795,6 +1826,7 @@ function cerrarModal() {
 }
 
 document.getElementById('btn-registrar').addEventListener('click', abrirModal);
+document.getElementById('btn-cancelar-registro').addEventListener('click', cerrarModal);
 
 document.getElementById('form-registrar-admin').addEventListener('submit', async (e) => {
   e.preventDefault();

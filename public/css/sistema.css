@@ -167,6 +167,10 @@ html[data-tema='oscuro'] {
   transition: background var(--ui-t), border-color var(--ui-t), color var(--ui-t), box-shadow var(--ui-t), transform var(--ui-t);
 }
 
+.pagina-panel :is(.vista, .modal-fondo) .btn[hidden] {
+  display: none;
+}
+
 .pagina-panel :is(.vista, .modal-fondo) .btn:hover {
   transform: translateY(-1px);
 }
