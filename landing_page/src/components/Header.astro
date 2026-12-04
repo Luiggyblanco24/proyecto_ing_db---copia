@@ -2,6 +2,7 @@
 const isHome = Astro.url.pathname === '/';
 const pagina = Astro.url.pathname.split('/')[1];
 const navLinks = isHome ? [
+  { href: '/#inicio', label: 'Inicio', section: 'inicio' },
   { href: '/#quienes-somos', label: 'Quiénes somos', section: 'quienes-somos' },
   { href: '/#beneficios', label: 'Beneficios', section: 'beneficios' },
   { href: '/#estructura', label: 'Estructura', section: 'estructura' },
@@ -11,6 +12,7 @@ const navLinks = isHome ? [
 ] : [
   { href: '/', label: 'Inicio', section: 'inicio' },
   { href: '/Nosotros/', label: 'Nosotros', section: 'Nosotros' },
+  { href: '/Beneficios/', label: 'Beneficios', section: 'Beneficios' },
   { href: '/Secretarias/', label: 'Subdirectivas', section: 'Secretarias' },
   { href: '/Comunicaciones/', label: 'Comunicaciones', section: 'Comunicaciones' },
   { href: '/Comunicaciones/#galeria', label: 'Galería', section: 'galeria' },
@@ -19,25 +21,25 @@ const navLinks = isHome ? [
 ---
 
 <header id="site-header" data-pagina={pagina} class="site-header home-header sticky top-0 z-50">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:h-[4.5rem] sm:px-6">
+  <div class="mx-auto flex min-h-[4.5rem] max-w-[1200px] items-center justify-between gap-2 px-3 sm:px-6">
 
-    <!-- Logo -->
-    <a href="/" class="shrink-0 flex items-center gap-3 rounded-lg" aria-label="SUTENS, inicio">
+    <!-- Logo oficial horizontal con zona de seguridad (altura de la T a cada lado) -->
+    <a href="/" class="logo-link shrink-0 flex items-center rounded-[var(--radio)]" aria-label="SUTENS, inicio">
       <img
         src="/brand/sutens-logo-horizontal.svg"
         alt="SUTENS"
         width="329"
         height="72"
-        class="h-7 w-auto min-[380px]:h-8 sm:h-10"
+        class="h-8 w-auto min-w-[120px] sm:h-9"
         loading="eager"
       />
     </a>
 
     <!-- Separador vertical -->
-    <div class="hidden h-6 w-px bg-line xl:block" aria-hidden="true"></div>
+    <div class="hidden h-6 w-px bg-[var(--sutens-borde)] xl:block" aria-hidden="true"></div>
 
     <!-- Nav desktop -->
-    <nav class="hidden flex-1 items-center gap-1 xl:flex" aria-label="Navegación principal">
+    <nav class="hidden flex-1 items-center justify-center gap-0 xl:flex" aria-label="Navegación principal">
       {navLinks.map((link) => (
         <a class="nav-link" href={link.href} data-nav-section={link.section}>{link.label}</a>
       ))}
@@ -46,70 +48,73 @@ const navLinks = isHome ? [
     <!-- Acciones desktop -->
     <div class="hidden items-center gap-2 xl:flex">
       <div id="acciones-publicas" class="flex items-center gap-2">
-        <a href="/login.html" class="btn btn-outline text-sm">Iniciar sesión</a>
-        <a href="/Afiliate/" class="btn btn-primary text-sm" aria-current={pagina === 'Afiliate' ? 'page' : undefined}>Afíliate</a>
+        <a href="/login.html" class="sutens-btn sutens-btn-secundario text-sm">Iniciar sesión</a>
+        <a href="/Afiliate/" class="sutens-btn sutens-btn-primario text-sm" aria-current={pagina === 'Afiliate' ? 'page' : undefined}>Afíliate</a>
       </div>
       <div id="acciones-sesion" class="flex items-center gap-2" hidden>
-        <span id="nombre-sesion" class="max-w-24 truncate 2xl:max-w-36 text-sm font-bold text-ink" aria-live="polite"></span>
-        <a href="/dashboard.html" class="btn btn-outline text-sm">Ir al panel</a>
-        <button id="cerrar-sesion" class="btn btn-primary text-sm" type="button">Cerrar sesión</button>
+        <span id="nombre-sesion" class="max-w-28 truncate text-sm font-semibold text-[var(--sutens-carbon)]" aria-live="polite"></span>
+        <a href="/dashboard.html" class="sutens-btn sutens-btn-secundario text-sm">Ir al panel</a>
+        <button id="cerrar-sesion" class="sutens-btn sutens-btn-primario text-sm" type="button">Cerrar sesión</button>
       </div>
     </div>
 
+    <!-- Acciones móvil -->
     <div class="flex shrink-0 items-center gap-2 xl:hidden">
       <div id="chat-movil"></div>
-      <a id="acceso-publico-movil" class="mobile-access" href="/login.html">Iniciar sesión</a>
-      <a id="acceso-sesion-movil" class="mobile-access" href="/dashboard.html" hidden>Ir al panel</a>
+      <a id="acceso-publico-movil" class="mobile-access sutens-btn sutens-btn-primario" href="/login.html">Iniciar sesión</a>
+      <a id="acceso-sesion-movil" class="mobile-access sutens-btn sutens-btn-primario" href="/dashboard.html" hidden>Ir al panel</a>
 
       <button
         id="menu-btn"
-        class:list={[
-          'flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-white/80 text-brand-900 transition hover:bg-verde-suave xl:hidden',
-          'w-11 min-[420px]:w-auto min-[420px]:px-3 text-sm font-bold',
-        ]}
+        class="menu-toggle flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-[var(--radio)] border border-[var(--sutens-borde)] bg-[var(--sutens-blanco)] px-2.5 text-sm font-semibold text-[var(--sutens-carbon)] transition hover:bg-[var(--sutens-verde-suave)] xl:hidden"
         type="button"
         aria-expanded="false"
         aria-controls="menu"
         aria-label="Abrir menú"
       >
         <span class="hidden min-[420px]:inline">Menú</span>
-        <svg class="menu-icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h10M4 17h16"/>
+        <svg class="menu-icon-open h-5 w-5 text-[var(--sutens-verde)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h12M4 17h16"/>
         </svg>
-        <svg class="menu-icon-close hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg class="menu-icon-close hidden h-5 w-5 text-[var(--sutens-verde)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
     </div>
   </div>
 
-  <div class="ubicacion" hidden>
-    <p class="mx-auto max-w-7xl px-3 sm:px-6">Estás en <strong id="seccion-actual">Inicio</strong></p>
-  </div>
+  <!-- Migas de pan / indicador de sección actual -->
+  <nav class="ubicacion" aria-label="Ruta de navegación" hidden>
+    <p class="mx-auto max-w-[1200px] px-3 sm:px-6">
+      <a href="/" class="ubicacion-raiz">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <strong id="seccion-actual">Inicio</strong>
+    </p>
+  </nav>
 
-  <!-- Menú móvil -->
-  <div id="menu" class="mobile-menu border-t border-line bg-white xl:hidden" hidden>
-    <nav class="mx-auto max-w-7xl px-4 py-4 sm:px-6" aria-label="Navegación móvil">
-      <div class="grid gap-0.5">
+  <!-- Panel desplegable móvil -->
+  <div id="menu" class="mobile-menu border-t border-[var(--sutens-borde)] bg-[var(--sutens-blanco)] xl:hidden" hidden>
+    <nav class="mx-auto max-w-[1200px] px-4 py-4 sm:px-6" aria-label="Navegación móvil">
+      <div class="grid gap-1">
         {navLinks.map((link) => (
           <a class="menu-link" href={link.href} data-nav-section={link.section}>
             <span>{link.label}</span>
-            <svg class="h-4 w-4 text-brand-700 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-4 w-4 text-[var(--sutens-verde-hoja)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6"/>
             </svg>
           </a>
         ))}
       </div>
 
-      <div class="mt-4 grid gap-2 border-t border-line pt-4">
-        <div id="acciones-publicas-movil" class="grid gap-2">
-          <a href="/login.html" class="acceso-menu btn btn-outline">Iniciar sesión</a>
-          <a href="/Afiliate/" class="btn btn-accent w-full">Afíliate a SUTENS</a>
+      <div class="mt-4 grid gap-2 border-t border-[var(--sutens-borde)] pt-4">
+        <div id="acciones-publicas-movil" class="grid gap-2 sm:grid-cols-2">
+          <a href="/login.html" class="sutens-btn sutens-btn-secundario w-full">Iniciar sesión</a>
+          <a href="/Afiliate/" class="sutens-btn sutens-btn-primario w-full">Afíliate a SUTENS</a>
         </div>
         <div id="acciones-sesion-movil" class="grid gap-2" hidden>
-          <a href="/dashboard.html" class="acceso-menu btn btn-outline">Ir al panel</a>
-          <span id="nombre-sesion-movil" class="px-1 py-1 text-sm font-bold text-ink" aria-live="polite"></span>
-          <button id="cerrar-sesion-movil" class="btn btn-primary w-full" type="button">Cerrar sesión</button>
+          <span id="nombre-sesion-movil" class="px-1 py-1 text-sm font-semibold text-[var(--sutens-carbon)]" aria-live="polite"></span>
+          <a href="/dashboard.html" class="sutens-btn sutens-btn-secundario w-full">Ir al panel</a>
+          <button id="cerrar-sesion-movil" class="sutens-btn sutens-btn-primario w-full" type="button">Cerrar sesión</button>
         </div>
       </div>
     </nav>
@@ -117,86 +122,84 @@ const navLinks = isHome ? [
 </header>
 
 <style>
+  .logo-link {
+    /* Zona de seguridad alrededor del logo horizontal */
+    padding: 6px 14px;
+    margin-left: -14px;
+  }
+
   #menu-btn .menu-icon-close { display: none; }
   #menu-btn.is-open .menu-icon-open { display: none; }
   #menu-btn.is-open .menu-icon-close { display: block; }
 
   .mobile-access {
-    display: inline-flex;
     min-height: 44px;
-    align-items: center;
-    justify-content: center;
-    padding-inline: 0.8rem;
-    border-radius: 999px;
-    background: var(--ui-verde-900);
-    color: white;
+    padding: 8px 12px;
     font-size: 0.8125rem;
-    font-weight: 800;
     white-space: nowrap;
-    transition: background var(--ui-t);
-  }
-
-  .mobile-access:hover {
-    background: var(--ui-verde-700);
   }
 
   .mobile-menu {
-    max-height: calc(100dvh - 4rem - 1px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .site-header.home-header {
-    background: var(--menta-portada);
-    border-bottom-color: transparent;
-    box-shadow: none;
-    color: #1e293b;
-  }
-  .site-header.home-header.is-scrolled {
-    background: var(--menta-portada);
-    border-bottom-color: #b9d8b8;
-    box-shadow: 0 4px 18px rgb(37 84 51 / 8%);
-  }
-  .home-header .btn-outline, .home-header #menu-btn { background: transparent; border-color: #9cbca1; }
-
-  .home-header .nav-link, .home-header #nombre-sesion { color: #1e293b; }
-  .home-header .nav-link:is(:hover, .is-active) { background: #eaf5ec; color: #14602b; }
-  .home-header :is(.nav-link, .menu-link)[aria-current="location"] {
-    color: #fff;
-    background: #14602b;
-  }
-  .ubicacion { background: #edf6e9; color: #465f4b; border-top: 1px solid #cbdcc8; }
-  .ubicacion p { display: flex; align-items: center; gap: .5rem; min-height: 1.6rem; font-size: .75rem; }
-  .ubicacion strong { color: #14602b; }
-  .ubicacion strong::before { content: '›'; margin-right: .5rem; }
-  .home-header .btn-primary, .home-header .mobile-access { background: #1b7a38; color: white; }
-  .home-header .btn-primary:hover, .home-header .mobile-access:hover { background: #14602b; }
-  .home-header :focus-visible { outline: 3px solid #14602b; outline-offset: 2px; }
-  .home-header .mobile-menu { color: #183c29; }
-
-  .home-header .mobile-menu {
-    background: var(--menta-portada);
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    box-shadow: var(--ui-sombra-2);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(-0.5rem) scaleY(0.98);
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
   }
 
-  .home-header .mobile-menu { max-height: calc(100dvh - 6.25rem); }
-
-  @media (min-width: 640px) {
-    .mobile-menu {
-      max-height: calc(100dvh - 4.5rem - 1px);
-    }
+  .mobile-menu.is-open {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
   }
 
-  .nav-link {
-    white-space: nowrap;
+  .ubicacion {
+    background: var(--sutens-crema);
+    border-top: 1px solid var(--sutens-borde);
+    color: var(--sutens-carbon-70);
   }
-  #chat-movil:empty { display: none; }
-  .home-header .acceso-menu { background: #14602b; color: white; }
+
+  .ubicacion p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    font-family: var(--sutens-font-ui);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .ubicacion-raiz {
+    color: var(--sutens-carbon-70);
+    text-decoration: none;
+  }
+
+  .ubicacion-raiz:hover {
+    color: var(--sutens-verde);
+    text-decoration: underline;
+  }
+
+  .ubicacion strong {
+    color: var(--sutens-verde);
+    font-weight: 600;
+  }
+
+  #chat-movil:empty {
+    display: none;
+  }
+
   @media (max-width: 36rem) {
-    .home-header:has(#chat-movil:not(:empty)) .mobile-access { display: none; }
+    .logo-link {
+      padding: 6px 8px;
+      margin-left: -8px;
+    }
+
+    .home-header:has(#chat-movil:not(:empty)) .mobile-access {
+      display: none;
+    }
   }
 </style>
 
@@ -206,16 +209,36 @@ const navLinks = isHome ? [
   const button = document.getElementById('menu-btn');
   const menu = document.getElementById('menu');
   const desktopQuery = window.matchMedia('(min-width: 1280px)');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let menuCloseTimer: number | undefined;
+  let menuOpenFrame: number | undefined;
 
-  // ── Menú móvil ──
+  // Menú móvil accesible
   function setMenu(open: boolean, options: { restoreFocus?: boolean } = {}) {
     if (!menu || !button) return;
-    menu.hidden = !open;
+    window.clearTimeout(menuCloseTimer);
+    window.cancelAnimationFrame(menuOpenFrame);
+    if (open) {
+      menu.hidden = false;
+      menuOpenFrame = requestAnimationFrame(() => {
+        if (menu.hidden || button.getAttribute('aria-expanded') !== 'true') return;
+        menu.classList.add('is-open');
+        menu.querySelector<HTMLElement>('a, button')?.focus();
+      });
+    } else {
+      menu.classList.remove('is-open');
+      if (reducedMotionQuery.matches) menu.hidden = true;
+      else {
+        menuCloseTimer = window.setTimeout(() => {
+          if (!menu.classList.contains('is-open')) menu.hidden = true;
+        }, 180);
+      }
+    }
+    header?.classList.toggle('menu-is-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     button.classList.toggle('is-open', open);
-    if (open) requestAnimationFrame(() => (menu.querySelector('a, button') as HTMLElement)?.focus());
-    else if (options.restoreFocus) button.focus();
+    if (!open && options.restoreFocus) button.focus();
   }
 
   button?.addEventListener('click', () => setMenu(menu?.hidden ?? true));
@@ -250,7 +273,7 @@ const navLinks = isHome ? [
     if (!header) return;
     header.classList.toggle('is-scrolled', window.scrollY > 8);
     if (!etiqueta || !ubicacion) return;
-    ubicacion.hidden = false;
+    ubicacion.hidden = header.dataset.pagina === '';
     const umbral = header.getBoundingClientRect().bottom + Math.min(100, window.innerHeight * .15);
     const alFinal = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const actual = secciones.findLast((seccion) => {

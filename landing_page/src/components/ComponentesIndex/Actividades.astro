@@ -17,52 +17,60 @@ const mapaImagenes: Record<string, any> = {
   territorio: fotoTerritorio,
 };
 
-// Regla: mínimo 4 fotos para mostrar la galería; si hay menos, se oculta
 const mostrarGaleria = Array.isArray(actividadesGaleria) && actividadesGaleria.length >= 4;
 ---
 
 {mostrarGaleria && (
-  <section id="actividades" class="landing-mint px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="actividades-titulo">
-    <div class="mx-auto max-w-6xl">
+  <section id="actividades" class="landing-seccion landing-bg-crema" aria-labelledby="actividades-titulo">
+    <div class="sutens-container">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <header class="max-w-3xl reveal">
-          <p class="eyebrow text-brand-700">Registro de actividades</p>
-          <h2 id="actividades-titulo" class="display mt-3 text-3xl text-ink sm:text-4xl lg:text-5xl">
-            La organización se vive en el territorio
+          <p class="sutens-eyebrow">Registro de actividades</p>
+          <h2 id="actividades-titulo" class="sutens-h2 mt-3">
+            La organización se vive en <mark>el territorio</mark>
           </h2>
-          <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+          <p class="sutens-prose mt-4">
             Encuentros, asambleas y jornadas de formación que consolidan la unidad de los trabajadores de la educación en Norte de Santander.
           </p>
         </header>
 
-        <a href="/Comunicaciones/" class="btn btn-outline reveal shrink-0 inline-flex items-center gap-2">
+        <a href="/Comunicaciones/" class="sutens-btn sutens-btn-secundario reveal shrink-0">
           Ver comunicaciones
           <Icono name="arrow-right" class="h-4 w-4" />
         </a>
       </div>
 
+      <div class="sutens-alerta mt-8 reveal">
+        <Icono name="calendar" class="mt-0.5 h-5 w-5 shrink-0 text-[var(--sutens-carbon)]" />
+        <div>
+          <strong class="font-[var(--sutens-font-ui)] font-semibold">Convocatorias y actas</strong>
+          {' '}Consulta las publicaciones disponibles en{' '}
+          <a href="/Comunicaciones/" class="sutens-link underline">Comunicaciones</a> o con tu subdirectiva municipal.
+        </div>
+      </div>
+
       <!-- Mosaico fotográfico interactivo -->
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal" style="--reveal-delay: 80ms">
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 reveal" style="--reveal-delay: 80ms">
         {actividadesGaleria.map((actividad, idx) => {
           const imgAsset = mapaImagenes[actividad.imagenKey] ?? fotoAsamblea;
           const esDestacada = idx === 0;
 
           return (
             <figure
-              class={`group relative overflow-hidden rounded-2xl border border-line bg-cream shadow-sm transition-all duration-300 hover:shadow-lg ${
+              class={`sutens-card sutens-card-hover group relative overflow-hidden ${
                 esDestacada ? 'sm:col-span-2 lg:col-span-2' : ''
               }`}
             >
               <button
                 type="button"
-                class="btn-abrir-lightbox block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                class="btn-abrir-lightbox block w-full text-left focus:outline-none"
                 data-titulo={actividad.titulo}
                 data-descripcion={actividad.descripcion}
                 data-categoria={actividad.categoria}
                 data-img-src={imgAsset.src}
                 aria-label={`Ampliar imagen: ${actividad.titulo}`}
               >
-                <div class={`relative overflow-hidden bg-verde-suave ${esDestacada ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+                <div class={`sutens-foto-marco relative !rounded-none ${esDestacada ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
                   <Picture
                     data-imagen-portada={`actividades-${actividad.imagenKey}`}
                     src={imgAsset}
@@ -76,25 +84,18 @@ const mostrarGaleria = Array.isArray(actividadesGaleria) && actividadesGaleria.l
                     quality={82}
                     class="h-full w-full object-cover"
                   />
-                  
+
                   <!-- Badge de categoría -->
-                  <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brand-900 backdrop-blur-sm shadow-sm">
+                  <span class="sutens-badge absolute left-3 top-3 z-10 shadow-sm">
                     {actividad.categoria}
                   </span>
 
-                  <!-- Ícono de lupa para indicar interactividad -->
-                  <span class="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-black/40 text-white opacity-0 transition group-hover:opacity-100" aria-hidden="true">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
-                    </svg>
-                  </span>
-
-                  <!-- Título sobre la foto -->
-                  <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#132b1c]/95 to-[#132b1c]/80 p-5 text-white">
-                    <h3 class="text-base font-extrabold leading-snug sm:text-lg">
+                  <!-- Título sobre banda verde oscuro institucional (#14602B, contraste >= 7.7:1) -->
+                  <figcaption class="absolute inset-x-0 bottom-0 z-10 bg-[var(--sutens-verde-hover)]/95 p-4 text-[var(--sutens-blanco)] sm:p-5">
+                    <h3 class="font-[var(--sutens-font-titulo)] text-base font-bold leading-snug text-[var(--sutens-blanco)] sm:text-lg">
                       {actividad.titulo}
                     </h3>
-                    <p class="mt-1 line-clamp-2 text-xs text-white/80 sm:text-sm">
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--sutens-blanco-suave)] sm:text-sm">
                       {actividad.descripcion}
                     </p>
                   </figcaption>
@@ -109,39 +110,41 @@ const mostrarGaleria = Array.isArray(actividadesGaleria) && actividadesGaleria.l
     <!-- Visor Modal (Lightbox) accesible -->
     <dialog
       id="lightbox-dialog"
-      class="m-auto w-[min(900px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-white p-0 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      class="m-auto w-[min(900px,calc(100vw-2rem))] overflow-hidden rounded-[var(--radio-tarjeta)] border border-[var(--sutens-borde)] bg-[var(--sutens-blanco)] p-0 shadow-xl backdrop:bg-[var(--sutens-carbon)]/75"
       aria-labelledby="lightbox-titulo"
       aria-describedby="lightbox-descripcion"
     >
       <div class="relative flex flex-col">
-        <!-- Barra superior del modal -->
-        <div class="flex items-center justify-between border-b border-line bg-cream px-5 py-3.5">
-          <span id="lightbox-categoria" class="rounded-full bg-verde-suave px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-brand-700"></span>
+        <div class="flex items-center justify-between border-b border-[var(--sutens-borde)] bg-[var(--sutens-crema)] px-5 py-3.5">
+          <span id="lightbox-categoria" class="sutens-badge"></span>
           <button
             id="lightbox-cerrar"
             type="button"
-            class="grid h-8 w-8 place-items-center rounded-full text-muted transition hover:bg-white hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+            class="grid h-11 w-11 place-items-center rounded-[var(--radio)] text-[var(--sutens-carbon)] transition hover:bg-[var(--sutens-verde-suave)]"
             aria-label="Cerrar visor de imagen"
           >
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <!-- Imagen ampliada -->
-        <div class="relative aspect-[16/10] max-h-[65vh] w-full overflow-hidden bg-black">
-          <img id="lightbox-img" src="" alt="" class="h-full w-full object-contain" />
+        <div class="relative aspect-[16/10] max-h-[65vh] w-full overflow-hidden bg-[var(--sutens-carbon)]">
+          <img id="lightbox-img" alt="" class="h-full w-full object-contain" />
         </div>
 
-        <!-- Pie descriptivo -->
         <div class="p-5 sm:p-6">
-          <h3 id="lightbox-titulo" class="text-lg font-extrabold text-ink sm:text-xl"></h3>
-          <p id="lightbox-descripcion" class="mt-2 text-sm leading-relaxed text-muted sm:text-base"></p>
+          <h3 id="lightbox-titulo" class="sutens-h3"></h3>
+          <p id="lightbox-descripcion" class="sutens-prose mt-2 text-sm sm:text-base"></p>
         </div>
       </div>
     </dialog>
   </section>
+
+  <!-- Separador sutil hacia sección blanca -->
+  <svg class="sutens-onda-separador -mb-12 mt-12 sm:-mb-20 sm:mt-16" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,26 C380,4 1060,48 1440,20 L1440,48 L0,48 Z" fill="#FFFFFF" />
+  </svg>
 )}
 
 <script>
@@ -187,7 +190,17 @@ const mostrarGaleria = Array.isArray(actividadesGaleria) && actividadesGaleria.l
 
   btnCerrar?.addEventListener('click', cerrarLightbox);
 
-  // Cerrar al hacer clic en el backdrop
+  dialog?.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape') return;
+    evento.preventDefault();
+    cerrarLightbox();
+  });
+
+  dialog?.addEventListener('cancel', (evento) => {
+    evento.preventDefault();
+    cerrarLightbox();
+  });
+
   dialog?.addEventListener('click', (evento) => {
     const rect = dialog.getBoundingClientRect();
     const clicEnBackdrop = (

@@ -13,34 +13,32 @@ const formattedNews = news.map((item) => ({
 }));
 ---
 
-<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-  {formattedNews.map((item) => (
-    <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
-      <div class="relative aspect-[4/3] overflow-hidden">
+<div class="news-tools"><div role="group" aria-label="Filtrar noticias">{['Todas', ...new Set(news.map(n => n.tema))].map((tema,i) => <button type="button" data-tema={tema} aria-pressed={i === 0}>{tema}</button>)}<a href="/Comunicaciones/">Comunicados</a></div><input type="search" aria-label="Buscar noticia" placeholder="Buscar noticia…"/></div>
+<p id="news-empty" role="status" hidden>No hay noticias que coincidan con tu búsqueda.</p>
+<div class="news-feed">
+  {formattedNews.map((item, index) => (
+    <article data-news-topic={item.tema} data-news-text={item.title + " " + item.description} class={`news-story${index === 0 ? ' news-story--feature' : ''}`} aria-labelledby={`noticia-${item.id}`}>
+      <div class="news-story__media">
         <Picture
           src={item.imageUrl}
           alt={item.title}
           formats={['avif', 'webp']}
           fallbackFormat="jpg"
-          widths={[400, 600, 800]}
-          sizes="(min-width: 768px) 33vw, 100vw"
-          loading="lazy"
+          widths={[400, 600, 900]}
+          sizes={index === 0 ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
+          loading={index === 0 ? 'eager' : 'lazy'}
           decoding="async"
           quality={82}
-          class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          class="news-story__image"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
       </div>
-      <div class="p-5">
-        <time class="text-xs font-semibold uppercase tracking-wider text-primary">{item.date}</time>
-        <h3 class="mt-2 text-lg font-extrabold leading-snug text-ink transition-colors group-hover:text-primary">{item.title}</h3>
-        <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.description}</p>
-        <a
-          href={`/News/${item.id}/`}
-          class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-primary transition-colors hover:text-primary/80"
-        >
-          Leer más
-          <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="news-story__body">
+        <span class="news-topic">{item.tema}</span><time class="news-story__date" datetime={item.publishedAt}>{item.date}</time>
+        <h2 id={`noticia-${item.id}`} class="news-story__title">{item.title}</h2>
+        <p class="news-story__description">{item.description}</p>
+        <a href={`/News/${item.id}/`} class="news-story__link">
+          Leer noticia
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
@@ -49,11 +47,26 @@ const formattedNews = news.map((item) => ({
   ))}
 </div>
 
-<style>
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.news-tools button');
+  const search = document.querySelector<HTMLInputElement>('.news-tools input')!;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-news-topic]'));
+  const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  let topic = 'Todas';
+  function filter() {
+    const query = normalize(search.value);
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = (topic !== 'Todas' && topic !== card.dataset.newsTopic) || !normalize(card.dataset.newsText || '').includes(query);
+      card.classList.toggle('news-story--feature', !card.hidden && visible === 0);
+      if (!card.hidden) visible++;
+    }
+    document.getElementById('news-empty')!.hidden = visible > 0;
   }
-</style>
+  buttons.forEach(button => button.addEventListener('click', () => {
+    topic = button.dataset.tema!;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    filter();
+  }));
+  search.addEventListener('input', filter);
+</script>

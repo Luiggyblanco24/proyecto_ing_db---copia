@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icono from '../../components/ComponentesIndex/Icono.astro';
+import { servicios } from '../../data/beneficios.js';
+import { Image } from 'astro:assets';
+import afiliados from '../../assets/landing/3.jpg';
+---
+<Layout title="Beneficios para nuestros afiliados | SUTENS">
+  <section class="catalog-hero">
+    <div class="sutens-container"><h1>Beneficios para<br/> nuestros <mark>afiliados</mark></h1><p>Conoce los servicios, apoyos y programas que SUTENS pone a tu disposición como trabajador de la educación.</p></div>
+    <div class="catalog-photo"><Image src={afiliados} alt="Encuentro de integrantes de SUTENS" widths={[480,800,1100]} sizes="(min-width: 800px) 50vw, 100vw"/></div>
+  </section>
+  <div class="sutens-container catalog-body">
+    <div class="catalog-grid">{servicios.map(s=><details id={s.id}><summary><span class="service-icon"><Icono name={s.icon}/></span><span><strong>{s.title}</strong><small>{s.brief}</small></span><span class="service-arrow" aria-hidden="true">→</span></summary><p>{s.description}</p></details>)}</div>
+    <aside class="join-banner"><Icono name="book" class="join-book"/><div><h2>Haz parte de SUTENS</h2><p>Fortalece la unidad de los trabajadores de la educación.</p></div><a href="/Afiliate/" class="sutens-btn sutens-btn-cta">Afíliate ahora <Icono name="arrow-right"/></a></aside>
+  </div>
+</Layout>
+<script>
+  function abrirBeneficio() {
+    const tarjeta = document.getElementById(location.hash.slice(1));
+    if (tarjeta instanceof HTMLDetailsElement) tarjeta.open = true;
+  }
+  abrirBeneficio();
+  window.addEventListener('hashchange', abrirBeneficio);
+</script>

@@ -1,10 +1,16 @@
 ---
-const invitacion = 'Pregúntale a SUTENS';
+const invitacion = 'Abrir asistente de SUTENS';
 ---
 <aside class="ayuda ayuda-inicio" aria-label="Ayuda para visitantes">
-  <section id="chat-visitante" aria-labelledby="titulo-chat-visitante" hidden>
+  <section id="chat-visitante" role="dialog" aria-modal="false" aria-labelledby="titulo-chat-visitante" hidden>
     <header>
-      <h2 id="titulo-chat-visitante">Asistente SUTENS</h2>
+      <span class="chat-avatar" aria-hidden="true">
+        <img src="/brand/asistente.webp" alt="" width="32" height="32" />
+      </span>
+      <div class="chat-heading">
+        <h2 id="titulo-chat-visitante">Asistente SUTENS</h2>
+        <p>Orientación para visitantes</p>
+      </div>
       <button type="button" data-cerrar aria-label="Cerrar asistente">×</button>
     </header>
     <div data-mensajes role="log" aria-live="polite" aria-label="Conversación">
@@ -14,21 +20,17 @@ const invitacion = 'Pregúntale a SUTENS';
       </div>
     </div>
     <form>
-      <input aria-label="Tu pregunta" placeholder="Escribe tu pregunta…" maxlength="500" required autocomplete="off" />
+      <input name="pregunta" type="text" aria-label="Tu pregunta" placeholder="Escribe tu pregunta…" maxlength="500" required autocomplete="off" />
       <button type="submit">Enviar</button>
     </form>
   </section>
+  <p class="chat-idea" data-idea hidden>¿Tienes dudas sobre afiliación o beneficios? ¡Te ayudo!</p>
   <div class="accesos">
+    <button type="button" class="chat-idea invitacion-inicial" data-invitacion-inicial aria-controls="chat-visitante" hidden>
+      ¿Cómo me afilio a SUTENS? <strong>Hablemos →</strong>
+    </button>
     <button hidden type="button" data-abrir data-invitacion={invitacion} aria-label={invitacion} title={invitacion} aria-controls="chat-visitante" aria-expanded="false">
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true" focusable="false">
-        <path d="M24 13V8" stroke="#ffdb72" stroke-width="3" />
-        <circle cx="24" cy="6" r="3" fill="#ffdb72" />
-        <path d="M12 13h24a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H20l-8 6v-6a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="#fffcef" />
-        <rect x="10" y="18" width="28" height="12" rx="6" fill="#104931" />
-        <g fill="#ffdb72"><circle cx="17" cy="24" r="2.6"/><circle cx="31" cy="24" r="2.6"/></g>
-        <path d="M21 33q3 2.2 6 0" stroke="#104931" stroke-width="2" stroke-linecap="round" />
-      </svg>
-      <span data-etiqueta>{invitacion}</span>
+      <img class="retrato-boton" src="/brand/asistente.webp" alt="" width="76" height="76" />
     </button>
   </div>
 </aside>
@@ -45,6 +47,9 @@ const invitacion = 'Pregúntale a SUTENS';
   const turnos: { role: 'user' | 'assistant'; content: string }[] = [];
   let esperando = false;
   const ayuda = abrir.closest('aside')!;
+  const idea = ayuda.querySelector<HTMLElement>('[data-idea]')!;
+  const invitacionInicial = ayuda.querySelector<HTMLButtonElement>('[data-invitacion-inicial]')!;
+  let bienvenidaMostrada = false;
   const espacioMovil = document.getElementById('chat-movil');
   if (espacioMovil && ayuda.parentNode) {
     const posicionOriginal = document.createComment('Asistente SUTENS');
@@ -53,6 +58,8 @@ const invitacion = 'Pregúntale a SUTENS';
     function ubicarAsistente() {
       if (movil.matches) espacioMovil!.append(ayuda);
       else posicionOriginal.after(ayuda);
+      if (movil.matches) panel.prepend(idea);
+      else abrir.parentElement!.before(idea);
       alternar(false, false);
     }
     ubicarAsistente();
@@ -62,16 +69,17 @@ const invitacion = 'Pregúntale a SUTENS';
     });
   }
   abrir.hidden = false;
+  invitacionInicial.hidden = false;
+  invitacionInicial.addEventListener('click', () => alternar(true));
   function alternar(visible: boolean, enfocar = true) {
     panel.hidden = !visible;
     abrir.setAttribute('aria-expanded', String(visible));
     abrir.title = visible ? 'Cerrar asistente SUTENS' : abrir.dataset.invitacion!;
     abrir.setAttribute('aria-label', abrir.title);
-    const etiqueta = abrir.querySelector('[data-etiqueta]');
-    if (etiqueta) {
-      const compacto = ayuda.parentElement === espacioMovil;
-      etiqueta.textContent = visible ? (compacto ? 'Cerrar' : 'Cerrar asistente') : (compacto ? 'Preguntar' : abrir.title);
-      if (compacto && !visible) abrir.setAttribute('aria-label', 'Preguntar al asistente SUTENS');
+    idea.hidden = !visible || bienvenidaMostrada;
+    if (visible) {
+      bienvenidaMostrada = true;
+      invitacionInicial.hidden = true;
     }
     if (enfocar) (visible ? campo : abrir).focus();
   }
@@ -151,61 +159,291 @@ const invitacion = 'Pregúntale a SUTENS';
 </script>
 
 <style>
-  .ayuda { position: fixed; z-index: 40; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); color: #173a28; }
-  .accesos, form, header { display: flex; align-items: center; gap: .6rem; }
-  .accesos { justify-content: flex-end; }
-  .ayuda button { cursor: pointer; }
-  form button { background: #125936; color: white; font-weight: 700; border-radius: 2rem; padding: .7rem 1rem; }
-  [data-abrir] { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid #fffcef; background: linear-gradient(145deg, #228354, #0b422b); box-shadow: 0 0 0 2px #e4b94f, 0 5px 16px #10372455; }
-  [data-abrir]:focus-visible { outline: 3px solid #102d22; outline-offset: 5px; }
-  .ayuda-inicio [data-abrir] {
-    display: inline-flex;
+  .ayuda {
+    position: fixed;
+    z-index: 40;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    color: var(--sutens-carbon);
+  }
+
+  .accesos, form, header {
+    display: flex;
     align-items: center;
-    width: auto;
-    height: auto;
-    min-height: 3.35rem;
-    gap: .55rem;
-    padding: .35rem 1.05rem .35rem .35rem;
-    border: 2px solid #fff6d8;
-    border-radius: 999px;
-    background: #14602b;
-    color: white;
-    box-shadow: 0 0 0 1px #739b71, 0 5px 18px #28553740;
-    font-size: .94rem;
-    font-weight: 700;
+    gap: 8px;
   }
-  .ayuda-inicio [data-abrir] svg {
-    width: 2.4rem; height: 2.4rem; padding: .2rem;
-    background: #1b7a38; border: 2px solid #f6bb48; border-radius: 50%;
+
+  .accesos {
+    position: relative;
+    justify-content: flex-end;
   }
-  @media (max-width: 36rem) {
-    .ayuda-inicio { position: static; }
-    .ayuda-inicio section {
-      position: absolute; top: calc(100% + .35rem); right: .5rem;
-      width: min(25rem, calc(100vw - 1rem)); max-height: calc(100dvh - 5rem);
+
+  .ayuda button {
+    cursor: pointer;
+  }
+
+  form button {
+    min-height: 44px;
+    background: var(--sutens-verde);
+    color: var(--sutens-blanco);
+    font-family: var(--sutens-font-ui);
+    font-weight: 600;
+    border-radius: var(--radio);
+    padding: 10px 16px;
+    transition: background-color var(--sutens-transicion);
+  }
+
+  form button:hover {
+    background: var(--sutens-verde-hover);
+  }
+
+  .ayuda-inicio [data-abrir] {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: end center;
+    padding: 0;
+    overflow: hidden;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: linear-gradient(150deg, #fff3bb, #c1dfaf);
+    box-shadow: 0 0 0 2px #277c41, 0 5px 18px #17462d42;
+    transition: transform .2s ease;
+  }
+  .retrato-boton { width: 100%; height: 100%; object-fit: contain; }
+  .chat-idea {
+    position: relative;
+    width: fit-content;
+    max-width: 15rem;
+    margin: 0 .4rem .9rem auto;
+    padding: .65rem .9rem;
+    border-radius: 1.2rem;
+    background: #fff4ce;
+    color: #17442c;
+    box-shadow: 0 3px 10px #173a261b;
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .chat-idea::after {
+    content: '';
+    position: absolute;
+    right: 1.8rem;
+    bottom: -.4rem;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background: #fff0bc;
+    box-shadow: .35rem .45rem 0 -.12rem #f1d77e;
+  }
+  .accesos .invitacion-inicial {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    width: max-content;
+    max-width: min(15rem, 75vw);
+    text-align: left;
+    border: 1px solid #ddc574;
+  }
+  .invitacion-inicial strong { display: block; color: #146335; }
+  .invitacion-inicial:focus-visible { outline: 3px solid #17663a; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .invitacion-inicial { animation: aparecer-idea .45s ease-out both; }
+    .invitacion-inicial:not([hidden]) + [data-abrir] { animation: pulso-asistente 2.5s ease-out 2; }
+    @keyframes aparecer-idea {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .ayuda-inicio [data-abrir] { min-height: 2.75rem; padding: .2rem .75rem .2rem .2rem; font-size: .82rem; }
-    .ayuda-inicio [data-abrir] svg { width: 2rem; height: 2rem; }
+    @keyframes pulso-asistente {
+      50% { box-shadow: 0 0 0 6px #72af5570, 0 5px 18px #17462d42; }
+    }
   }
-  @media (max-width: 22rem) {
-    .ayuda-inicio [data-abrir] { gap: .2rem; padding-right: .45rem; font-size: .78rem; }
-    .ayuda-inicio [data-abrir] svg { width: 1.65rem; height: 1.65rem; }
+  #chat-visitante:has(+ .chat-idea:not([hidden])) {
+    max-height: min(34rem, calc(100dvh - 12rem));
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    [data-abrir] { transition: transform .18s ease; }
-    [data-abrir]:hover { transform: translateY(-2px) rotate(-4deg); }
-    .ayuda-inicio [data-abrir]:hover { transform: translateY(-2px); background: #1b7034; }
+
+  .ayuda-inicio [data-abrir]:hover {
+    background: var(--sutens-verde-hover);
+    transform: translateY(-1px);
   }
-  section { width: min(25rem, calc(100vw - 2rem)); max-height: min(35rem, calc(100dvh - 6rem)); margin-bottom: .65rem; display: flex; flex-direction: column; background: white; border: 1px solid #ccdcd2; border-radius: 1.15rem; overflow: hidden; box-shadow: 0 10px 45px #163d2c38; }
-  [hidden] { display: none !important; }
-  header { justify-content: space-between; padding: .55rem 1rem; color: white; background: #125936; }
-  h2 { font-weight: 750; font-size: 1.08rem; }
-  header button { width: 2.75rem; height: 2.75rem; font-size: 1.65rem; }
-  [data-mensajes] { background: #f4f8f4; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; }
-  [data-mensajes] > :global(p), [data-mensajes] > :global(.burbuja-respuesta) { background: white; border-radius: .8rem; padding: .75rem; margin-bottom: .55rem; overflow-wrap: anywhere; line-height: 1.5; font-size: .94rem; }
-  [data-mensajes] :global(.visitante) { margin-left: 2rem; background: #d9efde; }
-  [data-mensajes] :global(.opciones) { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .5rem; }
-  [data-mensajes] :global(.opciones > *) { color: #125936; background: white; border: 1px solid #a8c8b5; border-radius: 1rem; padding: .45rem .75rem; font-weight: 650; font-size: .85rem; }
-  form { padding: .65rem; }
-  input { min-width: 0; flex: 1; border: 1px solid #b5c8bb; border-radius: .7rem; padding: .65rem; font-size: 1rem; }
+
+  .ayuda-inicio [data-abrir]:focus-visible {
+    outline: 3px solid var(--sutens-verde-suave);
+    box-shadow: 0 0 0 3px var(--sutens-verde);
+    outline-offset: 2px;
+  }
+
+  /* En móvil: solo el ícono, mínimo 44x44 px */
+  @media (max-width: 36rem) {
+    .ayuda-inicio {
+      position: static;
+    }
+
+    .ayuda-inicio section {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 8px;
+      width: min(25rem, calc(100vw - 16px));
+      max-height: calc(100dvh - 5rem);
+    }
+
+    .ayuda-inicio [data-abrir] {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+
+    .chat-idea { margin: .5rem auto .65rem .75rem; }
+    .chat-idea::after { left: 1.2rem; right: auto; }
+    .accesos .invitacion-inicial {
+      top: calc(100% + .65rem);
+      bottom: auto;
+      margin: 0;
+    }
+    .invitacion-inicial::after {
+      left: auto; right: 1.2rem; top: -.4rem; bottom: auto;
+      box-shadow: .2rem -.3rem 0 -.12rem #f1d77e;
+    }
+    :global(#site-header:has(#menu-btn[aria-expanded="true"])) .invitacion-inicial { display: none; }
+  }
+
+  section {
+    width: min(24rem, calc(100vw - 2rem));
+    max-height: min(34rem, calc(100dvh - 6rem));
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    background: var(--sutens-blanco);
+    border: 1px solid var(--sutens-borde);
+    border-radius: var(--radio-tarjeta);
+    overflow: hidden;
+    box-shadow: var(--sutens-sombra-elevada);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  header {
+    justify-content: space-between;
+    padding: 10px 16px;
+    color: var(--sutens-blanco);
+    background: var(--sutens-verde-hover);
+  }
+
+  .chat-avatar {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sutens-blanco);
+  }
+
+  .chat-avatar img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .chat-heading {
+    min-width: 0;
+    flex: 1;
+  }
+
+  h2 {
+    font-family: var(--sutens-font-ui);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--sutens-blanco);
+  }
+
+  .chat-heading p {
+    margin-top: 2px;
+    color: var(--sutens-blanco-suave);
+    font-size: 0.75rem;
+  }
+
+  header button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    color: var(--sutens-blanco);
+    border-radius: var(--radio);
+  }
+
+  header button:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+
+  [data-mensajes] {
+    background: var(--sutens-crema);
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-mensajes] > :global(p),
+  [data-mensajes] > :global(.burbuja-respuesta) {
+    background: var(--sutens-blanco);
+    border: 1px solid var(--sutens-borde);
+    border-radius: var(--radio-tarjeta);
+    padding: 12px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    font-size: 0.9375rem;
+  }
+
+  [data-mensajes] :global(.visitante) {
+    margin-left: 2rem;
+    background: var(--sutens-verde-suave);
+    border-color: var(--sutens-verde-suave);
+  }
+
+  [data-mensajes] :global(.opciones) {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  [data-mensajes] :global(.opciones > *) {
+    color: var(--sutens-verde-hover);
+    background: var(--sutens-blanco);
+    border: 1px solid var(--sutens-verde);
+    border-radius: var(--radio);
+    padding: 6px 12px;
+    font-family: var(--sutens-font-ui);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-decoration: none;
+  }
+
+  [data-mensajes] :global(.opciones > *:hover) {
+    background: var(--sutens-verde-suave);
+  }
+
+  form {
+    padding: 10px;
+    background: var(--sutens-blanco);
+    border-top: 1px solid var(--sutens-borde);
+  }
+
+  input {
+    min-width: 0;
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--sutens-borde);
+    border-radius: var(--radio);
+    padding: 8px 12px;
+    font-size: 1rem;
+    color: var(--sutens-carbon);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ayuda-inicio [data-abrir]:hover {
+      transform: none;
+    }
+  }
 </style>

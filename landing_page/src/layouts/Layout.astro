@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import '../styles/landing.css';
+import '../styles/referencias.css';
 import Reveal from '../components/ComponentesIndex/Reveal.astro';
 import Footer from '../components/Fotter.astro';
 import Header from '../components/Header.astro';
@@ -13,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = 'SUTENS | Sindicato de Trabajadores de la Educación de Norte de Santander',
-  description = 'Sindicato Unitario de Trabajadores de la Educación de Norte de Santander (SUTENS). Defensa de los derechos laborales, representación gremial, subdirectivas y afiliación oficial.',
+  title = 'SUTENS | Sindicato Unitario de Trabajadores de la Educación de Norte de Santander',
+  description = 'Sindicato Unitario de Trabajadores de la Educación de Norte de Santander (SUTENS). Defensa de la Educación, Unidad de los Trabajadores.',
   image = '/sustensFondo.jpg',
 } = Astro.props;
 
@@ -31,6 +32,7 @@ const organizationSchema = {
   ...(site ? { url: site.toString() } : {}),
 };
 const organizationJSON = JSON.stringify(organizationSchema).replace(/</g, '\\u003c');
+const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap';
 ---
 
 <!doctype html>
@@ -38,12 +40,23 @@ const organizationJSON = JSON.stringify(organizationSchema).replace(/</g, '\\u00
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#e4f3df" />
+    <meta name="theme-color" content="#1B7A38" />
     <meta name="description" content={description} />
     <meta name="robots" content="index,follow" />
+
+    <!-- Favicons oficiales SUTENS (16, 32, 48 px, SVG y Apple Touch Icon 180 px) -->
     <link rel="icon" type="image/svg+xml" href="/brand/sutens-icono.svg" />
-    <link rel="preload" href="/fonts/PlusJakartaSans-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/PlusJakartaSans-800.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+
+    <!-- Tipografía oficial: Montserrat Bold 700, Inter SemiBold 600, Open Sans 400 (font-display: swap) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href={googleFontsUrl} />
+    <link rel="stylesheet" href={googleFontsUrl} />
+
     <meta name="generator" content={Astro.generator} />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
 
@@ -68,10 +81,10 @@ const organizationJSON = JSON.stringify(organizationSchema).replace(/</g, '\\u00
     <script type="application/ld+json" set:html={organizationJSON} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="sitio-publico min-h-screen bg-cream text-ink antialiased">
+  <body class="sitio-publico min-h-screen antialiased">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <Header />
-    <main class="landing-publica" id="contenido" tabindex="-1">
+    <main class:list={['landing-publica', { 'landing-inicio': Astro.url.pathname === '/' }]} id="contenido" tabindex="-1">
       <slot />
     </main>
     <Footer />
@@ -90,5 +103,9 @@ const organizationJSON = JSON.stringify(organizationSchema).replace(/</g, '\\u00
 
   main:focus {
     outline: none;
+  }
+
+  main:focus-visible {
+    box-shadow: inset 0 3px 0 var(--sutens-verde);
   }
 </style>

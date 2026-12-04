@@ -1,33 +1,43 @@
 ---
+import { Picture } from 'astro:assets';
 import Galeria from "../ComponentesNosotros/Galeria.astro";
+import PageHero from '../PageHero.astro';
+import Icono from '../ComponentesIndex/Icono.astro';
+import fotoComunicaciones from '../../assets/landing/1.jpg';
 ---
 
-<!-- Hero institucional Comunicaciones -->
-<section data-nombre-seccion="Comunicaciones" class="hero cabecera-interior">
-  <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true"></div>
+<PageHero
+  sectionName="Comunicaciones"
+  eyebrow="Información institucional"
+  title="Comunicaciones SUTENS"
+  emphasis="SUTENS"
+  titleId="comunicaciones-page-titulo"
+  description="Documentos de la biblioteca sindical publicados por la Directiva Departamental para consulta y descarga de los afiliados."
+>
+  <a slot="actions" href="#documentos-publicos-titulo" class="sutens-btn sutens-btn-primario">
+    Explorar documentos
+    <Icono name="arrow-right" class="h-4 w-4" />
+  </a>
+  <a slot="actions" href="/News/" class="sutens-btn sutens-btn-secundario">Ver noticias</a>
+  <Picture
+    slot="media"
+    src={fotoComunicaciones}
+    alt="Trabajadores de SUTENS participan en una movilización en el Catatumbo"
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    widths={[420, 720, 960]}
+    sizes="(min-width: 1024px) 48vw, 92vw"
+    loading="eager"
+    decoding="async"
+    quality={82}
+  />
+</PageHero>
 
-  <div class="relative z-10 mx-auto max-w-6xl px-4 text-center sm:px-6">
-    <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-brand-900 mb-4 shadow-sm">
-      <span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>
-      Información institucional
-    </span>
-
-    <h1 class="text-3xl font-extrabold sm:text-4xl md:text-5xl lg:text-6xl text-balance">
-      Comunicaciones <span class="text-brand-900">SUTENS</span>
-    </h1>
-
-    <p class="mx-auto mt-4 max-w-2xl text-base text-muted sm:text-lg text-balance">
-      Documentos de la biblioteca sindical publicados por la Directiva Departamental para consulta y descarga de los afiliados.
-    </p>
-  </div>
-</section>
-
-<section class="bg-cream px-4 py-12 sm:py-16" aria-labelledby="documentos-publicos-titulo">
-    <div class="mx-auto max-w-6xl">
+<section class="landing-seccion landing-bg-blanco" aria-labelledby="documentos-publicos-titulo">
+    <div class="sutens-container">
         <header class="mb-8">
             <span class="inline-block rounded-full bg-verde-suave px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-3">Biblioteca sindical</span>
-            <h2 id="documentos-publicos-titulo" class="mt-2 text-3xl font-extrabold text-ink">Documentos destacados</h2>
+            <h2 id="documentos-publicos-titulo" class="mt-2 text-3xl font-extrabold text-ink">Documentos <mark>destacados</mark></h2>
             <p class="mt-2 text-muted">Resoluciones, circulares, actas y otros documentos que puedes consultar y descargar.</p>
         </header>
 
@@ -46,11 +56,11 @@ import Galeria from "../ComponentesNosotros/Galeria.astro";
     </div>
 </section>
 
-<section id="galeria" data-nombre-seccion="Galería" class="landing-mint px-4 py-14 sm:py-16" aria-labelledby="galeria-comunicaciones-titulo">
-    <div class="mx-auto max-w-6xl">
+<section id="galeria" data-nombre-seccion="Galería" class="landing-seccion landing-bg-crema" aria-labelledby="galeria-comunicaciones-titulo">
+    <div class="sutens-container">
         <header class="mb-8 text-center">
             <span class="inline-block rounded-full bg-verde-suave px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-3">Registro de actividades</span>
-            <h2 id="galeria-comunicaciones-titulo" class="mt-2 text-3xl font-extrabold text-ink">Galería SUTENS</h2>
+            <h2 id="galeria-comunicaciones-titulo" class="mt-2 text-3xl font-extrabold text-ink">Galería <mark>SUTENS</mark></h2>
             <p class="mx-auto mt-2 max-w-2xl text-muted">Momentos de encuentro, organización y trabajo colectivo de nuestras directivas y afiliados.</p>
         </header>
         <Galeria />
@@ -96,13 +106,15 @@ import Galeria from "../ComponentesNosotros/Galeria.astro";
         titulo.textContent = documento.titulo;
         const descripcion = document.createElement('p');
         descripcion.className = 'documento-publico-descripcion';
-        descripcion.textContent = documento.descripcion || 'Sin descripción adicional.';
+        descripcion.textContent = String(documento.descripcion || '').trim();
         const descarga = document.createElement('a');
         descarga.className = 'documento-publico-descarga';
         descarga.href = `/api/public/documentos/${encodeURIComponent(documento.id_documento)}/descargar`;
         descarga.setAttribute('aria-label', `Descargar ${documento.titulo}`);
         descarga.textContent = 'Descargar documento';
-        contenido.append(fecha, tipo, titulo, descripcion, descarga);
+        contenido.append(fecha, tipo, titulo);
+        if (descripcion.textContent) contenido.append(descripcion);
+        contenido.append(descarga);
         tarjeta.append(cubierta, contenido);
         return tarjeta;
     }

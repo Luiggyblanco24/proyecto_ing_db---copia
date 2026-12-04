@@ -1,59 +1,55 @@
-<div class="mx-auto max-w-6xl">
-  <div class="flex flex-col lg:flex-row gap-12 items-center">
+---
+import { Picture } from 'astro:assets';
+import movilizacion from '../../assets/landing/1.jpg';
+---
 
-    <!-- Texto -->
-    <div class="lg:w-1/2">
-      <span class="inline-block rounded-full bg-verde-suave px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-4">
-        Nuestra historia
-      </span>
-      <h2 class="text-3xl font-extrabold text-ink sm:text-4xl mb-6">
-        Origen y propósito de SUTENS
-      </h2>
+<div class="sutens-container">
+  <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <figure class="history-photo">
+      <Picture
+        src={movilizacion}
+        alt="Movilización sindical con una bandera de SUTENS en el Catatumbo"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[420, 720, 960]}
+        sizes="(min-width: 1024px) 48vw, 92vw"
+        loading="lazy"
+        decoding="async"
+        quality={82}
+      />
+      <figcaption>Defensa de la educación en el territorio.</figcaption>
+    </figure>
 
-      <!-- Timeline vertical -->
-      <div class="relative border-l-2 border-emerald-600/30 pl-6 space-y-6">
-        <div class="relative">
-          <span class="absolute -left-[1.65rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand-900 ring-4 ring-cream">
-            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-          </span>
-          <p class="text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-1">29 de junio de 2016</p>
-          <p class="text-sm text-muted leading-relaxed">
-            Un grupo de docentes de El Tarra y Teorama se unieron ejerciendo el derecho constitucional de asociación, creando SUTENS para defender los derechos e intereses de los trabajadores de la educación.
+    <div>
+      <p class="sutens-eyebrow">Nuestra historia</p>
+      <h2 id="historia-titulo" class="sutens-h2 mt-3">Origen y <mark>propósito de SUTENS</mark></h2>
+      <p class="sutens-prose mt-4">
+        Una organización creada por trabajadores de la educación de Norte de Santander para defender sus derechos e intereses.
+      </p>
+
+      <ol class="history-timeline mt-8">
+        <li>
+          <p class="history-timeline__date">29 de junio de 2016</p>
+          <h3>Fundación en El Tarra y Teorama</h3>
+          <p>
+            Un grupo de docentes se unió ejerciendo el derecho constitucional de asociación para defender los derechos e intereses de los trabajadores de la educación.
           </p>
-        </div>
-        <div class="relative">
-          <span class="absolute -left-[1.65rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand-900 ring-4 ring-cream">
-            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-          </span>
-          <p class="text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-1">Crecimiento territorial</p>
-          <p class="text-sm text-muted leading-relaxed">
-            SUTENS agrupa a docentes, directivos docentes y administrativos del sector educativo oficial del Departamento de Norte de Santander, con subdirectivas en Ábrego, El Tarra, Ocaña y San Calixto.
+        </li>
+        <li>
+          <p class="history-timeline__date">Crecimiento territorial</p>
+          <h3>Presencia en Norte de Santander</h3>
+          <p>
+            SUTENS agrupa a docentes, directivos docentes y administrativos del sector educativo oficial, con subdirectivas en Ábrego, El Tarra, Ocaña y San Calixto.
           </p>
-        </div>
-        <div class="relative">
-          <span class="absolute -left-[1.65rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand-900 ring-4 ring-cream">
-            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-          </span>
-          <p class="text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-1">Nuestra invitación</p>
-          <p class="text-sm text-muted leading-relaxed">
-            Crecer juntos empuñando la bandera de lucha de clase y la reivindicación de los derechos laborales que aún son desconocidos por muchos trabajadores de la educación.
+        </li>
+        <li>
+          <p class="history-timeline__date">Nuestra invitación</p>
+          <h3>Unidad de los trabajadores</h3>
+          <p>
+            Crecer juntos reivindicando los derechos laborales de quienes trabajan en la educación.
           </p>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
-
-    <!-- Logo / imagen -->
-    <div class="lg:w-1/2 flex justify-center">
-      <div class="relative w-full max-w-sm rounded-3xl border border-line bg-white p-8 shadow-lg flex items-center justify-center overflow-hidden group">
-        <div class="absolute inset-0 bg-gradient-to-br from-verde-suave/60 to-transparent pointer-events-none"></div>
-        <img
-          src="/brand/sutens-logo-horizontal.svg"
-          alt="SUTENS - Defensa de la Educación, Unidad de los Trabajadores"
-          class="relative z-10 w-full h-auto max-h-56 object-contain"
-          loading="lazy"
-        />
-      </div>
-    </div>
-
   </div>
 </div>

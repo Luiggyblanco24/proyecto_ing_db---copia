@@ -1,116 +1,80 @@
 ---
 import { Picture } from 'astro:assets';
-import heroPhoto from '../../assets/landing/5.jpg';
-import detailPhoto from '../../assets/landing/3.jpg';
-import placeholderPhoto from '../../assets/landing/2.jpg';
+import equipo from '../../assets/portada/equipo.webp';
+import orientacion from '../../assets/portada/orientacion.webp';
+import portatil from '../../assets/portada/portatil.webp';
+import tableta from '../../assets/portada/tableta.webp';
+import representacion from '../../assets/portada/representacion.webp';
+import bienvenida from '../../assets/portada/bienvenida.webp';
+import Icono from './Icono.astro';
+
+const retratos = [
+  { src: equipo, clave: 'retrato-equipo', alt: 'Tres educadores con los colores de SUTENS' },
+  { src: orientacion, clave: 'retrato-orientacion', alt: 'Educador con una carpeta verde que da la bienvenida' },
+  { src: portatil, clave: 'retrato-portatil', alt: 'Educadora trabajando con un portátil' },
+  { src: tableta, clave: 'retrato-tableta', alt: 'Educadora con una tableta' },
+  { src: representacion, clave: 'retrato-representacion', alt: 'Dos educadores con un cuaderno verde' },
+  { src: bienvenida, clave: 'retrato-bienvenida', alt: 'Educadora con cuadernos que presenta la organización' },
+];
 ---
 
-<section data-nombre-seccion="Inicio" class="hero relative overflow-hidden">
-  <div class="relative mx-auto grid max-w-6xl items-center gap-8 py-9 sm:gap-10 sm:py-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:py-16 xl:gap-14">
+<section id="inicio" data-nombre-seccion="Inicio" class="hero relative overflow-hidden">
+  <!-- Forma orgánica decorativa de baja opacidad (solo colores oficiales) -->
+  <svg class="hero-forma" viewBox="0 0 800 600" fill="none" aria-hidden="true">
+    <path d="M510 40C660 80 760 220 730 370C700 520 530 580 380 540C230 500 180 360 230 220C280 80 360 0 510 40Z" fill="#EAF5EC" />
+  </svg>
+
+  <div class="sutens-container relative z-10 grid items-center gap-8 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,0.98fr)_minmax(0,1.02fr)] lg:py-20">
     <div>
-      <p class="eyebrow hero-animate hero-animate-1">
-        Trabajadores de la educación · Norte de Santander
+      <p class="sutens-eyebrow hero-animate hero-animate-1">
+        <span><strong>Trabajadores de la educación</strong> · Norte de Santander</span>
       </p>
-      <h1 class="hero-title mt-3 font-extrabold hero-animate hero-animate-2">
+
+      <h1 class="sutens-h1 mt-4 hero-animate hero-animate-2">
         <span class="block">Defensa de la Educación,</span>
-        <span class="block">Unidad de los Trabajadores</span>
+        <span class="mt-2 block">
+          <span class="sutens-resaltado">Unidad de los Trabajadores</span>
+        </span>
       </h1>
 
-      <p class="mt-4 max-w-lg text-base leading-relaxed text-muted sm:mt-5 sm:text-lg hero-animate hero-animate-3">
-        Asesoría laboral, representación y formación para quienes trabajan en la educación en Norte de Santander.
+      <p class="sutens-prose hero-description mt-6 hero-animate hero-animate-3">
+        <strong>Asesoría laboral</strong>, representación y formación para quienes trabajan en la educación en Norte de Santander.
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 hero-animate hero-animate-4">
-        <a href="/Afiliate/" class="btn hero-join">
+      <div class="mt-8 flex flex-wrap items-center gap-4 hero-animate hero-animate-4">
+        <a href="/Afiliate/" class="sutens-btn sutens-btn-cta">
           Afíliate a SUTENS
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <Icono name="arrow-right" class="sutens-btn-flecha h-4 w-4" />
         </a>
-        <a href="#beneficios" class="hero-about">
-          Ver beneficios
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <a href="#beneficios" class="sutens-btn sutens-btn-secundario">
+          Conoce los beneficios
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
         </a>
       </div>
     </div>
 
-    <figure id="hero-carousel" class="min-w-0 hero-animate hero-animate-3" style="animation-delay: 180ms">
-      <div class="carousel-frame relative isolate overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/20 sm:rounded-3xl">
-        <!-- Imagen 1 -->
-        <div class="carousel-slide absolute inset-0 opacity-100 scale-100 z-10 transition-all duration-700 ease-in-out rounded-2xl sm:rounded-3xl overflow-hidden" data-index="0" aria-hidden="false">
-          <Picture
-            data-imagen-portada="inicio-1"
-            src={heroPhoto}
-            alt="Actividad sindical de SUTENS en Norte de Santander"
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            widths={[400, 600, 800, 1024]}
-            sizes="(min-width: 1200px) 580px, (min-width: 1024px) 48vw, 92vw"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            quality={85}
-            class="w-full h-full object-cover"
-          />
-        </div>
-
-        <!-- Imagen 2 -->
-        <div class="carousel-slide absolute inset-0 opacity-0 scale-95 z-0 transition-all duration-700 ease-in-out rounded-2xl sm:rounded-3xl overflow-hidden" data-index="1" aria-hidden="true">
-          <Picture
-            data-imagen-portada="inicio-2"
-            src={placeholderPhoto}
-            alt="Afiliados de SUTENS en Norte de Santander"
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            widths={[400, 600, 800]}
-            sizes="(min-width: 1200px) 580px, (min-width: 1024px) 48vw, 92vw"
-            loading="lazy"
-            decoding="async"
-            quality={85}
-            class="w-full h-full object-cover"
-          />
-        </div>
-
-        <!-- Imagen 3 -->
-        <div class="carousel-slide absolute inset-0 opacity-0 scale-95 z-0 transition-all duration-700 ease-in-out rounded-2xl sm:rounded-3xl overflow-hidden" data-index="2" aria-hidden="true">
-          <Picture
-            data-imagen-portada="inicio-3"
-            src={detailPhoto}
-            alt="Encuentro de trabajadores de la educación de SUTENS"
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            widths={[320, 480, 640]}
-            sizes="(min-width: 1200px) 580px, (min-width: 1024px) 48vw, 92vw"
-            loading="lazy"
-            decoding="async"
-            quality={80}
-            class="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-
-      <div class="mt-2 flex flex-col items-center gap-1">
-        <div class="carousel-controls flex items-center justify-center" role="group" aria-label="Controles del carrusel">
-          <button id="carousel-prev" class="carousel-ctrl" aria-label="Imagen anterior" type="button">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <div class="flex items-center" role="group" aria-label="Seleccionar imagen">
-            <button class="carousel-dot" type="button" data-index="0" aria-pressed="true" aria-label="Imagen 1"></button>
-            <button class="carousel-dot" type="button" data-index="1" aria-pressed="false" aria-label="Imagen 2"></button>
-            <button class="carousel-dot" type="button" data-index="2" aria-pressed="false" aria-label="Imagen 3"></button>
+    <figure id="hero-carousel" tabindex="0" class="min-w-0 hero-animate hero-animate-3">
+      <div class="carousel-frame sutens-foto-marco relative isolate overflow-hidden">
+        {retratos.map((retrato, i) => (
+          <div class:list={['carousel-slide absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none', i === 0 ? 'z-10 opacity-100' : 'z-0 opacity-0']} data-index={i} aria-hidden={i !== 0}>
+            <Picture src={retrato.src} alt={retrato.alt} data-imagen-portada={retrato.clave}
+              formats={['webp']} fallbackFormat="webp" widths={[320, 560, 800]}
+              sizes="(min-width: 1024px) 560px, 90vw" fetchpriority={i === 0 ? 'high' : 'auto'}
+              loading={i === 0 ? 'eager' : 'lazy'} class="h-full w-full object-contain object-bottom" />
           </div>
-          <button id="carousel-next" class="carousel-ctrl" aria-label="Imagen siguiente" type="button">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-          <button id="carousel-pause" class="carousel-ctrl" aria-label="Pausar carrusel" aria-pressed="false" type="button">
-            <svg class="pause-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
-            <svg class="play-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>
-          </button>
-        </div>
+        ))}
       </div>
-      <figcaption class="mt-1 flex flex-wrap justify-center gap-x-4 text-center text-xs leading-relaxed font-semibold text-muted">
-        <span>Presencia en todo Norte de Santander</span>
-        <span>Reg. Min. Trabajo N°001</span>
+      <figcaption class="carousel-caption">
+        <strong>Presencia en todo Norte de Santander</strong>
+        <span>Reg. Min. Trabajo N.º 001</span>
       </figcaption>
     </figure>
+  </div>
+
+  <div class="sutens-container hero-services">
+    { [['users','Representación sindical','representacion'],['scale','Asesoría laboral','asesoria'],['book','Formación docente','formacion'],['shield','Defensa de derechos','derechos']].map(([icon,label,id]) => <a href={`/Beneficios/#${id}`}><Icono name={icon} class="hero-service-icon"/>{label}</a>) }
   </div>
 </section>
 
@@ -119,163 +83,167 @@ import placeholderPhoto from '../../assets/landing/2.jpg';
     const carousel = document.getElementById('hero-carousel');
     if (!carousel) return;
 
-    const slides = carousel.querySelectorAll('.carousel-slide');
-    const dots = carousel.querySelectorAll('.carousel-dot');
-    const prevBtn = document.getElementById('carousel-prev');
-    const nextBtn = document.getElementById('carousel-next');
+    const slides = carousel.querySelectorAll<HTMLElement>('.carousel-slide');
+    if (slides.length < 2) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer: number | undefined;
 
-    const pauseBtn = document.querySelector<HTMLButtonElement>('#carousel-pause');
-    let currentIndex = 0;
-    let intervalId: ReturnType<typeof setInterval> | null = null;
-    const SLIDE_DURATION = 5000;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    let paused = prefersReducedMotion.matches;
-    pauseBtn?.setAttribute('aria-pressed', String(paused));
-
-    function showSlide(index: number) {
-      if (index >= slides.length) index = 0;
-      if (index < 0) index = slides.length - 1;
-      currentIndex = index;
-
-      slides.forEach((slide, i) => {
-        const active = i === index;
-        (slide as HTMLElement).style.opacity = active ? '1' : '0';
-        (slide as HTMLElement).style.transform = active ? 'scale(1)' : 'scale(0.96)';
-        (slide as HTMLElement).style.zIndex = active ? '10' : '0';
-        slide.setAttribute('aria-hidden', String(!active));
-      });
-
-      dots.forEach((dot, i) => {
-        const active = i === index;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-pressed', String(active));
-      });
+    function updatePlayback() {
+      window.clearInterval(timer);
+      if (document.hidden || reducedMotion.matches || carousel.matches(':hover, :focus')) return;
+      timer = window.setInterval(() => {
+        slides[index].setAttribute('aria-hidden', 'true');
+        index = (index + 1) % slides.length;
+        slides[index].setAttribute('aria-hidden', 'false');
+      }, 2000);
     }
 
-    const nextSlide = () => showSlide(currentIndex + 1);
-    const prevSlide = () => showSlide(currentIndex - 1);
-
-    function startAutoPlay() {
-      if (paused || intervalId !== null || document.hidden || carousel.matches(':hover, :focus-within')) return;
-      intervalId = setInterval(nextSlide, SLIDE_DURATION);
+    for (const event of ['mouseenter', 'mouseleave', 'focus', 'blur']) {
+      carousel.addEventListener(event, updatePlayback);
     }
-
-    function stopAutoPlay() {
-      if (intervalId) { clearInterval(intervalId); intervalId = null; }
-    }
-
-    prevBtn?.addEventListener('click', () => { stopAutoPlay(); prevSlide(); startAutoPlay(); });
-    nextBtn?.addEventListener('click', () => { stopAutoPlay(); nextSlide(); startAutoPlay(); });
-
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => { stopAutoPlay(); showSlide(i); startAutoPlay(); });
-    });
-
-    pauseBtn?.addEventListener('click', () => {
-      paused = !paused;
-      pauseBtn.setAttribute('aria-pressed', String(paused));
-      if (paused) stopAutoPlay();
-      else startAutoPlay();
-    });
-
-    prefersReducedMotion.addEventListener('change', ({ matches }) => {
-      if (matches) {
-        paused = true;
-        pauseBtn?.setAttribute('aria-pressed', 'true');
-        stopAutoPlay();
-      }
-    });
-
-    carousel.addEventListener('focusin', stopAutoPlay);
-    carousel.addEventListener('focusout', () => requestAnimationFrame(startAutoPlay));
-    carousel.addEventListener('mouseenter', stopAutoPlay);
-    carousel.addEventListener('mouseleave', startAutoPlay);
-    document.addEventListener('visibilitychange', () => {
-      document.hidden ? stopAutoPlay() : startAutoPlay();
-    });
-
-    carousel.addEventListener('keydown', (e: KeyboardEvent) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault();
-      if (e.key === 'ArrowLeft') prevSlide();
-      else nextSlide();
-    });
-
-    showSlide(0);
-    startAutoPlay();
+    document.addEventListener('visibilitychange', updatePlayback);
+    reducedMotion.addEventListener('change', updatePlayback);
+    updatePlayback();
   })();
 </script>
 
 <style>
-  .hero-title {
-    color: var(--forest);
-    font-size: clamp(2.1rem, 4.2vw, 3.85rem);
-    line-height: 1.08;
-    letter-spacing: -0.047em;
+  #inicio .hero-description {
+    color: #243d31;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
   }
 
-  .hero-title span:last-child {
-    margin-top: 0.12em;
-    color: #1b7a38;
-    font-family: inherit;
-    font-style: normal;
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
+  .hero-description strong {
+    color: #10492c;
+    background: #ffedaa;
+    border-radius: .22em;
+    padding-inline: .17em;
+    font-weight: 800;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
-  #hero-carousel {
-    padding: clamp(.4rem, .85vw, .7rem);
-    border: 1px solid #bfd7b7;
-    border-radius: 1.65rem 3.5rem 1.65rem 1.65rem;
-    background: #fafbf1;
-    box-shadow: 5px 6px 0 #b6d7ac, 0 18px 46px -27px #477957;
+  #inicio .hero-services a[href="/Beneficios/#asesoria"] {
+    color: #10492c;
+    background: #f2f8ef;
+    border-color: #97bc91;
+    font-weight: 800;
   }
 
-  #hero-carousel .carousel-frame {
-    border-radius: 1.1rem 3rem 1.1rem 1.1rem;
+  #inicio .sutens-eyebrow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: .55rem 1rem;
+    line-height: 1.35;
   }
 
-  .carousel-controls {
-    max-width: 100%;
+  #inicio .sutens-eyebrow strong {
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    font-weight: 800;
   }
 
-  .carousel-controls > div {
-    min-width: 0;
+  #inicio .sutens-eyebrow::before {
+    width: .8rem;
+    height: .8rem;
   }
 
-  .hero .hero-join { gap: .8rem; padding: .5rem .55rem .5rem 1.2rem; }
-  .hero .hero-join svg {
-    width: 2rem; height: 2rem; padding: .42rem;
-    background: #263a27; color: #fff3ca; border-radius: 50%;
+  @media (prefers-reduced-motion: no-preference) {
+    #inicio .sutens-eyebrow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 30%, #fff5bcaa 46%, #fff 50%, transparent 68%);
+      animation: brillo-etiqueta 2s ease-in-out infinite;
+    }
+
+    #inicio .sutens-eyebrow::before {
+      animation: pulso-estrella 2s ease-in-out infinite;
+    }
+
+    @keyframes brillo-etiqueta {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(100%); }
+    }
+
+    @keyframes pulso-estrella {
+      0%, 50%, 100% { transform: scale(1); }
+      25% { transform: scale(1.35); background-color: #d7930c; }
+    }
+  }
+
+  .hero {
+    background: var(--sutens-crema);
+  }
+
+  .hero-forma {
+    position: absolute;
+    top: -10%;
+    right: -8%;
+    width: min(680px, 75vw);
+    height: auto;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
+  .hero-franja {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--sutens-verde) 0%, var(--sutens-verde-hoja) 60%, var(--sutens-amarillo) 100%);
   }
 
   .hero-about {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 44px;
     align-items: center;
-    gap: 0.5rem;
-    border-radius: 0.375rem;
-    color: #14602b;
-    font-size: 0.95rem;
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-    transition: color var(--ui-t);
+    gap: 6px;
+    padding-inline: 8px;
+    border-radius: var(--radio);
+    font-size: 0.9375rem;
   }
 
-  .hero-about:hover {
-    color: #1b7a38;
+  #hero-carousel {
+    position: relative;
+    isolation: isolate;
+    padding: 0;
   }
 
-  .hero .hero-join:focus-visible,
-  .hero-about:focus-visible {
-    outline-color: #14602b;
+  #hero-carousel::before {
+    position: absolute;
+    z-index: -1;
+    inset: 5% 0 10% 12%;
+    border-radius: 46% 12% 38% 18% / 15% 20% 76% 82%;
+    background: var(--sutens-verde);
+    content: "";
+    transform: rotate(2deg);
+  }
+
+  #hero-carousel::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0 7% 7% 3%;
+    border: 5px solid var(--sutens-amarillo);
+    border-radius: 40% 14% 34% 18% / 16% 20% 72% 78%;
+    content: "";
+    opacity: 0.88;
+    transform: rotate(-2deg);
   }
 
   .carousel-frame {
+    position: relative;
     aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 7px solid var(--sutens-blanco);
+    border-radius: 40% 13% 34% 18% / 17% 20% 72% 78%;
+    box-shadow: var(--sutens-sombra-foto);
+  }
+
+  .carousel-frame::after {
+    display: none;
   }
 
   @media (min-width: 1024px) {
@@ -284,49 +252,52 @@ import placeholderPhoto from '../../assets/landing/2.jpg';
     }
   }
 
-  @media (max-width: 639px) {
-    .carousel-controls {
-      align-self: center;
+  .carousel-slide {
+    background:radial-gradient(ellipse at 54% 69%,#f8fff3 0%,#e3f2d9 54%,#bedcb9 100%);
+    padding: .6rem .7rem 0;
+  }
+  .carousel-slide picture {display:block;height:100%}
+  #hero-carousel .carousel-slide img {height:100%;width:100%;object-fit:contain;object-position:center bottom}
+  .carousel-slide[aria-hidden="true"] { opacity: 0; z-index: 0; }
+  .carousel-slide[aria-hidden="false"] { opacity: 1; z-index: 10; }
+
+  .carousel-caption {
+    width: fit-content;
+    max-width: 100%;
+    margin: 1rem auto 0;
+    padding: .6rem 1.1rem;
+    border-radius: .8rem;
+    background: #fff;
+    border-bottom: 3px solid #e9ba29;
+    color: #104629;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .carousel-caption strong {
+    display: block;
+    font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+    font-weight: 800;
+  }
+  .carousel-caption span {
+    display: block;
+    margin-top: .15rem;
+    color: #344b3d;
+    font-size: .95rem;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sutens-hero-entrada {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-  }
 
-  .carousel-ctrl,
-  .carousel-dot {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    border-radius: 50%;
-    color: #235d35;
-    cursor: pointer;
-    transition: background var(--ui-t);
-  }
-
-  .carousel-ctrl:hover,
-  .carousel-dot:hover {
-    background: #e4f1dc;
-  }
-
-  .carousel-dot::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #78937b;
-  }
-
-  .carousel-dot.active::before {
-    width: 18px;
-    background: #1b7a38;
-  }
-
-  .carousel-controls button:focus-visible {
-    outline: 2px solid #14602b;
-    outline-offset: -3px;
-  }
-
-  #carousel-pause[aria-pressed='false'] .play-icon,
-  #carousel-pause[aria-pressed='true'] .pause-icon {
-    display: none;
+    .hero-animate {
+      animation: sutens-hero-entrada 360ms ease-out both;
+    }
+    .hero-animate-1 { animation-delay: 0ms; }
+    .hero-animate-2 { animation-delay: 60ms; }
+    .hero-animate-3 { animation-delay: 120ms; }
+    .hero-animate-4 { animation-delay: 180ms; }
   }
 </style>

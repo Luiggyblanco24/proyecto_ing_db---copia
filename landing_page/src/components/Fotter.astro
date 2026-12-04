@@ -25,47 +25,48 @@ const grupos = [
 ];
 ---
 
-<footer data-nombre-seccion="Pie de página" class="home-footer relative overflow-hidden bg-[#0b1f15] px-4 pb-8 pt-14 text-white sm:px-6">
-  <div class="footer-accent absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-700 via-brand-600 to-accent" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full border border-white/[0.06]" aria-hidden="true"></div>
-
-  <div class="relative mx-auto max-w-6xl">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.6fr_0.6fr_0.9fr]">
-      <!-- Columna 1: Logo, lema y WhatsApp -->
-      <div data-footer-column>
-        <a href="/" class="inline-flex rounded-2xl bg-white p-3" aria-label="SUTENS, inicio">
+<footer data-nombre-seccion="Pie de página" class="home-footer border-t border-[var(--sutens-blanco-borde)] bg-[var(--sutens-verde-hover)] px-4 pb-10 pt-14 text-[var(--sutens-blanco)] sm:px-6">
+  <div class="mx-auto max-w-[1200px]">
+    <div class="footer-grid">
+      <!-- Columna 1: Logo reverso oficial con zona de seguridad, lema y WhatsApp -->
+      <div data-footer-column class="footer-identidad">
+        <a href="/" class="footer-logo-safe inline-flex items-center rounded-[var(--radio)]" aria-label="SUTENS, inicio">
           <img
-            src="/brand/sutens-logo-horizontal.svg"
+            src="/brand/sutens-logo-horizontal-reverso.svg"
             alt="SUTENS, Defensa de la Educación, Unidad de los Trabajadores"
             width="329"
             height="72"
-            class="h-9 w-auto"
+            class="h-9 w-auto min-w-[120px]"
             loading="lazy"
             decoding="async"
           />
         </a>
-        <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-[var(--sutens-blanco-suave)]">
           {datosContacto.sindicato}. {datosContacto.lema}.
         </p>
         <a
           href={datosContacto.canales.whatsapp.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white/90 transition hover:text-amber-300"
+          class="mt-4 inline-flex min-h-[44px] items-center gap-2 font-[var(--sutens-font-ui)] text-sm font-semibold text-[var(--sutens-blanco)] underline-offset-4 hover:underline"
         >
-          <Icono name="whatsapp" class="h-4 w-4 text-emerald-400" />
+          <Icono name="whatsapp" class="h-4 w-4" />
           WhatsApp: {datosContacto.canales.whatsapp.numero}
         </a>
       </div>
 
       <!-- Columnas 2 y 3: Enlaces rápidos -->
       {grupos.map((grupo) => (
-        <div data-footer-column>
-          <h2 class="text-sm font-extrabold uppercase tracking-[0.12em] text-amber-300">{grupo.titulo}</h2>
+        <div data-footer-column class="footer-nav">
+          <h2 class="font-[var(--sutens-font-ui)] text-xs font-semibold uppercase tracking-[1px] text-[var(--sutens-blanco)]">
+            {grupo.titulo}
+          </h2>
           <ul class="mt-4 grid gap-2.5">
             {grupo.enlaces.map((enlace) => (
               <li>
-                <a href={enlace.href} class="text-sm font-semibold text-white/85 transition hover:text-white">{enlace.label}</a>
+                <a href={enlace.href} class="footer-enlace text-sm text-[var(--sutens-blanco-suave)] transition hover:text-[var(--sutens-blanco)] hover:underline">
+                  {enlace.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -73,29 +74,33 @@ const grupos = [
       ))}
 
       <!-- Columna 4: Sede física, Google Maps y Redes oficiales -->
-      <div data-footer-column>
-        <h2 class="text-sm font-extrabold uppercase tracking-[0.12em] text-amber-300">Sede principal</h2>
-        <p class="mt-4 text-sm leading-relaxed text-white/85">
+      <div data-footer-column class="footer-sede">
+        <h2 class="font-[var(--sutens-font-ui)] text-xs font-semibold uppercase tracking-[1px] text-[var(--sutens-blanco)]">
+          Sede principal
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-[var(--sutens-blanco-suave)]">
           {datosContacto.sede.direccionCompleta}
         </p>
         <a
           href={datosContacto.sede.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-2.5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-300 hover:underline"
+          class="mt-3 inline-flex min-h-[44px] items-center gap-1.5 font-[var(--sutens-font-ui)] text-sm font-semibold text-[var(--sutens-blanco)] underline underline-offset-4 hover:opacity-90"
         >
-          <Icono name="map-pin" class="h-3.5 w-3.5" />
+          <Icono name="map-pin" class="h-4 w-4" />
           Ver ubicación en Google Maps
         </a>
 
         <div class="mt-6">
-          <h3 class="text-sm font-extrabold uppercase tracking-[0.12em] text-amber-300">Canales oficiales</h3>
+          <h3 class="font-[var(--sutens-font-ui)] text-xs font-semibold uppercase tracking-[1px] text-[var(--sutens-blanco)]">
+            Canales oficiales
+          </h3>
           <div class="mt-3 flex items-center gap-3">
             <a
               href={datosContacto.canales.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-amber-300 hover:bg-white/20 hover:text-amber-300"
+              class="grid h-11 w-11 place-items-center rounded-[var(--radio)] border border-[var(--sutens-blanco-borde)] bg-transparent text-[var(--sutens-blanco)] transition hover:bg-[var(--sutens-blanco)]/15"
               aria-label="Contactar a SUTENS por WhatsApp"
             >
               <Icono name="whatsapp" class="h-4 w-4" />
@@ -104,7 +109,7 @@ const grupos = [
               href={datosContacto.canales.facebook.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-amber-300 hover:bg-white/20 hover:text-amber-300"
+              class="grid h-11 w-11 place-items-center rounded-[var(--radio)] border border-[var(--sutens-blanco-borde)] bg-transparent text-[var(--sutens-blanco)] transition hover:bg-[var(--sutens-blanco)]/15"
               aria-label="Página de Facebook oficial de SUTENS"
             >
               <Icono name="facebook" class="h-4 w-4" />
@@ -115,12 +120,54 @@ const grupos = [
     </div>
 
     <!-- Barra inferior legal -->
-    <div data-footer-column class="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
+    <div data-footer-column class="mt-10 flex flex-col gap-3 border-t border-[var(--sutens-blanco-borde)] pt-6 text-sm text-[var(--sutens-blanco-suave)] sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p>© {anio} {datosContacto.sindicato} ({datosContacto.sigla})</p>
-        <p class="mt-1 text-white/80">NIT: {datosContacto.legal.nit} · Registro MinTrabajo {datosContacto.legal.registroMinTrabajo}</p>
+        <p class="mt-1">NIT: {datosContacto.legal.nit} · Reg. Min. Trabajo N°001 (29 de junio de 2016)</p>
       </div>
-          <p class="text-amber-200 font-medium">{datosContacto.lema}</p>
+      <p class="font-[var(--sutens-font-ui)] font-semibold text-[var(--sutens-blanco)]">{datosContacto.lema}</p>
     </div>
   </div>
 </footer>
+
+<style>
+  .home-footer {
+    position:relative; isolation:isolate; overflow:hidden;
+    background:linear-gradient(135deg,#104d31,#092e22);
+  }
+  .home-footer::before {
+    content:""; position:absolute; z-index:-1; pointer-events:none; inset:0;
+    background:radial-gradient(ellipse 41% 115% at -21% 125%,#44814c 74%,#719655 74.5% 77%,#1c5839 77.5% 85%,transparent 85.5%);
+  }
+  .footer-grid {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start; gap:1.6rem clamp(1rem,2.5vw,2rem);
+  }
+  .footer-identidad,.footer-sede { grid-column:span 2; }
+  .footer-nav h2,.footer-sede h2 {
+    display:flex; align-items:center; gap:.55rem; color:#fff2bf; font-size:.87rem;
+  }
+  .footer-nav h2::before,.footer-sede h2::before {
+    content:""; width:1.2rem; height:3px; border-radius:1rem; background:#f5c74e;
+  }
+  .footer-identidad > a:last-child,.footer-sede {
+    border:1px solid #759781; background:#194f38; border-radius:1rem;
+  }
+  .footer-identidad > a:last-child {padding:.4rem .8rem;border-radius:2rem}
+  .footer-sede {padding:clamp(1rem,2vw,1.6rem);box-shadow:0 .7rem 2rem #03221936}
+  .footer-sede h3 {color:#c8e6c5}
+  .footer-enlace {display:inline-block;padding-block:.2rem}
+  @media(min-width:900px){
+    .footer-grid {grid-template-columns:1.15fr .65fr .65fr 1.12fr}
+    .footer-identidad,.footer-sede {grid-column:auto}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .footer-enlace {transition:transform .2s ease,color .2s ease}
+    .footer-enlace:is(:hover,:focus-visible){transform:translateX(3px);color:#ffe287}
+  }
+  .footer-logo-safe {
+    /* Zona de seguridad igual a la altura de la T alrededor del logo reverso */
+    padding: 8px 16px;
+    margin-left: -16px;
+  }
+</style>

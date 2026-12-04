@@ -8,3 +8,5 @@
 [1117/153146.486:WARNING:ui\gl\angle_platform_impl.cc:39] vulkan_icd.cpp:391 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
 [1117/153151.476:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
 [1117/153201.480:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1203/161019.613:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1203/161119.783:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.

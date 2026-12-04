@@ -3,129 +3,148 @@ import { Picture } from 'astro:assets';
 import aboutPhoto from '../../assets/landing/3.jpg';
 import Icono from './Icono.astro';
 
-const principios = [
-  'La independencia de clase',
-  'La democracia sindical',
-  'La solidaridad de clase',
-  'La unidad de acción',
-  'La unidad sindical',
+const hitos = [
+  {
+    fecha: '29 de junio de 2016',
+    titulo: 'Fundación en El Tarra y Teorama',
+    texto: 'Docentes de El Tarra y Teorama se unieron ejerciendo el derecho constitucional de asociación para defender la labor educativa.',
+  },
+  {
+    fecha: 'Organización de primer grado',
+    titulo: 'Docentes, directivos y administrativos',
+    texto: 'Agrupamos a trabajadores de la educación oficial de Norte de Santander en todos los niveles educativos.',
+  },
+  {
+    fecha: 'Hoy',
+    titulo: 'Presencia activa en el departamento',
+    texto: 'Acompañamos a nuestros afiliados a través de la Directiva Departamental y nuestras 4 subdirectivas municipales.',
+  },
+];
+
+const pilares = [
+  {
+    icono: 'target',
+    titulo: 'Misión',
+    descripcion: 'Proteger y promover los derechos laborales, salariales y de bienestar mediante negociación colectiva y representación activa.',
+  },
+  {
+    icono: 'eye',
+    titulo: 'Visión',
+    descripcion: 'Consolidar al sindicato como referente en defensa de la educación pública y condiciones laborales justas en Norte de Santander.',
+  },
+  {
+    icono: 'shield',
+    titulo: 'Principios sindicales',
+    descripcion: 'Independencia de clase, democracia sindical, solidaridad de clase, unidad de acción y unidad sindical.',
+  },
 ];
 ---
 
-<section id="quienes-somos" class="relative overflow-hidden landing-mint px-4 py-16 sm:px-6 sm:py-24">
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute -right-40 top-40 h-96 w-96 rounded-full bg-brand-700/[0.10] blur-[120px]" aria-hidden="true"></div>
-    <div class="absolute -left-40 bottom-40 h-80 w-80 rounded-full bg-brand-900/[0.08] blur-[90px]" aria-hidden="true"></div>
-    <div class="absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/[0.04] blur-[100px]" aria-hidden="true"></div>
-  </div>
+<section id="quienes-somos" class="landing-seccion landing-bg-blanco" aria-labelledby="quienes-somos-titulo">
+  <div class="sutens-container">
 
-  <div class="relative mx-auto max-w-6xl">
-    <header class="max-w-3xl mx-auto text-center reveal mb-10 sm:mb-14">
-      <p class="eyebrow inline-flex items-center gap-2 text-brand-700 mb-3">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-700 opacity-60"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-700"></span>
-        </span>
-        Quiénes somos
-      </p>
-      <h2 class="display mb-6 text-3xl tracking-tight text-ink sm:text-5xl lg:text-6xl">
-        Una organización que defiende la educación pública
-      </h2>
-      <p class="mt-4 text-lg leading-relaxed text-muted max-w-2xl mx-auto">
-        SUTENS agrupa a docentes, directivos docentes y administrativos de Norte de Santander. Somos una organización sindical de primer grado que trabaja por la dignificación de la labor educativa y por la unidad de los trabajadores.
-      </p>
-    </header>
 
-    <div class="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-      <div class="relative reveal">
-        <div class="relative group">
-          <div class="absolute -inset-3 rounded-[2.5rem] bg-brand-700/[0.08] sm:-inset-5 transition-all duration-500 group-hover:bg-brand-700/[0.14]" aria-hidden="true"></div>
-          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl transition-shadow duration-500 group-hover:shadow-2xl">
-            <div class="h-full overflow-hidden rounded-xl">
-              <Picture
-                data-imagen-portada="quienes-somos"
-                src={aboutPhoto}
-                alt="Integrantes de SUTENS reunidos en una actividad sindical"
-                formats={['avif', 'webp']}
-                fallbackFormat="jpg"
-                widths={[420, 640, 860]}
-                sizes="(min-width: 1024px) 42vw, 92vw"
-                loading="lazy"
-                decoding="async"
-                quality={82}
-                class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-              />
-            </div>
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+      <!-- Fotografía con dos tarjetas flotantes informativas -->
+      <div class="relative pb-10 reveal sm:pb-8">
+        <div class="sutens-card p-2">
+          <div class="sutens-foto-marco aspect-[4/3]">
+            <Picture
+              data-imagen-portada="quienes-somos"
+              src={aboutPhoto}
+              alt="Integrantes de SUTENS reunidos en jornada sindical"
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={[420, 640, 860]}
+              sizes="(min-width: 1024px) 44vw, 92vw"
+              loading="lazy"
+              decoding="async"
+              quality={82}
+              class="h-full w-full object-cover"
+            />
           </div>
         </div>
 
-        <div class="absolute -bottom-8 left-0 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 px-5 py-4 shadow-xl backdrop-blur-sm sm:left-8 transition-transform duration-300 hover:scale-[1.03]">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-900 text-white">
+        <!-- Tarjeta flotante 1 -->
+        <div class="sutens-card absolute bottom-0 left-3 flex items-center gap-3 px-4 py-3 sm:left-6">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radio)] bg-[var(--sutens-verde-suave)] text-[var(--sutens-verde-hoja)]">
             <Icono name="book" class="h-5 w-5" />
           </span>
-          <span class="leading-tight">
-            <strong class="block text-sm font-extrabold text-ink">Desde 2016</strong>
-            <span class="text-xs font-semibold text-muted">Norte de Santander</span>
+          <div>
+            <strong class="block font-[var(--sutens-font-ui)] text-sm font-semibold text-[var(--sutens-carbon)]">Desde 2016</strong>
+            <span class="block text-xs text-[var(--sutens-carbon-70)]">Norte de Santander</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta flotante 2: dato clave -->
+        <div class="sutens-card absolute right-3 top-4 hidden items-center gap-3 px-4 py-3 sm:flex">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radio)] bg-[var(--sutens-verde)] text-[var(--sutens-blanco)]">
+            <Icono name="map-pin" class="h-5 w-5" />
           </span>
+          <div>
+            <strong class="block font-[var(--sutens-font-ui)] text-sm font-semibold text-[var(--sutens-carbon)]">4 subdirectivas</strong>
+            <span class="block text-xs text-[var(--sutens-carbon-70)]">Ábrego, El Tarra, Ocaña y San Calixto</span>
+          </div>
         </div>
       </div>
 
+      <!-- Línea de tiempo: Nuestra historia -->
       <div class="reveal" style="--reveal-delay: 80ms">
-        <div class="space-y-6">
-          <div class="flex items-center gap-4">
-            <span class="h-12 w-12 shrink-0 rounded-2xl bg-brand-900/10 flex-shrink-0 grid place-items-center">
-              <Icono name="book" class="h-6 w-6 text-brand-900" />
-            </span>
-            <div>
-              <h3 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Nuestra historia</h3>
-              <p class="mt-2 text-sm font-semibold text-muted">Fundado en 2016</p>
-            </div>
-          </div>
+        <header>
+      <p class="sutens-eyebrow ">Nuestra historia</p>
+      <h2 id="quienes-somos-titulo" class="sutens-h2 mt-3">
+        Una organización con <mark>trayectoria y compromiso</mark>
+      </h2>
+      <p class="sutens-prose mx-auto mt-4">
+        SUTENS agrupa a docentes, directivos docentes y administrativos de Norte de Santander. Trabajamos por la dignificación de la labor educativa y la unidad de los trabajadores.
+      </p>
+    </header>
+<details class="history-details"><summary>Historia de SUTENS</summary><ol class="mt-6 space-y-5 border-l-2 border-[var(--sutens-verde-suave)] pl-6">
+          {hitos.map((hito) => (
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--sutens-blanco)] bg-[var(--sutens-verde)] ring-2 ring-[var(--sutens-verde-suave)]" aria-hidden="true"></span>
+              <p class="font-[var(--sutens-font-ui)] text-xs font-semibold uppercase tracking-[1px] text-[var(--sutens-verde-hoja)]">
+                {hito.fecha}
+              </p>
+              <h4 class="mt-1 font-[var(--sutens-font-ui)] text-base font-semibold text-[var(--sutens-carbon)]">
+                {hito.titulo}
+              </h4>
+              <p class="sutens-prose mt-1 text-sm">
+                {hito.texto}
+              </p>
+            </li>
+          ))}
+        </ol></details>
 
-          <p class="mt-6 leading-relaxed text-muted">
-            El Sindicato Unitario de Trabajadores de la Educación Norte de Santander (SUTENS) es una organización sindical de primer grado que agrupa a docentes, directivos docentes y administrativos que laboran en el Departamento de Norte de Santander en los diferentes niveles educativos.
-          </p>
-
-          <p class="mt-6 leading-relaxed text-muted">
-            SUTENS se conformó el 29 de junio de 2016 cuando un grupo de docentes de los municipios de El Tarra y Teorama se unieron haciendo uso del derecho constitucional de asociación, agremiándose sindicalmente para luchar en la defensa de los derechos e intereses de los docentes.
-          </p>
-
-          <div class="mt-10 flex flex-wrap gap-3">
-            <a href="/Nosotros/" class="group flex items-center gap-3 px-5 py-3 rounded-2xl border border-brand-900 bg-brand-900 text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(21,128,61,0.3)] active:scale-[0.98]">
-              Conoce la directiva
-              <Icono name="arrow-right" class="h-4 w-4 text-[#fbbf24] transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-            <a href="/Secretarias/" class="group flex items-center gap-3 px-5 py-3 rounded-2xl border border-brand-900 bg-white text-brand-900 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_16px_rgba(21,128,61,0.15)] active:scale-[0.98]">
-              Ver subdirectivas
-              <Icono name="arrow-right" class="h-4 w-4 text-brand-900 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-          </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/Nosotros/" class="sutens-btn sutens-btn-primario">
+            Conoce la directiva
+            <Icono name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a href="/Secretarias/" class="sutens-btn sutens-btn-secundario">
+            Ver subdirectivas
+            <Icono name="arrow-right" class="h-4 w-4" />
+          </a>
         </div>
       </div>
     </div>
 
-    <div class="mt-24 grid gap-6 lg:grid-cols-3 xl:grid-cols-5">
-      {principios.map((principio, index) => (
-        <article class="principio-card group p-7 rounded-2xl border border-slate-200 bg-white shadow-md reveal" style={`--reveal-delay: ${index * 70}ms`}>
-          <span class="grid h-13 w-13 place-items-center rounded-2xl bg-verde-suave text-brand-700 shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-700 group-hover:text-white">
-            <Icono name="check" class="h-7 w-7" />
+    <!-- Valores, misión y visión en tarjetas con íconos -->
+    <details class="history-details"><summary>Misión, visión y principios sindicales</summary><div class="mt-4 grid gap-6 md:grid-cols-3">
+      {pilares.map((pilar, index) => (
+        <article class="sutens-card sutens-card-hover p-6 reveal" style={`--reveal-delay: ${index * 60}ms`}>
+          <span class="grid h-11 w-11 place-items-center rounded-[var(--radio)] bg-[var(--sutens-verde-suave)] text-[var(--sutens-verde-hoja)]">
+            <Icono name={pilar.icono} class="h-5 w-5" />
           </span>
-          <h4 class="mt-5 text-base font-extrabold text-ink leading-snug">{principio}</h4>
+          <h3 class="sutens-subtitulo mt-4">{pilar.titulo}</h3>
+          <p class="sutens-prose mt-2 text-sm">{pilar.descripcion}</p>
         </article>
       ))}
-    </div>
+    </div></details>
   </div>
+
+  <!-- Separador sutil hacia sección crema -->
+  <svg class="sutens-onda-separador -mb-12 mt-12 sm:-mb-20 sm:mt-16" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,16 C420,48 1020,0 1440,28 L1440,48 L0,48 Z" fill="#F8F6F0" />
+  </svg>
 </section>
-
-<style>
-  .about-photo picture,
-  .about-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .h-13 { height: 3.25rem; }
-  .w-13 { width: 3.25rem; }
-</style>

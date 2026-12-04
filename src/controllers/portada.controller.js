@@ -2,9 +2,12 @@ import { query } from '../config/db.js';
 import { detectarTipoImagen } from './public.controller.js';
 
 const espacios = [
-  ['inicio-1', 'Carrusel', 'Imagen 1'],
-  ['inicio-2', 'Carrusel', 'Imagen 2'],
-  ['inicio-3', 'Carrusel', 'Imagen 3'],
+  ['retrato-equipo', 'Carrusel', 'Tres educadores con los colores de SUTENS'],
+  ['retrato-orientacion', 'Carrusel', 'Educador con una carpeta verde que da la bienvenida'],
+  ['retrato-portatil', 'Carrusel', 'Educadora trabajando con un portátil'],
+  ['retrato-tableta', 'Carrusel', 'Educadora con una tableta'],
+  ['retrato-representacion', 'Carrusel', 'Dos educadores con un cuaderno verde'],
+  ['retrato-bienvenida', 'Carrusel', 'Educadora con cuadernos que presenta la organización'],
   ['quienes-somos', 'Quiénes somos', 'Fotografía institucional'],
   ['beneficios-derechos', 'Beneficios', 'Defensa de derechos laborales'],
   ['beneficios-negociacion', 'Beneficios', 'Negociación colectiva'],

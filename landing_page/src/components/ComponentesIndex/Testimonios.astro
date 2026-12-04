@@ -1,58 +1,48 @@
 ---
-import Icono from './Icono.astro';
 import { testimonios } from '../../data/testimonios.js';
 
-// Solo se renderiza si existen testimonios confirmados y autorizados
 const tieneTestimonios = Array.isArray(testimonios) && testimonios.length > 0;
 ---
 
 {tieneTestimonios && (
-  <section data-nombre-seccion="Testimonios" id="testimonios" class="bg-white px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="testimonios-titulo">
-    <div class="mx-auto max-w-6xl">
-      <header class="max-w-3xl mb-12 reveal">
-        <p class="eyebrow text-brand-700">Voces de nuestros afiliados</p>
-        <h2 id="testimonios-titulo" class="display mt-3 text-3xl text-ink sm:text-4xl lg:text-5xl">
-          El valor de la unidad sindical
+  <section data-nombre-seccion="Testimonios" id="testimonios" class="landing-seccion landing-bg-blanco" aria-labelledby="testimonios-titulo">
+    <div class="sutens-container">
+      <header class="mb-10 max-w-3xl reveal">
+        <p class="sutens-eyebrow">Voces de nuestros afiliados</p>
+        <h2 id="testimonios-titulo" class="sutens-h2 mt-3">
+          El valor de la <mark>unidad sindical</mark>
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+        <p class="sutens-prose mt-4">
           Docentes y directivos que día a día transforman la educación pública en Norte de Santander con el respaldo de SUTENS.
         </p>
       </header>
 
-      <!-- Grid en escritorio y carrusel con snap horizontal en móviles -->
-      <div class="relative -mx-4 flex gap-4 overflow-x-auto px-4 pb-5 pt-2 snap-x snap-mandatory after:pointer-events-none after:absolute after:bottom-0 after:right-0 after:top-0 after:w-8 after:bg-gradient-to-l after:from-white after:to-transparent after:content-[''] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 sm:after:hidden lg:grid-cols-3">
-        {testimonios.map((t, index) => (
-          <article class="reveal flex w-[85vw] max-w-sm shrink-0 flex-col justify-between rounded-2xl border border-line bg-cream p-6 shadow-sm snap-start sm:w-auto sm:max-w-none">
-            <div>
-              <div class="flex items-center gap-1 text-amber-500 mb-4" aria-hidden="true">
-                {Array.from({ length: 5 }).map(() => (
-                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              <p class="text-sm italic leading-relaxed text-ink">
-                "{t.frase}"
-              </p>
-            </div>
+      <div class="relative -mx-4 flex gap-4 overflow-x-auto px-4 pb-4 pt-2 snap-x snap-mandatory sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        {testimonios.map((t) => (
+          <article class="sutens-card sutens-card-hover reveal flex w-[85vw] max-w-sm shrink-0 flex-col justify-between p-6 snap-start sm:w-auto sm:max-w-none">
+            <p class="sutens-prose text-sm italic text-[var(--sutens-carbon)]">
+              "{t.frase}"
+            </p>
 
-            <div class="mt-6 flex items-center gap-3.5 border-t border-line/60 pt-4">
+            <div class="mt-6 flex items-center gap-3.5 border-t border-[var(--sutens-borde)] pt-4">
               {t.fotoUrl ? (
                 <img
                   src={t.fotoUrl}
                   alt={`Fotografía de ${t.nombre}`}
-                  class="h-11 w-11 rounded-full object-cover ring-2 ring-brand-700/20"
+                  class="h-11 w-11 rounded-full object-cover ring-2 ring-[var(--sutens-verde-suave)]"
                   loading="lazy"
+                  width="44"
+                  height="44"
                 />
               ) : (
-                <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-[#1b7a3e] to-[#0f3d24] text-xs font-bold text-white shadow-sm">
+                <span class="grid h-11 w-11 place-items-center rounded-full bg-[var(--sutens-verde)] text-xs font-bold text-[var(--sutens-blanco)]">
                   {t.nombre ? t.nombre.slice(0, 2).toUpperCase() : 'SU'}
                 </span>
               )}
               <div class="min-w-0">
-                <h3 class="truncate text-sm font-extrabold text-ink">{t.nombre}</h3>
-                <p class="truncate text-xs font-semibold text-muted">{t.rol}</p>
-                <p class="truncate text-xs text-brand-700">{t.municipio}</p>
+                <h3 class="truncate font-[var(--sutens-font-ui)] text-sm font-semibold text-[var(--sutens-carbon)]">{t.nombre}</h3>
+                <p class="truncate text-xs text-[var(--sutens-carbon-70)]">{t.rol}</p>
+                <p class="truncate text-xs font-semibold text-[var(--sutens-verde-hoja)]">{t.municipio}</p>
               </div>
             </div>
           </article>

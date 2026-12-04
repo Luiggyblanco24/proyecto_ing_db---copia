@@ -1,0 +1,44 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  emphasis?: string;
+  titleId: string;
+  description: string;
+  sectionName: string;
+  variant?: 'default' | 'territory' | 'article';
+}
+
+const {
+  eyebrow,
+  title,
+  emphasis,
+  titleId,
+  description,
+  sectionName,
+  variant = 'default',
+} = Astro.props;
+
+const variantClass = variant === 'default' ? '' : ` sutens-page-hero--${variant}`;
+---
+
+<section
+  class={`sutens-page-hero${variantClass}`}
+  data-nombre-seccion={sectionName}
+  aria-labelledby={titleId}
+>
+  <div class="sutens-page-hero__grid">
+    <div class="sutens-page-hero__copy">
+      <p class="sutens-page-hero__eyebrow">{eyebrow}</p>
+      <h1 id={titleId} class="sutens-page-hero__title">{emphasis && title.endsWith(emphasis) ? <>{title.slice(0, -emphasis.length)}<mark>{emphasis}</mark></> : title}</h1>
+      <p class="sutens-page-hero__lead">{description}</p>
+      <div class="sutens-page-hero__actions">
+        <slot name="actions" />
+      </div>
+      <slot />
+    </div>
+    <div class="sutens-page-hero__media">
+      <slot name="media" />
+    </div>
+  </div>
+</section>

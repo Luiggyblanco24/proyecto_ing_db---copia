@@ -3,14 +3,14 @@ import Icono from './Icono.astro';
 import MapaSubdirectivas from './MapaSubdirectivas.astro';
 ---
 
-<section id="estructura" class="bg-white px-4 py-16 sm:px-6 sm:py-20">
-  <div class="mx-auto max-w-6xl">
+<section id="estructura" class="landing-seccion landing-bg-blanco" aria-labelledby="estructura-titulo">
+  <div class="sutens-container">
     <header class="max-w-3xl reveal">
-      <p class="eyebrow text-brand-700">Estructura</p>
-      <h2 class="display mt-3 text-3xl text-ink sm:text-4xl lg:text-5xl">
-        Una organización cerca de cada municipio
+      <p class="sutens-eyebrow">Estructura</p>
+      <h2 id="estructura-titulo" class="sutens-h2 mt-3">
+        Una organización cerca de <mark>cada municipio</mark>
       </h2>
-      <p class="mt-5 text-lg leading-relaxed text-muted">
+      <p class="sutens-prose mt-4">
         La Directiva Departamental y las subdirectivas sostienen el trabajo sindical en el territorio. Así se organiza SUTENS para acompañar a sus afiliados.
       </p>
     </header>
@@ -19,10 +19,10 @@ import MapaSubdirectivas from './MapaSubdirectivas.astro';
       <div class="reveal">
         <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <div>
-            <h3 class="text-2xl font-extrabold tracking-tight text-ink">Directiva Departamental</h3>
-            <p class="mt-1 text-sm font-semibold text-muted">Representación departamental de SUTENS.</p>
+            <h3 class="sutens-h3">Directiva Departamental</h3>
+            <p class="mt-1 text-sm text-[var(--sutens-carbon-70)]">Representación departamental de SUTENS.</p>
           </div>
-          <a href="/Nosotros/" class="inline-flex items-center gap-1 text-sm font-extrabold text-brand-700 hover:underline">
+          <a href="/Nosotros/" class="sutens-link inline-flex items-center gap-1 text-sm">
             Ver detalle
             <Icono name="arrow-right" class="h-4 w-4" />
           </a>
@@ -30,16 +30,16 @@ import MapaSubdirectivas from './MapaSubdirectivas.astro';
 
         <div id="directiva-grid" class="mt-5 grid gap-4 sm:grid-cols-2" aria-busy="true">
           {Array.from({ length: 4 }).map(() => (
-            <div class="skeleton-directiva flex animate-pulse items-center gap-4 rounded-2xl border border-line bg-white p-4 motion-reduce:animate-none" aria-hidden="true">
-              <span class="h-14 w-14 shrink-0 rounded-2xl bg-verde-suave"></span>
+            <div class="skeleton-directiva sutens-card flex items-center gap-4 p-4" aria-hidden="true">
+              <span class="h-12 w-12 shrink-0 rounded-[var(--radio)] bg-[var(--sutens-verde-suave)]"></span>
               <span class="grid flex-1 gap-2">
-                <span class="h-3 w-3/4 rounded bg-line"></span>
-                <span class="h-2.5 w-1/2 rounded bg-line"></span>
+                <span class="h-3 w-3/4 rounded bg-[var(--sutens-borde)]"></span>
+                <span class="h-2.5 w-1/2 rounded bg-[var(--sutens-borde)]"></span>
               </span>
             </div>
           ))}
         </div>
-        <p id="directiva-estado" class="mt-4 hidden rounded-2xl border border-line bg-white p-4 text-sm leading-relaxed text-muted"></p>
+        <p id="directiva-estado" class="mt-4 hidden sutens-card p-4 text-sm text-[var(--sutens-carbon-suave)]"></p>
 
         <noscript>
           <style>
@@ -48,19 +48,19 @@ import MapaSubdirectivas from './MapaSubdirectivas.astro';
               display: none;
             }
           </style>
-          <p class="mt-4 rounded-2xl border border-line bg-white p-4 text-sm text-muted">
-            Activa JavaScript para ver la directiva, o consulta la página de <a class="font-bold text-brand-700 underline" href="/Nosotros/">Nosotros</a>.
+          <p class="mt-4 sutens-card p-4 text-sm text-[var(--sutens-carbon-suave)]">
+            Activa JavaScript para ver la directiva, o consulta la página de <a class="sutens-link underline" href="/Nosotros/">Nosotros</a>.
           </p>
         </noscript>
       </div>
 
-      <div class="reveal" style="--reveal-delay: 100ms">
+      <div class="reveal" style="--reveal-delay: 80ms">
         <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <div>
-            <h3 class="text-2xl font-extrabold tracking-tight text-ink">Subdirectivas</h3>
-            <p class="mt-1 text-sm font-semibold text-muted">Presencia territorial y equipos locales.</p>
+            <h3 class="sutens-h3">Subdirectivas</h3>
+            <p class="mt-1 text-sm text-[var(--sutens-carbon-70)]">Presencia territorial y equipos locales.</p>
           </div>
-          <a href="/Secretarias/" class="inline-flex items-center gap-1 text-sm font-extrabold text-brand-700 hover:underline">
+          <a href="/Secretarias/" class="sutens-link inline-flex items-center gap-1 text-sm">
             Ver todas
             <Icono name="arrow-right" class="h-4 w-4" />
           </a>
@@ -68,36 +68,36 @@ import MapaSubdirectivas from './MapaSubdirectivas.astro';
 
         <div id="subdirectivas-lista" class="mt-5 grid gap-3" aria-busy="true">
           {Array.from({ length: 3 }).map(() => (
-            <div class="skeleton-subdirectiva flex animate-pulse items-center gap-3 rounded-2xl border border-line bg-white p-4 motion-reduce:animate-none" aria-hidden="true">
-              <span class="h-10 w-10 shrink-0 rounded-xl bg-verde-suave"></span>
+            <div class="skeleton-subdirectiva sutens-card flex items-center gap-3 p-4" aria-hidden="true">
+              <span class="h-10 w-10 shrink-0 rounded-[var(--radio)] bg-[var(--sutens-verde-suave)]"></span>
               <span class="grid flex-1 gap-2">
-                <span class="h-3 w-2/3 rounded bg-line"></span>
-                <span class="h-2.5 w-1/3 rounded bg-line"></span>
+                <span class="h-3 w-2/3 rounded bg-[var(--sutens-borde)]"></span>
+                <span class="h-2.5 w-1/3 rounded bg-[var(--sutens-borde)]"></span>
               </span>
             </div>
           ))}
         </div>
-        <p id="subdirectivas-estado" class="mt-4 hidden rounded-2xl border border-line bg-white p-4 text-sm leading-relaxed text-muted"></p>
+        <p id="subdirectivas-estado" class="mt-4 hidden sutens-card p-4 text-sm text-[var(--sutens-carbon-suave)]"></p>
 
-        <p class="mt-4 flex items-center gap-2 text-xs font-semibold text-muted">
-          <Icono name="sparkles" class="h-4 w-4 text-brand-700" />
-          Información actualizada desde el panel de SUTENS.
+        <p class="mt-4 flex items-center gap-2 text-xs font-semibold text-[var(--sutens-carbon-70)]">
+          <Icono name="check-circle" class="h-4 w-4 text-[var(--sutens-verde-hoja)]" />
+          Información sincronizada con el directorio oficial de SUTENS.
         </p>
       </div>
     </div>
 
     <!-- Mapa territorial interactivo de subdirectivas -->
-    <div class="mt-12 reveal" style="--reveal-delay: 140ms">
+    <div class="mt-12 reveal" style="--reveal-delay: 120ms">
       <MapaSubdirectivas />
     </div>
 
-    <!-- CTA corto al final de Estructura -->
-    <div class="mt-8 rounded-2xl border border-line bg-white p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 reveal" style="--reveal-delay: 160ms">
+    <!-- Invitación corta al final de Estructura -->
+    <div class="mt-8 sutens-card sutens-card-destacada flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center reveal" style="--reveal-delay: 140ms">
       <div>
-        <h4 class="text-base font-extrabold text-ink sm:text-lg">¿Quieres participar activamente en tu subdirectiva?</h4>
-        <p class="mt-0.5 text-xs text-muted sm:text-sm">Afíliate a SUTENS y fortalece la representación sindical en tu municipio.</p>
+        <h4 class="sutens-subtitulo text-base sm:text-lg">¿Quieres participar activamente en tu subdirectiva?</h4>
+        <p class="sutens-prose mt-1 text-sm">Afíliate a SUTENS y fortalece la representación sindical en tu municipio.</p>
       </div>
-      <a href="/Afiliate/" class="btn btn-outline shrink-0 flex items-center gap-2">
+      <a href="/Afiliate/" class="sutens-btn sutens-btn-secundario shrink-0">
         Conoce el proceso
         <Icono name="arrow-right" class="h-4 w-4" />
       </a>
@@ -105,35 +105,40 @@ import MapaSubdirectivas from './MapaSubdirectivas.astro';
   </div>
 
   <template id="tpl-directivo">
-    <article class="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-[var(--ui-sombra-1)]">
-      <div class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#1b7a3e] to-[#0f3d24] text-white text-base font-extrabold tracking-wider shadow-sm ring-2 ring-emerald-600/20">
+    <article class="sutens-card sutens-card-hover flex items-center gap-4 p-4">
+      <div class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[var(--radio)] bg-[var(--sutens-verde)] text-base font-bold tracking-wider text-[var(--sutens-blanco)]">
         <span data-initials></span>
-        <img data-photo class="absolute inset-0 h-full w-full object-cover" alt="" loading="lazy" decoding="async" hidden />
+        <img data-photo class="absolute inset-0 h-full w-full object-cover" alt="" width="56" height="56" loading="lazy" decoding="async" hidden />
       </div>
       <div class="min-w-0 flex-1">
-        <h4 data-name class="text-sm font-extrabold leading-snug text-ink line-clamp-2 break-words"></h4>
-        <p data-cargo class="mt-0.5 text-xs font-bold text-brand-700"></p>
+        <h4 data-name class="font-[var(--sutens-font-ui)] text-sm font-semibold leading-snug text-[var(--sutens-carbon)] line-clamp-2 break-words"></h4>
+        <p data-cargo class="mt-0.5 text-xs font-semibold text-[var(--sutens-verde-hoja)]"></p>
       </div>
     </article>
   </template>
 
   <template id="tpl-subdirectiva">
-    <a href="/Secretarias/" class="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 transition hover:border-brand-600/40 hover:shadow-[var(--ui-sombra-2)]">
+    <a href="/Secretarias/" class="sutens-card sutens-card-hover group flex items-center justify-between gap-3 p-4 text-decoration-none">
       <span class="flex min-w-0 items-center gap-3">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-900 text-white">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radio)] bg-[var(--sutens-verde-suave)] text-[var(--sutens-verde-hoja)]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
         </span>
         <span class="min-w-0">
-          <span data-nombre class="block text-sm font-extrabold leading-snug text-ink line-clamp-2 break-words"></span>
-          <span data-detalle class="mt-0.5 block text-xs font-semibold text-muted"></span>
+          <span data-nombre class="block font-[var(--sutens-font-ui)] text-sm font-semibold leading-snug text-[var(--sutens-carbon)] line-clamp-2 break-words"></span>
+          <span data-detalle class="mt-0.5 block text-xs text-[var(--sutens-carbon-70)]"></span>
         </span>
       </span>
-      <span class="shrink-0 text-xs font-extrabold text-brand-700 transition group-hover:translate-x-0.5">Ver</span>
+      <span class="shrink-0 font-[var(--sutens-font-ui)] text-xs font-semibold text-[var(--sutens-verde)] transition group-hover:translate-x-0.5">Ver</span>
     </a>
   </template>
+
+  <!-- Separador sutil hacia sección crema -->
+  <svg class="sutens-onda-separador -mb-12 mt-12 sm:-mb-20 sm:mt-16" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,20 C420,48 1020,0 1440,26 L1440,48 L0,48 Z" fill="#F8F6F0" />
+  </svg>
 </section>
 
 <script>
@@ -164,7 +169,7 @@ import MapaSubdirectivas from './MapaSubdirectivas.astro';
     if (enlace) {
       const ancla = document.createElement('a');
       ancla.href = enlace.href;
-      ancla.className = 'ml-1 font-extrabold text-brand-700 underline';
+      ancla.className = 'sutens-link ml-1 underline';
       ancla.textContent = enlace.texto;
       elemento.append(ancla);
     }

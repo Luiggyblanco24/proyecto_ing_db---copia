@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icono from '../../components/ComponentesIndex/Icono.astro';
 import { news } from '../../lib/local-data.js';
 
 export function getStaticPaths() {
@@ -12,13 +14,26 @@ const fecha = new Date(item.publishedAt).toLocaleDateString('es-CO', { dateStyle
 ---
 
 <Layout title={item.title + ' | SUTENS'} description={item.description}>
-  <section data-nombre-seccion="Noticia" class="hero cabecera-noticia">
-  <article class="mx-auto max-w-3xl px-6 py-16 text-ink">
-    <a class="font-bold text-brand-700 underline" href="/News/">Volver a noticias</a>
-    <h1 class="display my-6 text-4xl">{item.title}</h1>
-    <time datetime={item.publishedAt}>{fecha}</time>
-    <Image src={item.imageUrl} alt="" width={900} class="my-6 w-full rounded-2xl" />
-    <p class="text-lg leading-relaxed">{item.description}</p>
-  </article>
-  </section>
+  <PageHero
+    variant="article"
+    sectionName="Noticia"
+    eyebrow={`Noticias SUTENS · ${fecha}`}
+    title={item.title}
+    titleId="noticia-titulo"
+    description={item.description}
+  >
+    <a slot="actions" href="/News/" class="sutens-btn sutens-btn-primario">
+      <Icono name="arrow-right" class="h-4 w-4 rotate-180" />
+      Volver a noticias
+    </a>
+    <Image
+      slot="media"
+      src={item.imageUrl}
+      alt={item.title}
+      width={900}
+      sizes="(min-width: 1024px) 48vw, 92vw"
+      loading="eager"
+      decoding="async"
+    />
+  </PageHero>
 </Layout>

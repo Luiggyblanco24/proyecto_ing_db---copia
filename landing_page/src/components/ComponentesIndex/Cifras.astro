@@ -1,96 +1,65 @@
 ---
 import Icono from './Icono.astro';
-import { cifrasDinamicasConfig, cifrasEstaticas } from '../../data/cifras.js';
-
-// Filtramos solo cifras estáticas con valor real y confirmadas (no [CONFIRMAR])
-const estaticasVisibles = cifrasEstaticas.filter((c) => c.visible && c.valor !== null && c.valor !== undefined);
+import { municipiosSubdirectivas } from '../../data/subdirectivas.js';
 ---
 
-<section class="relative z-10 landing-mint px-4 sm:px-6" aria-label="SUTENS en cifras">
-  <div id="cifras-panel" class="mx-auto max-w-6xl pt-8 sm:pt-10" hidden>
-    <div class="cifras-panel relative overflow-hidden p-6 sm:p-8">
-      <!-- Barra superior con gradiente -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-700 via-emerald-400 to-amber-400" aria-hidden="true"></div>
-
-      <!-- Encabezado strip -->
-      <div class="mb-6 text-center">
-        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-muted">SUTENS en cifras</p>
-        <h2 class="mt-1 text-xl font-extrabold text-ink sm:text-2xl">Nuestra presencia en Norte de Santander</h2>
+<section class="home-facts landing-bg-blanco" aria-label="Trayectoria y presencia de SUTENS">
+  <div id="cifras-panel" class="sutens-container">
+    <div class="home-facts__rail">
+      <div class="home-fact" data-metric="fundacion">
+        <span class="home-fact__icon" aria-hidden="true">
+          <Icono name="award" class="h-5 w-5" />
+        </span>
+        <span>
+          <span class="home-fact__value">Desde 2016</span>
+          <span class="home-fact__label">Fundación en El Tarra y Teorama</span>
+        </span>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div data-metric="subdirectivas" class="reveal stat-card flex items-center gap-4 rounded-2xl bg-white/75 border border-line p-5" hidden>
-          <span class={`grid h-13 w-13 shrink-0 place-items-center rounded-2xl ${cifrasDinamicasConfig.subdirectivas.colorFondo} ${cifrasDinamicasConfig.subdirectivas.colorIcono}`}>
-            <Icono name={cifrasDinamicasConfig.subdirectivas.icono} class="h-6 w-6" />
-          </span>
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-muted">{cifrasDinamicasConfig.subdirectivas.etiqueta}</p>
-            <p class="text-4xl font-extrabold tracking-tight text-brand-900 leading-none mt-1"><span data-count>0</span></p>
-            <p class="text-xs font-semibold text-muted mt-1">{cifrasDinamicasConfig.subdirectivas.descripcion}</p>
-          </div>
-        </div>
+      <a class="home-fact" data-metric="subdirectivas" href="/Secretarias/">
+        <span class="home-fact__icon" aria-hidden="true">
+          <Icono name="map-pin" class="h-5 w-5" />
+        </span>
+        <span>
+          <span class="home-fact__value"><span data-count data-target={String(municipiosSubdirectivas.length)}>{municipiosSubdirectivas.length}</span> municipios</span>
+          <span class="home-fact__label">Conoce las subdirectivas</span>
+        </span>
+      </a>
 
-        <div data-metric="cargos" class="reveal stat-card flex items-center gap-4 rounded-2xl bg-white/75 border border-line p-5" hidden>
-          <span class={`grid h-13 w-13 shrink-0 place-items-center rounded-2xl ${cifrasDinamicasConfig.cargos.colorFondo} ${cifrasDinamicasConfig.cargos.colorIcono}`}>
-            <Icono name={cifrasDinamicasConfig.cargos.icono} class="h-6 w-6" />
-          </span>
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-muted">{cifrasDinamicasConfig.cargos.etiqueta}</p>
-            <p class="text-4xl font-extrabold tracking-tight text-brand-900 leading-none mt-1"><span data-count>0</span></p>
-            <p class="text-xs font-semibold text-muted mt-1">{cifrasDinamicasConfig.cargos.descripcion}</p>
-          </div>
-        </div>
-
-        <div data-metric="documentos" class="reveal stat-card flex items-center gap-4 rounded-2xl bg-white/75 border border-line p-5" hidden>
-          <span class={`grid h-13 w-13 shrink-0 place-items-center rounded-2xl ${cifrasDinamicasConfig.documentos.colorFondo} ${cifrasDinamicasConfig.documentos.colorIcono}`}>
-            <Icono name={cifrasDinamicasConfig.documentos.icono} class="h-6 w-6" />
-          </span>
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-muted">{cifrasDinamicasConfig.documentos.etiqueta}</p>
-            <p class="text-4xl font-extrabold tracking-tight text-brand-900 leading-none mt-1"><span data-count>0</span></p>
-            <p class="text-xs font-semibold text-muted mt-1">{cifrasDinamicasConfig.documentos.descripcion}</p>
-          </div>
-        </div>
-
-        {estaticasVisibles.map((stat) => (
-          <div data-metric={stat.id} class="reveal stat-card flex items-center gap-4 rounded-2xl bg-white/75 border border-line p-5">
-            <span class="grid h-13 w-13 shrink-0 place-items-center rounded-2xl bg-verde-suave text-brand-900">
-              <Icono name={stat.icono} class="h-6 w-6" />
-            </span>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-muted">{stat.etiqueta}</p>
-              <p class="text-4xl font-extrabold tracking-tight text-brand-900 leading-none mt-1"><span data-count data-static-total={stat.valor}>0</span></p>
-              <p class="text-xs font-semibold text-muted mt-1">{stat.descripcion}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+      <a class="home-fact" data-metric="documentos" href="/Comunicaciones/" hidden>
+        <span class="home-fact__icon" aria-hidden="true">
+          <Icono name="file-text" class="h-5 w-5" />
+        </span>
+        <span>
+          <span class="home-fact__value"><span data-count data-api-count></span> documentos</span>
+          <span class="home-fact__label">En la biblioteca sindical</span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
 
 <script>
   import {
-    getDirectivaDepartamental,
-    getDirectivasSubdirectivas,
     getTotalSubdirectivas,
     getDocumentosPublicos,
   } from '../../lib/public-api.js';
 
   const panel = document.getElementById('cifras-panel');
 
-  function animarNumero(elemento, total) {
+  function animarNumero(elemento: HTMLElement, total: number) {
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const formato = new Intl.NumberFormat('es-CO');
+
     if (reducido) {
       elemento.textContent = formato.format(total);
       return;
     }
 
     const inicio = performance.now();
-    const duracion = 1200;
+    const duracion = 900;
 
-    function paso(ahora) {
+    function paso(ahora: number) {
       const avance = Math.min(1, (ahora - inicio) / duracion);
       const suavizado = 1 - Math.pow(1 - avance, 3);
       elemento.textContent = formato.format(Math.round(total * suavizado));
@@ -100,88 +69,62 @@ const estaticasVisibles = cifrasEstaticas.filter((c) => c.visible && c.valor !==
     requestAnimationFrame(paso);
   }
 
-  let animado = false;
-  function iniciarAnimaciones(items) {
-    if (animado) return;
-    animado = true;
-    for (const { numero, total } of items) {
-      animarNumero(numero, total);
-    }
-  }
-
-  function observarEntrada(items) {
+  function observarContadores() {
     if (!panel) return;
+    const contadores = Array.from(panel.querySelectorAll<HTMLElement>('[data-count]'));
+    const ejecutar = () => {
+      for (const el of contadores) {
+        const target = Number(el.dataset.target);
+        if (Number.isFinite(target) && target > 0) animarNumero(el, target);
+      }
+    };
+
     if (!('IntersectionObserver' in window)) {
-      iniciarAnimaciones(items);
+      ejecutar();
       return;
     }
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          iniciarAnimaciones(items);
+          ejecutar();
           observer.disconnect();
           break;
         }
       }
-    }, { threshold: 0.15 });
+    }, { threshold: 0.2 });
 
     observer.observe(panel);
   }
 
-  async function cargarCifras() {
+  async function sincronizarCifras() {
     if (!panel) return;
-
-    const [subdirectivas, departamental, documentos, totalSubdirectivas] = await Promise.allSettled([
-      getDirectivasSubdirectivas(),
-      getDirectivaDepartamental(),
-      getDocumentosPublicos(),
+    const resultados = await Promise.allSettled([
       getTotalSubdirectivas(),
+      getDocumentosPublicos(),
     ]);
+    const [totalSubdirectivas, documentos] = resultados;
 
-    const lista = (resultado) => (resultado.status === 'fulfilled' && Array.isArray(resultado.value) ? resultado.value : []);
-    const integrantesSubdirectivas = lista(subdirectivas);
-    const integrantesDepartamental = lista(departamental);
-    const documentosPublicos = lista(documentos);
-
-    const metricas = {
-      subdirectivas: totalSubdirectivas.status === 'fulfilled' ? totalSubdirectivas.value.total : null,
-      cargos: integrantesSubdirectivas.length + integrantesDepartamental.length,
-      documentos: documentosPublicos.length,
-    };
-
-    const disponibles = Object.entries(metricas).filter(([, total]) => Number.isFinite(total) && total > 0);
-    if (!disponibles.length) return;
-
-    const items = [];
-    for (const [clave, total] of disponibles) {
-      const item = panel.querySelector(`[data-metric="${clave}"]`);
-      if (!item) continue;
-      item.hidden = false;
-      const numero = item.querySelector('[data-count]');
-      if (numero) items.push({ numero, total });
+    if (totalSubdirectivas.status === 'fulfilled' && Number.isFinite(totalSubdirectivas.value?.total) && totalSubdirectivas.value.total > 0) {
+      const el = panel.querySelector<HTMLElement>('[data-metric="subdirectivas"] [data-count]');
+      if (el) el.dataset.target = String(totalSubdirectivas.value.total);
+    } else if (totalSubdirectivas.status === 'rejected') {
+      console.warn('No se pudo actualizar el total de subdirectivas:', totalSubdirectivas.reason);
     }
 
-    // Agregar indicadores estáticos visibles si existen
-    const estaticos = panel.querySelectorAll('[data-static-total]');
-    estaticos.forEach((el) => {
-      const total = Number(el.getAttribute('data-static-total'));
-      if (Number.isFinite(total) && total > 0) {
-        items.push({ numero: el, total });
+    if (documentos.status === 'fulfilled' && Array.isArray(documentos.value) && documentos.value.length > 0) {
+      const metrica = panel.querySelector<HTMLElement>('[data-metric="documentos"]');
+      const el = metrica?.querySelector<HTMLElement>('[data-count]');
+      if (metrica && el) {
+        el.dataset.target = String(documentos.value.length);
+        metrica.hidden = false;
       }
-    });
+    } else if (documentos.status === 'rejected') {
+      console.warn('No se pudo actualizar el total de documentos públicos:', documentos.reason);
+    }
 
-    panel.hidden = false;
-    observarEntrada(items);
+    observarContadores();
   }
 
-  cargarCifras().catch(() => {
-    if (panel) panel.hidden = true;
-  });
+  void sincronizarCifras();
 </script>
-
-<style>
-  .cifras-panel { background: linear-gradient(110deg, #e3f1dd, #f6f6e9); border: 1px solid #d2e2cd; border-radius: 1.5rem; }
-  .h-13 { height: 3.25rem; }
-  .w-13 { width: 3.25rem; }
-</style>

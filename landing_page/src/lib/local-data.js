@@ -13,7 +13,8 @@ export const news = [
     description: "Se ha firmado un nuevo convenio colectivo que beneficia a todos los afiliados de SUTENS, fortaleciendo la organización sindical y los derechos laborales.",
     imageUrl: imagenNoticia1,
     publishedAt: "2024-03-15",
-    category: "noticias"
+    category: "noticias",
+    tema: "Gestión sindical"
   },
   {
     id: 2,
@@ -21,7 +22,8 @@ export const news = [
     description: "La dirección de SUTENS ha firmado una resolución que garantiza condiciones laborales justas y la protección de los derechos de los docentes en Norte de Santander.",
     imageUrl: imagenNoticia2,
     publishedAt: "2024-03-14",
-    category: "noticias"
+    category: "noticias",
+    tema: "Gestión sindical"
   },
   {
     id: 3,
@@ -29,7 +31,8 @@ export const news = [
     description: "Participación de representantes de SUTENS en la conferencia nacional de la Confederación Sindical, defendiendo los intereses de los trabajadores del sector educativo.",
     imageUrl: imagenNoticia3,
     publishedAt: "2024-03-13",
-    category: "noticias"
+    category: "noticias",
+    tema: "Eventos"
   },
   {
     id: 4,
@@ -37,7 +40,8 @@ export const news = [
     description: "Programa de capacitación organizado por SUTENS para fortalecer las competencias profesionales de sus miembros y mejorar su desempeño laboral.",
     imageUrl: imagenNoticia4,
     publishedAt: "2024-03-12",
-    category: "noticias"
+    category: "noticias",
+    tema: "Formación"
   }
 ];
 

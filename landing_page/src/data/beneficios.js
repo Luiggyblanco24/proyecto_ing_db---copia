@@ -42,3 +42,15 @@ export const beneficios = [
     imagenKey: 'formacion',
   },
 ];
+
+export const servicios = [
+  { id: 'asesoria', title: 'Asesoría laboral', icon: 'scale', brief: 'Orientación y acompañamiento en tus derechos laborales.' },
+  { id: 'formacion', title: 'Formación continua', icon: 'book', brief: 'Capacitación y espacios de actualización pedagógica.' },
+  { id: 'representacion', title: 'Representación sindical', icon: 'users', brief: 'Defensa de tus intereses ante las instancias pertinentes.' },
+  { id: 'bienestar', title: 'Bienestar integral', icon: 'heart', brief: 'Actividades de integración para nuestros afiliados.' },
+  { id: 'derechos', title: 'Defensa de derechos', icon: 'shield', brief: 'Respaldo en tus condiciones de trabajo.' },
+  { id: 'negociacion', title: 'Negociación colectiva', icon: 'gavel', brief: 'Participación organizada en mesas de diálogo.' },
+].map(servicio => ({
+  ...servicio,
+  description: beneficios.find(b => b.id === (servicio.id === 'bienestar' ? 'formacion' : servicio.id)).description,
+}));

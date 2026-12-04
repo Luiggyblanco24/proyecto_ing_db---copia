@@ -1,0 +1,336 @@
+/* ==========================================================================
+   SUTENS · Sistema de Diseño v1.0 (Tokens obligatorios y componentes base)
+   Manual de Identidad Visual v1.0
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Paleta oficial SUTENS */
+  --sutens-verde: #1B7A38;         /* principal: títulos, menú activo, botón primario, logo */
+  --sutens-verde-hover: #14602B;   /* hover y secciones oscuras */
+  --sutens-verde-hoja: #2E7D32;    /* subtítulos, íconos, bordes destacados */
+  --sutens-verde-suave: #EAF5EC;   /* badges, fondos de aviso */
+  --sutens-amarillo: #F59E0B;      /* acento / CTA */
+  --sutens-amarillo-hov: #D97706;  /* hover CTA */
+  --sutens-amarillo-suave: #FEF3C7;/* alertas y resaltado suave */
+  --sutens-crema: #F8F6F0;         /* fondo de página */
+  --sutens-carbon: #1E293B;        /* texto principal */
+  --sutens-borde: #E5E1D6;         /* bordes suaves */
+  --sutens-blanco: #FFFFFF;        /* tarjetas, lienzo y texto sobre verde */
+  --sutens-info: #1D4ED8;          /* SOLO mensajes o enlaces informativos */
+
+  /* Derivados transparentes de la paleta oficial */
+  --sutens-carbon-suave: rgb(30 41 59 / 0.8);
+  --sutens-carbon-70: rgb(30 41 59 / 0.7);
+  --sutens-blanco-suave: rgb(255 255 255 / 0.88);
+  --sutens-blanco-borde: rgb(255 255 255 / 0.22);
+  --sutens-foto-overlay: rgb(27 122 56 / 0.08);
+  --sutens-foco-anillo: rgb(27 122 56 / 0.25);
+
+  /* Radios y elevación */
+  --radio: 8px;
+  --radio-tarjeta: 16px;
+  --sutens-radio-panel: 20px;
+  --sutens-radio-foto: 32px;
+  --sutens-sombra-suave: 0 8px 24px rgb(30 41 59 / 0.08);
+  --sutens-sombra-elevada: 0 16px 36px rgb(30 41 59 / 0.12);
+  --sutens-sombra-foto: 0 24px 52px rgb(20 96 43 / 0.18);
+
+  /* Escala de espaciado (base 8 px) */
+  --sutens-esp-1: 8px;
+  --sutens-esp-2: 16px;
+  --sutens-esp-3: 24px;
+  --sutens-esp-4: 32px;
+  --sutens-esp-6: 48px;
+  --sutens-esp-8: 64px;
+  --sutens-esp-12: 96px;
+
+  /* Contenedor y ritmos de sección */
+  --sutens-contenedor-max: 1200px;
+  --sutens-seccion-py: clamp(48px, 6vw, 88px);
+  --sutens-ancho-texto: 68ch;
+
+  /* Tipografía */
+  --sutens-font-titulo: 'Montserrat', 'Inter', Arial, sans-serif;
+  --sutens-font-ui: 'Inter', Arial, sans-serif;
+  --sutens-font-cuerpo: 'Open Sans', Arial, sans-serif;
+
+  /* Movimiento */
+  --sutens-transicion: 200ms ease-out;
+  --sutens-transicion-imagen: 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sutens-entrada-dur: 360ms;
+}
+
+/* ==========================================================================
+   Componentes reutilizables del Manual de Identidad Visual
+   ========================================================================== */
+
+.sutens-container {
+  width: 100%;
+  max-width: var(--sutens-contenedor-max);
+  margin-inline: auto;
+  padding-inline: var(--sutens-esp-2);
+}
+
+@media (min-width: 640px) {
+  .sutens-container {
+    padding-inline: var(--sutens-esp-3);
+  }
+}
+
+.sutens-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sutens-esp-1);
+  font-family: var(--sutens-font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sutens-verde-hoja);
+}
+
+.sutens-h1 {
+  font-family: var(--sutens-font-titulo);
+  font-weight: 700;
+  font-size: clamp(2.125rem, 3.8vw, 3.25rem); /* 34px móvil -> 52px escritorio */
+  line-height: 1.2;
+  color: var(--sutens-verde-hover);
+  letter-spacing: -0.02em;
+}
+
+.sutens-h2 {
+  font-family: var(--sutens-font-titulo);
+  font-weight: 700;
+  font-size: clamp(1.625rem, 2.4vw, 2rem); /* ~32px escritorio */
+  line-height: 1.2;
+  color: var(--sutens-verde);
+  letter-spacing: -0.015em;
+}
+
+.sutens-h3 {
+  font-family: var(--sutens-font-titulo);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem); /* ~24px escritorio */
+  line-height: 1.25;
+  color: var(--sutens-verde);
+}
+
+.sutens-subtitulo {
+  font-family: var(--sutens-font-ui);
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem); /* 20px escritorio */
+  line-height: 1.35;
+  color: var(--sutens-carbon);
+}
+
+.sutens-prose {
+  font-family: var(--sutens-font-cuerpo);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sutens-carbon-suave);
+  max-width: 70ch;
+}
+
+/* Botones oficiales */
+.sutens-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sutens-esp-1);
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radio);
+  border: 1.5px solid transparent;
+  font-family: var(--sutens-font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--sutens-transicion),
+    border-color var(--sutens-transicion),
+    color var(--sutens-transicion),
+    box-shadow var(--sutens-transicion),
+    transform var(--sutens-transicion);
+}
+
+.sutens-btn:focus-visible {
+  outline: 3px solid var(--sutens-verde-suave);
+  box-shadow: 0 0 0 3px var(--sutens-verde);
+  outline-offset: 2px;
+}
+
+.sutens-btn-primario {
+  background-color: var(--sutens-verde);
+  color: var(--sutens-blanco);
+  border-color: var(--sutens-verde);
+}
+
+.sutens-btn-primario:hover {
+  background-color: var(--sutens-verde-hover);
+  border-color: var(--sutens-verde-hover);
+  transform: translateY(-1px);
+}
+
+.sutens-btn-cta {
+  background-color: var(--sutens-amarillo);
+  color: var(--sutens-carbon);
+  border-color: var(--sutens-amarillo);
+}
+
+.sutens-btn-cta:hover {
+  background-color: var(--sutens-amarillo-hov);
+  border-color: var(--sutens-amarillo-hov);
+  transform: translateY(-1px);
+}
+
+.sutens-btn-cta .sutens-btn-flecha {
+  transition: transform var(--sutens-transicion);
+}
+
+.sutens-btn-cta:hover .sutens-btn-flecha {
+  transform: translateX(4px);
+}
+
+.sutens-btn-secundario {
+  background-color: var(--sutens-blanco);
+  color: var(--sutens-verde);
+  border-color: var(--sutens-verde);
+}
+
+.sutens-btn-secundario:hover {
+  background-color: var(--sutens-verde-suave);
+  color: var(--sutens-verde-hover);
+  border-color: var(--sutens-verde-hover);
+  transform: translateY(-1px);
+}
+
+.sutens-btn-claro {
+  background-color: transparent;
+  color: var(--sutens-blanco);
+  border-color: var(--sutens-blanco);
+}
+
+.sutens-btn-claro:hover {
+  background-color: rgb(255 255 255 / 0.14);
+  transform: translateY(-1px);
+}
+
+/* Tarjetas oficiales */
+.sutens-card {
+  background-color: var(--sutens-blanco);
+  border: 1px solid var(--sutens-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sutens-sombra-suave);
+  transition:
+    transform var(--sutens-transicion),
+    box-shadow var(--sutens-transicion),
+    border-color var(--sutens-transicion);
+}
+
+.sutens-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sutens-sombra-elevada);
+  border-color: var(--sutens-verde-hoja);
+}
+
+.sutens-card-destacada {
+  border-left: 4px solid var(--sutens-verde);
+}
+
+/* Badges y alertas */
+.sutens-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--sutens-verde-suave);
+  color: var(--sutens-verde-hover);
+  font-family: var(--sutens-font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sutens-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sutens-esp-2);
+  padding: var(--sutens-esp-2) var(--sutens-esp-3);
+  background-color: var(--sutens-amarillo-suave);
+  border: 1px solid var(--sutens-borde);
+  border-left: 4px solid var(--sutens-amarillo);
+  border-radius: var(--radio-tarjeta);
+  color: var(--sutens-carbon);
+  font-family: var(--sutens-font-cuerpo);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Enlaces */
+.sutens-link {
+  font-family: var(--sutens-font-ui);
+  font-weight: 600;
+  color: var(--sutens-verde);
+  text-decoration: none;
+  transition: color var(--sutens-transicion);
+}
+
+.sutens-link:hover {
+  color: var(--sutens-verde-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sutens-link-info {
+  color: var(--sutens-info);
+}
+
+/* Zona de seguridad del logotipo (altura de la letra T a cada lado) */
+.sutens-logo-safe {
+  display: inline-flex;
+  align-items: center;
+  /* Con logo horizontal de 32–40 px de alto, la letra T mide ~20–24 px. */
+  padding: 8px 16px;
+}
+
+/* Tratamiento uniforme de fotografías */
+.sutens-foto-marco {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--sutens-verde-suave);
+}
+
+.sutens-foto-marco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--sutens-foto-overlay);
+  pointer-events: none;
+}
+
+/* Separador sutil entre secciones */
+.sutens-onda-separador {
+  display: block;
+  width: 100%;
+  height: clamp(24px, 3.5vw, 48px);
+  pointer-events: none;
+}
+
+/* Resaltado institucional de texto en Hero */
+.sutens-resaltado {
+  display: inline;
+  padding: 2px 10px;
+  border-radius: var(--radio);
+  background-color: var(--sutens-amarillo-suave);
+  color: var(--sutens-verde);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
